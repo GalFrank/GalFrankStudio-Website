@@ -64,7 +64,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://i.ytimg.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 /* Layout: an edit suite. Hero = viewer monitor with live 25fps timecode; process = a timeline track; color bars as the one loud detail. */
 body { margin: 0; }
@@ -81,7 +81,8 @@ img { max-width: 100%; }
   --ok: #3FD08B;
   --display: "Karantina", "Arial Narrow", "Heebo", sans-serif;
   --body: "IBM Plex Sans Hebrew", "Segoe UI", "Arial Hebrew", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* IBM Plex Mono has no Hebrew letters: Hebrew in mono labels falls through to IBM Plex Sans Hebrew (same type family) */
+  --mono: "IBM Plex Mono", "IBM Plex Sans Hebrew", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --gut: clamp(16px, 4vw, 48px);
   --max: 1240px;
   color-scheme: dark;
@@ -109,6 +110,18 @@ a { color: inherit; }
 .skip:focus { top: 8px; }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+/* translated labels in Hebrew: set fully in the Hebrew face (the mono font's wide spaces would stay between the words),
+   without the wide tracking meant for English capitals */
+:lang(he) .eyebrow[data-i18n], :lang(he) .ruler .hint, :lang(he) .swipe { font-family: var(--body); letter-spacing: .02em; }
+/* Hebrew letters read smaller than English capitals at the same size */
+:lang(he) .eyebrow[data-i18n] { font-size: 13px; } :lang(he) .ruler .hint { font-size: 12px; } :lang(he) .swipe { font-size: 12.5px; }
+/* arrows and the check mark are drawn, not typed: the web fonts don't include them, so each device used its own symbol font */
+.ruler .hint::after, .swipe::after, .done .ok::before { content: ""; display: inline-block; vertical-align: -1px; background: currentColor;
+  -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; }
+.ruler .hint::after { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 10'%3E%3Cpath d='M1.5 5h15M5 1.5 1.5 5 5 8.5M13 1.5 16.5 5 13 8.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E"); width: 16px; height: 9px; margin-inline-start: 6px; }
+.swipe::after { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M1 5h13.5M11 1.5 14.5 5 11 8.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E"); width: 14px; height: 9px; margin-inline-start: 6px; }
+[dir="rtl"] .swipe::after { transform: scaleX(-1); }
+.done .ok::before { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5.2 4.6 8.3 10.5 1.7' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E"); width: 11px; height: 9px; margin-inline-end: 7px; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 h2 { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 7vw, 5.2rem); line-height: .9; letter-spacing: .01em; }
 section { padding-block: clamp(64px, 10vw, 120px); }
@@ -586,6 +599,7 @@ body.swap .bars { animation: barsFlick .32s steps(4) 1; }
 .stat { flex: 1 1 160px; padding: 18px 20px; border: 1px solid var(--line); background: var(--surface); display: grid; gap: 4px; transition: border-color .25s, transform .25s; }
 .stat:hover { border-color: var(--accent); transform: translateY(-3px); }
 .stat .n { font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 500; line-height: 1; color: var(--accent); direction: ltr; text-align: start; }
+.stat .n b { font-weight: 600; }
 [dir="rtl"] .stat .n { text-align: end; }
 .stat .l { font-size: 14px; color: var(--muted); }
 @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } .portrait { max-width: 380px; width: 100%; margin-inline: auto; } }
@@ -606,8 +620,8 @@ body.swap .bars { animation: barsFlick .32s steps(4) 1; }
 .mnav a:active { color: var(--accent); }
 .mnav li span { color: var(--muted); font-size: 12px; }
 .mnav-foot { display: grid; gap: 10px; }
-.mnav-foot a { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 1px solid var(--line); text-decoration: none; font-size: 15px; }
-.mnav-foot a span:last-child { direction: ltr; color: var(--muted); font-family: var(--mono); font-size: 13px; }
+.mnav-foot a { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 1px solid var(--line); text-decoration: none; font: 600 15px/1.2 var(--body); }
+.mnav-foot a span:last-child { direction: ltr; color: var(--muted); font-family: var(--mono); font-size: 13px; font-weight: 500; }
 body.menu-open { overflow: hidden; }
 body.menu-open .wa-fab, body.menu-open .cur { display: none; }
 .swipe { display: none; font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
@@ -739,7 +753,7 @@ body.menu-open .wa-fab, body.menu-open .cur { display: none; }
         </div>
         <div class="ruler" id="ruler" data-cursor="drag" role="slider" tabindex="0" aria-label="Showreel timeline" data-i18n-aria="reel.ruler" aria-valuemin="0" aria-valuemax="41" aria-valuenow="0" aria-valuetext="00:00">
           <div class="head" id="playhead"></div>
-          <span class="hint" data-i18n="scrub.hint" aria-hidden="true">גררו לסריקה ⟷</span>
+          <span class="hint" data-i18n="scrub.hint" aria-hidden="true">גררו לסריקה</span>
           <div class="lbls" id="rulerLbls" aria-hidden="true"><span style="left:0">00:00</span><span style="left:24.39%">00:10</span><span style="left:48.78%">00:20</span><span style="left:73.17%">00:30</span><span style="right:0">00:41</span></div>
         </div>
       </div>
@@ -759,7 +773,7 @@ body.menu-open .wa-fab, body.menu-open .cur { display: none; }
         <div><span class="eyebrow">TC 00:01:00:00</span><h2 data-i18n="work.title">עבודות נבחרות</h2></div>
         <div class="chips" role="group" aria-label="סינון עבודות לפי קטגוריה" data-i18n-aria="work.filter" id="chips"></div>
       </div>
-      <div class="bin"><div id="featWrap"></div><span class="swipe" aria-hidden="true" data-i18n="swipe">החליקו לעוד ←</span><ol class="list" id="list"></ol></div>
+      <div class="bin"><div id="featWrap"></div><span class="swipe" aria-hidden="true" data-i18n="swipe">החליקו לעוד</span><ol class="list" id="list"></ol></div>
     </div>
   </section>
 
@@ -789,7 +803,7 @@ body.menu-open .wa-fab, body.menu-open .cur { display: none; }
   <section id="services" style="padding-block-start: 0">
     <div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">TC 00:02:00:00</span><h2 data-i18n="services.title">מה אנחנו עושים</h2></div></div>
-      <span class="swipe" aria-hidden="true" data-i18n="swipe">החליקו לעוד ←</span><div class="svc" id="svc"></div>
+      <span class="swipe" aria-hidden="true" data-i18n="swipe">החליקו לעוד</span><div class="svc" id="svc"></div>
     </div>
   </section>
 
@@ -821,7 +835,7 @@ body.menu-open .wa-fab, body.menu-open .cur { display: none; }
           <div class="form-foot"><button class="btn btn-primary" type="submit" id="submitBtn" data-i18n="f.send">שליחה</button><small data-i18n="f.note">הפרטים משמשים רק כדי לחזור אליכם.</small></div>
         </form>
         <div class="done" id="done" hidden>
-          <span class="ok mono" id="doneTag">✓ READY</span>
+          <span class="ok mono" id="doneTag">READY</span>
           <h3 id="doneTitle" tabindex="-1">נשלח!</h3>
           <p id="doneText"></p>
           <p class="why mono" id="doneWhy" hidden></p>
@@ -913,7 +927,7 @@ const T = {
     "reel.sound": "צפו עם סאונד", "reel.watch": "צפייה בשואוריל 2026 עם סאונד", "reel.pause": "השהיה", "reel.resume": "המשך ניגון", "reel.unmute": "הפעלת סאונד", "reel.mute": "השתקה", "reel.fs": "מסך מלא", "reel.ruler": "ציר הזמן של השואוריל",
     "proj.play": "נגן", "proj.stop": "עצירה", "proj.aria": "ניגון הסרטון: ", "proj.seek": "ציר הזמן של הסרטון",
     "wa.hello": "היי גל, הגעתי מהאתר.",
-    "scrub.hint": "גררו לסריקה ⟷", "swipe": "החליקו לעוד ←", "cur.play": "נגן", "cur.drag": "גרור", "cur.view": "צפייה", "f.exporting": "מייצא",
+    "scrub.hint": "גררו לסריקה", "swipe": "החליקו לעוד", "cur.play": "נגן", "cur.drag": "גרור", "cur.view": "צפייה", "f.exporting": "מייצא",
     types: ["פרסומת / סרט תדמית", "רילס וסושיאל", "מושן גרפיקס", "תוכן AI", "אחר"],
     budgets: ["עדיין לא בטוח", "עד ₪3,000", "₪3,000–8,000", "₪8,000–20,000", "מעל ₪20,000"],
     services: [
@@ -957,7 +971,7 @@ const T = {
     "reel.sound": "Watch with sound", "reel.watch": "Watch Showreel 2026 with sound", "reel.pause": "Pause", "reel.resume": "Play", "reel.unmute": "Sound on", "reel.mute": "Mute", "reel.fs": "Full screen", "reel.ruler": "Showreel timeline",
     "proj.play": "Play", "proj.stop": "Stop", "proj.aria": "Play video: ", "proj.seek": "Video timeline",
     "wa.hello": "Hi Gal, I found you through your website.",
-    "scrub.hint": "Drag to scrub ⟷", "swipe": "Swipe for more →", "cur.play": "PLAY", "cur.drag": "DRAG", "cur.view": "VIEW", "f.exporting": "Exporting",
+    "scrub.hint": "Drag to scrub", "swipe": "Swipe for more", "cur.play": "PLAY", "cur.drag": "DRAG", "cur.view": "VIEW", "f.exporting": "Exporting",
     types: ["Commercial / brand film", "Reels & social", "Motion graphics", "AI content", "Other"],
     budgets: ["Not sure yet", "Up to ₪3,000", "₪3,000–8,000", "₪8,000–20,000", "₪20,000+"],
     services: [
@@ -1134,7 +1148,7 @@ addEventListener("resize", () => syncListHeight());
 /* project videos play inside the feature frame. YouTube's controls are off and a click layer sits over the video,
    so its title bar and buttons never show; the frame has the site's own small controls instead. */
 const proj = { player: null, idx: null, ready: false, started: false, state: -1, dur: 0, muted: false,
-  base: 0, baseAt: 0, scrubT: null, raf: 0, uiTimer: 0, watchdog: 0, revealTimer: 0 };
+  base: 0, baseAt: 0, scrubT: null, raf: 0, uiTimer: 0, watchdog: 0, revealTimer: 0, sharp: null, reloading: false, holdT: null, reloadTimer: 0 };
 const projectAudio = { yieldAudio() { try { if (proj.ready && (proj.state === 1 || proj.state === 3)) proj.player.pauseVideo(); } catch (e) {} } };
 const ratio = (r) => { const m = String(r || "").match(/^(\d+(?:\.\d+)?)\s*[\/:]\s*(\d+(?:\.\d+)?)$/); return m && +m[2] ? (+m[1] / +m[2]).toFixed(4) : "1.7778"; };
 const durSecs = (d) => { const m = String(d || "").match(/(\d+):(\d+)$/); return m ? +m[1] * 60 + +m[2] : 0; };
@@ -1146,7 +1160,8 @@ function playProject(i) {
   if (!card || (proj.idx === i && card.classList.contains("playing"))) return;
   track("Project Play", projStats(p));
   stopProject();
-  Object.assign(proj, { idx: i, ready: false, started: false, state: -1, dur: durSecs(p.dur), muted: false, base: 0, baseAt: 0, scrubT: null });
+  Object.assign(proj, { idx: i, ready: false, started: false, state: -1, dur: durSecs(p.dur), muted: false, base: 0, baseAt: 0, scrubT: null,
+    sharp: fsElement() ? id : null, reloading: false, holdT: null });
   card.classList.add("playing", "wait"); card.style.transform = "";
   relabelFeature();
   claimAudio(projectAudio);
@@ -1180,6 +1195,8 @@ function playProject(i) {
 function onProjState(e) {
   const card = projCard(); if (!card || e.target !== proj.player) return;
   proj.state = e.data;
+  /* reloading for full screen (fsSharpen): the steps before it plays again count as buffering */
+  if (proj.reloading) { if (e.data === 1) endReload(proj); else if (e.data !== 0) { projUI(); return; } }
   if (e.data === 0) { track("Project Finished", projStats(CONFIG.projects[proj.idx])); stopProject(); return; }
   if (e.data === 1) {
     proj.started = true; clearTimeout(proj.watchdog); claimAudio(projectAudio);
@@ -1188,14 +1205,15 @@ function onProjState(e) {
     const d = proj.player.getDuration(); if (d > 1) proj.dur = d;
     /* a short beat before showing the video hides YouTube's start-up title */
     if (!card.classList.contains("live")) { clearTimeout(proj.revealTimer); proj.revealTimer = setTimeout(() => { if (projCard() === card) { card.classList.add("live"); card.classList.remove("wait"); projShowUI(); } }, 300); }
+    fsSharpenSoon();
   }
   projUI(); projKick();
 }
 function projUI() {
   const card = projCard(); if (!card) return;
-  const playing = proj.state === 1 || proj.state === 3;
+  const playing = proj.state === 1 || proj.state === 3 || proj.reloading;
   card.classList.toggle("paused", proj.started && !playing);
-  card.classList.toggle("buf", proj.state === 3);
+  card.classList.toggle("buf", proj.state === 3 || proj.reloading);
   card.classList.toggle("muted", proj.muted);
   const label = (sel, k) => card.querySelector(sel).setAttribute("aria-label", t(k));
   label(".vc-play", playing ? "reel.pause" : "reel.resume");
@@ -1207,6 +1225,7 @@ function projUI() {
 }
 function projTime() {
   if (proj.scrubT != null) return proj.scrubT;
+  if (proj.holdT != null) return proj.holdT;
   if (!proj.ready) return 0;
   const cur = proj.player.getCurrentTime() || 0, now = performance.now();
   if (proj.state !== 1 || cur !== proj.base) { proj.base = cur; proj.baseAt = now; return cur; }
@@ -1243,7 +1262,7 @@ function projControl(a) {
   projShowUI();
 }
 function projSeek(s, final) {
-  proj.scrubT = final ? null : s;
+  proj.scrubT = final ? null : s; proj.holdT = null;
   const now = performance.now();
   if (proj.ready && (final || now - (proj.seekAt || 0) > 120)) { proj.seekAt = now; proj.player.seekTo(s, !!final); proj.base = s; proj.baseAt = now; }
   projKick();
@@ -1266,9 +1285,9 @@ function initProjControls() {
 }
 function stopProject() {
   if (proj.player) { try { proj.player.destroy(); } catch (e) {} proj.player = null; }
-  clearTimeout(proj.watchdog); clearTimeout(proj.revealTimer); clearTimeout(proj.uiTimer);
+  clearTimeout(proj.watchdog); clearTimeout(proj.revealTimer); clearTimeout(proj.uiTimer); clearTimeout(proj.reloadTimer);
   if (proj.raf) { cancelAnimationFrame(proj.raf); proj.raf = 0; }
-  Object.assign(proj, { idx: null, ready: false, started: false, state: -1, scrubT: null });
+  Object.assign(proj, { idx: null, ready: false, started: false, state: -1, scrubT: null, reloading: false, holdT: null });
   if (audioOwner === projectAudio) audioOwner = null;
   const card = $("#featWrap .feature");
   if (card && card.classList.contains("playing")) {
@@ -1284,6 +1303,49 @@ function toggleFullscreen(el) {
   const r = go.call(el); if (r && r.catch) r.catch(() => {});
   return true;
 }
+const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+
+/* Sharper picture in full screen. YouTube picks the quality from the player's size, and keeps playing what it already
+   loaded at the small size (a short video is often loaded whole), so full screen stayed blurry. Its API can no longer
+   set a quality, so once a video plays in full screen it is reloaded right where it is, and YouTube picks again for
+   the big screen. At most once per video, and only when YouTube reports less than the screen can show. */
+const Q_H = { tiny: 144, small: 240, medium: 360, large: 480, hd720: 720, hd1080: 1080, hd1440: 1440, hd2160: 2160, highres: 4320 };
+function belowScreen(pl) {
+  let cur = 0, top = 0;
+  try { cur = Q_H[pl.getPlaybackQuality()] || 0; top = Math.max(0, ...(pl.getAvailableQualityLevels() || []).map((q) => Q_H[q] || 0)); } catch (e) {}
+  if (!cur) return true;   // YouTube doesn't say: reload to be safe
+  const fits = Math.min(screen.width, screen.height) * (devicePixelRatio || 1) * 1.1;
+  const want = Math.max(360, ...Object.values(Q_H).filter((h) => h <= fits));
+  return cur < (top ? Math.min(top, want) : want);
+}
+function endReload(v) { v.reloading = false; v.holdT = null; clearTimeout(v.reloadTimer); }
+function fsSharpen() {
+  const fs = fsElement(); if (!fs) return;
+  const videos = [
+    { v: reel, id: reel.id, time: reelTime, sound: () => reel.mode === "sound", ui: updateReelUI,
+      gaveUp: () => { if (reel.state !== 1) setLive(false); } },
+    { v: proj, id: proj.idx != null ? ytId(CONFIG.projects[proj.idx].yt) : "", time: projTime, sound: () => !proj.muted, ui: projUI, gaveUp: () => {} }
+  ];
+  for (const { v, id, time, sound, ui, gaveUp } of videos) {
+    const pl = v.player;
+    if (!pl || !v.ready || !id || v.state !== 1 || v.sharp === id || v.reloading) continue;
+    let frame = null; try { frame = pl.getIframe(); } catch (e) {}
+    if (!frame || !fs.contains(frame)) continue;
+    v.sharp = id;
+    if (!belowScreen(pl)) continue;
+    const t = time();
+    v.reloading = true; v.holdT = t;
+    try { pl.loadVideoById({ videoId: id, startSeconds: t }); if (sound()) pl.unMute(); else pl.mute(); } catch (e) { endReload(v); continue; }
+    /* if it doesn't play again (a browser can refuse), show it as paused: a click resumes */
+    clearTimeout(v.reloadTimer);
+    v.reloadTimer = setTimeout(() => { if (v.reloading) { endReload(v); gaveUp(); ui(); } }, 8000);
+    ui();
+  }
+}
+let fsSharpenTimer = 0;
+/* wait a moment so YouTube has seen its new size */
+function fsSharpenSoon() { if (!fsElement()) return; clearTimeout(fsSharpenTimer); fsSharpenTimer = setTimeout(fsSharpen, 600); }
+["fullscreenchange", "webkitfullscreenchange"].forEach((ev) => document.addEventListener(ev, fsSharpenSoon));
 
 function setLang(l) {
   if (booted && l !== lang) track("Language Switch", { from: lang, to: l });
@@ -1367,7 +1429,7 @@ function renderDone() {
   const ok = doneKind === "ok";
   $("#doneTitle").textContent = t(ok ? "done.ok.title" : "done.wa.title");
   $("#doneText").textContent = t(ok ? "done.ok.text" : "done.wa.text");
-  $("#doneTag").textContent = ok ? "✓ SENT" : "✓ READY";
+  $("#doneTag").textContent = ok ? "SENT" : "READY";
   $("#doneWhy").hidden = ok || !TEST_HOST || !sendWhy;
   $("#doneWhy").textContent = "test info: " + sendWhy;
   /* both outcomes offer WhatsApp with the same details: optional after the email went out, the way to send them when it didn't */
@@ -1416,17 +1478,17 @@ const REEL_LEN = 41; // fallback length in seconds until YouTube reports the rea
 const FS_OK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
 const reel = { id: ytId(CONFIG.showreel), player: null, ready: false, mode: "idle", state: -1, dur: REEL_LEN, queued: null,
   base: 0, baseAt: 0, scrubT: null, pendingSeek: null, inView: true, resume: false, loopAt: 0, revealTimer: 0, watchdog: 0,
-  waiting: false, soundFrom: 0, wrapped: false };
+  waiting: false, soundFrom: 0, wrapped: false, sharp: null, reloading: false, holdT: null, reloadTimer: 0 };
 const reelAudio = { yieldAudio() { if (reel.mode === "sound" && reel.state === 1) reel.player.pauseVideo(); } };
 
 function setReelMode(m) { reel.mode = m; $("#viewer").dataset.mode = m; updateReelUI(); }
 function updateReelUI() {
   const v = $("#viewer"); if (!v) return;
-  const playing = reel.state === 1, sound = reel.mode === "sound";
+  const playing = reel.state === 1 || reel.reloading, sound = reel.mode === "sound";
   v.classList.toggle("playing", playing);
   v.classList.toggle("has-player", reel.ready);
   v.classList.toggle("wait", reel.waiting && !playing);
-  v.classList.toggle("buf", reel.state === 3);
+  v.classList.toggle("buf", reel.state === 3 || reel.reloading);
   $("#reelHit").setAttribute("aria-label", sound ? t(playing ? "reel.pause" : "reel.resume") : t("reel.watch"));
   v.querySelector(".rc-play").setAttribute("aria-label", t(playing ? "reel.pause" : "reel.resume"));
   v.querySelector(".rc-snd").setAttribute("aria-label", t(sound ? "reel.mute" : reel.mode === "preview" ? "reel.sound" : "reel.unmute"));
@@ -1444,6 +1506,7 @@ function ensureReel(next) {
   if (reel.player || !reel.id) return;
   loadYT().then((YT) => {
     if (reel.player) return;
+    if (fsElement()) reel.sharp = reel.id;   // created in full screen: YouTube already picks for the big size
     reel.player = new YT.Player("reelPlayer", {
       width: "100%", height: "100%", videoId: reel.id,
       playerVars: ytVars({ autoplay: 0, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, playsinline: 1, rel: 0 }),
@@ -1464,7 +1527,9 @@ function onReelReady(e) {
 }
 function onReelState(e) {
   reel.state = e.data;
-  if (e.data === 1) { clearTimeout(reel.watchdog); reel.waiting = false; setLive(true, reel.mode === "sound" ? 200 : 900); kickReel(); }
+  /* reloading for full screen (fsSharpen): keep the picture and show the spinner until it plays again */
+  if (reel.reloading) { if (e.data === 1) endReload(reel); else if (e.data !== 0) { updateReelUI(); return; } }
+  if (e.data === 1) { clearTimeout(reel.watchdog); reel.waiting = false; setLive(true, reel.mode === "sound" ? 200 : 900); kickReel(); fsSharpenSoon(); }
   else if (e.data !== 3) setLive(false);
   if (e.data === 0) { reelLoop(); reel.player.playVideo(); }
   updateReelUI();
@@ -1526,6 +1591,7 @@ function reelLoop() {
 /* YouTube reports time in steps; interpolate between reports so the timecode counts every frame */
 function reelTime() {
   if (reel.scrubT != null) return reel.scrubT;
+  if (reel.holdT != null) return reel.holdT;
   if (!reel.ready) return reel.pendingSeek || 0;
   const cur = reel.player.getCurrentTime() || 0, now = performance.now();
   if (reel.state !== 1 || cur !== reel.base) { reel.base = cur; reel.baseAt = now; return cur; }
@@ -1565,7 +1631,7 @@ function initReel() {
   let seekAt = 0;
   const at = (e) => { const r = ruler.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width, 0, 0.999) * reel.dur; };
   const seek = (s, final) => {
-    reel.scrubT = final ? null : s;
+    reel.scrubT = final ? null : s; reel.holdT = null;
     if (!reel.ready) { reel.pendingSeek = s; if (final) ensureReel("preview"); }
     else { const now = performance.now(); if (final || now - seekAt > 120) { seekAt = now; reel.player.seekTo(s, !!final); reel.base = s; reel.baseAt = now; } }
     kickReel();
