@@ -32,6 +32,15 @@ Last updated 2026-10-06. Keep this file current: tick items off and add new find
     - Still possible: end-screen elements an uploader adds in YouTube Studio (last 5–20 s of a video) draw over the picture. Remove end screens on these videos in YouTube Studio if they show up.
     - Clicking the video pauses it: the frame blurs and dims under a play icon, which also hides YouTube's pause screen.
     - If the browser refuses to start a video with sound (possible on iPhone), after 4 s the frame hands taps straight to YouTube's own play button.
+  - **Sharper picture in full screen (reel and projects, 2026-12-22).**
+    - The problem: YouTube picks the quality from the player's size and keeps playing what it already loaded at the small size; a short video is often loaded whole, so full screen stayed blurry.
+    - The fix: `fsSharpen()` reloads the playing video right where it is (`loadVideoById` with `startSeconds`) about 0.6 s into full screen, so YouTube picks again for the big screen. Meanwhile the picture stays up with the spinner badge, and the timecode holds.
+    - It runs at most once per video, and only when `getPlaybackQuality()` reports less than the screen can show. If the reload doesn't start playing within 8 s (a browser refusing playback), the video shows as paused and a click resumes.
+    - There's no quality menu: the API's `setPlaybackQuality` has done nothing since 2019.
+  - **Fonts (2026-12-22).**
+    - IBM Plex Mono has no Hebrew letters, so `--mono` falls through to IBM Plex Sans Hebrew. Translated mono labels (`.eyebrow[data-i18n]`, `.ruler .hint`, `.swipe`) use the body font in Hebrew, slightly larger and without the wide tracking.
+    - The arrows (⟷ ← →) and ✓ are drawn with CSS masks: the Google Fonts subsets don't include them, so each device used to draw them with its own symbol font.
+    - Weights in use must be loaded. Plex Mono is 400/500/600; Plex Sans Hebrew is 400/500/600, so there is no 700 anywhere (a browser fakes a missing bold). Check with Chrome DevTools → Rendered Fonts, or CDP `CSS.getPlatformFontsForNode`.
   - The contact form posts to `/api/contact` (`worker/index.js`), which emails the owner. Email sending was switched on 2026-10-06, after the owner verified the Gmail address in Email Routing (see 3A). After sending, the form says "נשלח!" / "Done!" and offers to send the same details on WhatsApp too; if sending fails, it says "כמעט שם" and WhatsApp is the way to send them.
   - New Hebrew hero subtitle.
   - Visitor stats in Mixpanel (2026-10-07), see 3I.
@@ -85,7 +94,7 @@ Baseline (Lighthouse on a local server): performance 73 mobile / 90 desktop, acc
 - **Self-host the fonts.** The Google Fonts CSS blocks first paint (~1.5 s on slow mobile). Only Hebrew and Latin subsets are needed:
   - Karantina 700 (400 is unused);
   - IBM Plex Sans Hebrew 400/500/600;
-  - IBM Plex Mono 400/500 (Latin only).
+  - IBM Plex Mono 400/500/600 (Latin only).
   - Use inline `@font-face` and preload Karantina (Hebrew and Latin) and Plex Hebrew 400. Fonts are OFL.
 - **Layout jump.** Before the JS runs, the static `<h1>` wraps to 3–4 lines, then snaps to 2 when `renderStatic()` wraps the lines in `.w` spans.
   - Put the same `.w` spans in the static HTML.
