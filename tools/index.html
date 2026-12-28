@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>כלים חינמיים לעורכים: GALIM ו-UnPrecompose · Gal Frank Studio</title>
+<meta name="description" content="כלים חינמיים מאת גל פרנק: GALIM, פאנל ל-Premiere Pro שמתמלל דיבור בעברית ויוצר כתוביות, ו-UnPrecompose, סקריפט ל-After Effects שמחזיר פריקומפים של כתוביות לשכבות טקסט שאפשר לערוך.">
+<link rel="canonical" href="https://galfrank.com/tools/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0D0E12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://galfrank.com/tools/">
+<meta property="og:site_name" content="GalFrankStudio">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="כלים חינמיים לעורכים · GalFrankStudio">
+<meta property="og:description" content="GALIM: כתוביות בעברית ל-Premiere Pro. UnPrecompose: פריקומפים של כתוביות בחזרה לשכבות טקסט ב-After Effects. חינם.">
+<meta property="og:image" content="https://i.ytimg.com/vi/o4o1LXvFJ8A/hqdefault.jpg">
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="360">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="כלים חינמיים לעורכים · GalFrankStudio">
+<meta name="twitter:description" content="GALIM: כתוביות בעברית ל-Premiere Pro. UnPrecompose: פריקומפים של כתוביות בחזרה לשכבות טקסט ב-After Effects. חינם.">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/o4o1LXvFJ8A/hqdefault.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* The free-tools page. Same look and motion as the main page (index.html): an edit suite, colour bars, timecode.
+   Shared pieces (colours, header, buttons, cursor, the viewer frame) are copied from index.html: change both together. */
+body { margin: 0; }
+img { max-width: 100%; }
+:root {
+  --bg: #0D0E12;
+  --surface: #15171E;
+  --line: #2A2D38;
+  --fg: #EDECE7;
+  --muted: #9A9CA7;
+  --accent: #52C6FF;
+  --accent-ink: #04141D;
+  --rec: #FF5050;
+  --ok: #3FD08B;
+  --display: "Karantina", "Arial Narrow", "Heebo", sans-serif;
+  --body: "IBM Plex Sans Hebrew", "Segoe UI", "Arial Hebrew", system-ui, sans-serif;
+  /* IBM Plex Mono has no Hebrew letters: Hebrew in mono labels falls through to IBM Plex Sans Hebrew (same type family) */
+  --mono: "IBM Plex Mono", "IBM Plex Sans Hebrew", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gut: clamp(16px, 4vw, 48px);
+  --max: 1240px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F1F1EC; --surface: #FFFFFF; --line: #D8D8D0; --fg: #121319; --muted: #5C5F6B;
+    --accent: #0479BA; --accent-ink: #FFFFFF; --rec: #D92B2B; --ok: #138A55; color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F1F1EC; --surface: #FFFFFF; --line: #D8D8D0; --fg: #121319; --muted: #5C5F6B;
+  --accent: #0479BA; --accent-ink: #FFFFFF; --rec: #D92B2B; --ok: #138A55; color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gut); }
+.skip { position: absolute; inset-inline-start: 8px; top: -60px; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; z-index: 100; }
+.skip:focus { top: 8px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+/* translated labels in Hebrew: set fully in the Hebrew face, without the wide tracking meant for English capitals */
+:lang(he) .eyebrow[data-i18n] { font-family: var(--body); letter-spacing: .02em; font-size: 13px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 7vw, 5.2rem); line-height: .9; letter-spacing: .01em; }
+section { padding-block: clamp(64px, 10vw, 120px); scroll-margin-top: 70px; }
+
+/* color bars */
+.bars { display: grid; grid-template-columns: repeat(7, 1fr); height: 5px; }
+.bars i:nth-child(1){background:#C0C0C0}.bars i:nth-child(2){background:#C0C000}.bars i:nth-child(3){background:#00C0C0}.bars i:nth-child(4){background:#00C000}.bars i:nth-child(5){background:#C000C0}.bars i:nth-child(6){background:#C00000}.bars i:nth-child(7){background:#0000C0}
+
+/* header (as on the main page; "Tools" is marked as the current page) */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-block-end: 1px solid var(--line); }
+.nav { display: flex; align-items: center; gap: 24px; height: 68px; }
+.brand { display: inline-flex; align-items: baseline; text-decoration: none; direction: ltr; font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; letter-spacing: .01em; color: var(--fg); transition: color .2s; }
+.brand b { font-weight: 700; color: var(--accent); }
+.brand:hover { color: var(--accent); }
+.brand:hover b { color: var(--fg); }
+@media (max-width: 520px) { .brand { font-size: 28px; } .nav > .btn-primary { display: none; } }
+.nav .nav-links { margin-inline-start: auto; }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { position: relative; text-decoration: none; font-size: 15px; color: var(--muted); transition: color .15s; }
+.nav ul a:hover, .nav ul a[aria-current] { color: var(--fg); }
+.nav ul a[aria-current]::after { content: ""; position: absolute; inset-inline: 0; bottom: -6px; height: 2px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.lang { font-family: var(--mono); font-size: 13px; background: none; border: 1px solid var(--line); color: var(--fg); padding: 6px 10px; border-radius: 4px; cursor: pointer; }
+.lang:hover { border-color: var(--fg); }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1 var(--body); text-decoration: none; padding: 14px 20px; border-radius: 4px; border: 1px solid transparent; cursor: pointer; transition: transform .15s, background .15s, border-color .15s; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-ghost { border-color: var(--line); color: var(--fg); background: transparent; }
+.btn-ghost:hover { border-color: var(--fg); }
+.btn-sm { padding: 10px 14px; font-size: 14px; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+@media (max-width: 820px) { .nav .nav-links { display: none; } .nav .lang { margin-inline-start: auto; } }
+.prog { position: absolute; inset-inline: 0; bottom: -1px; height: 2px; pointer-events: none; }
+.prog i { display: block; height: 100%; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left; box-shadow: 0 0 10px var(--accent); }
+[dir="rtl"] .prog i { transform-origin: right; }
+.stc { font-family: var(--mono); font-size: 12px; color: var(--muted); direction: ltr; font-variant-numeric: tabular-nums; padding: 4px 8px; border: 1px solid var(--line); border-radius: 3px; }
+@media (max-width: 1060px) { .stc { display: none; } }
+
+/* custom cursor (fine pointers only) */
+.cur { position: fixed; top: 0; left: 0; z-index: 90; pointer-events: none; width: 0; height: 0; opacity: 0; transition: opacity .2s; will-change: transform; }
+.cur.on { opacity: 1; }
+.cur::before { content: ""; position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 1.5px solid var(--fg); border-radius: 50%; opacity: .7; transition: width .3s cubic-bezier(.2,.8,.2,1), height .3s cubic-bezier(.2,.8,.2,1), margin .3s cubic-bezier(.2,.8,.2,1), border-color .2s, opacity .2s, scale .15s; }
+.cur::after { content: ""; position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--accent); scale: 0; transition: scale .25s cubic-bezier(.2,.8,.2,1); }
+.cur.link::before { width: 42px; height: 42px; margin: -21px 0 0 -21px; border-color: var(--accent); opacity: 1; }
+.cur.link::after { scale: 1; animation: curPulse 1.4s ease-in-out infinite; }
+.cur.media::before { width: 48px; height: 48px; margin: -24px 0 0 -24px; border-color: var(--accent); border-style: dashed; opacity: 1; animation: curSpin 6s linear infinite; }
+.cur.media::after { scale: 1.3; }
+.cur.down::before { scale: .82; }
+@keyframes curSpin { to { rotate: 360deg; } }
+@keyframes curPulse { 50% { scale: .55; opacity: .6; } }
+@media (hover: none), (pointer: coarse) { .cur { display: none; } }
+
+/* buttons: ripple + magnetic + shine */
+.btn { position: relative; overflow: hidden; will-change: transform; }
+.btn .rip { position: absolute; border-radius: 50%; transform: scale(0); background: currentColor; opacity: .28; pointer-events: none; animation: rip .6s ease-out forwards; }
+@keyframes rip { to { transform: scale(1); opacity: 0; } }
+.btn-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); transform: translateX(-120%); transition: transform .6s; pointer-events: none; }
+.btn-primary:hover::after { transform: translateX(120%); }
+.btn:active { transform: scale(.97); }
+.btn > * { position: relative; }
+
+/* headlines: RGB split on hover, words rise in, section headings flash like a cut when they enter */
+@keyframes rgb { 0% { text-shadow: -3px 0 #C000C0, 3px 0 #00C0C0; } 50% { text-shadow: 3px 0 #C000C0, -3px 0 #00C0C0; } 100% { text-shadow: none; } }
+@keyframes wordIn { from { transform: translateY(.25em); filter: blur(6px); } to { transform: none; filter: none; } }
+@keyframes cardIn { from { transform: translateY(18px) scale(.97); opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes swapIn { from { opacity: .3; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+h2.cut { animation: rgb .3s steps(2) 1; }
+
+/* intro: short, then straight to the two tools */
+.hero { padding-block: clamp(36px, 6vw, 76px) clamp(20px, 3vw, 36px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(28px, 5vw, 64px); align-items: end; }
+@media (max-width: 920px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.hero-grid > div { min-width: 0; }
+.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(3.2rem, 6.2vw, 5.6rem); line-height: .88; margin-block: 16px 20px; cursor: default; transition: text-shadow .2s; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero h1:hover { animation: rgb .35s steps(2) 2; }
+.hero h1 .w { display: inline-block; white-space: nowrap; animation: wordIn .7s cubic-bezier(.2,.8,.2,1) both; }
+.hero p.sub { color: var(--muted); font-size: 18px; max-width: 48ch; margin: 0; }
+/* the two tools, with the app each one is for */
+.jump { display: grid; gap: 12px; }
+.jc { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--line); background: var(--surface); text-decoration: none;
+  transition: border-color .25s, transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; animation: cardIn .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.3s + var(--i) * .12s); }
+.jc:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 18px 36px -22px color-mix(in srgb, var(--accent) 60%, transparent); }
+.jc .nm { display: block; font: 700 2rem/1 var(--display); letter-spacing: .01em; transition: color .2s; }
+.jc:hover .nm { color: var(--accent); }
+.jc small { display: block; margin-block-start: 4px; font-size: 14px; color: var(--muted); }
+.jc .go { width: 20px; height: 20px; color: var(--muted); transition: translate .3s cubic-bezier(.2,.8,.2,1), color .2s; }
+.jc:hover .go { color: var(--accent); translate: 0 3px; }
+.ab { display: grid; place-items: center; width: 44px; height: 42px; border-radius: 5px; font: 600 16px/1 var(--mono); color: color-mix(in srgb, var(--accent) 78%, var(--fg)); background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.jc:hover .ab { transform: rotate(-8deg) scale(1.06); }
+.phone-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin-block-start: 28px; padding: 14px 16px; border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 6%, transparent); font-size: 15px; }
+
+/* one block per tool: its demo, what it is, the download, and tabs with the details */
+.tool-sec { padding-block: clamp(24px, 4vw, 44px); }
+.tool { position: relative; isolation: isolate; border: 1px solid var(--line); background: var(--surface); transition: border-color .3s, box-shadow .3s; }
+.tool::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; pointer-events: none;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%); }
+.tool:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--accent) 50%, transparent); }
+.tool:hover::before { opacity: 1; }
+.t-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.t-demo { min-width: 0; border-inline-end: 1px solid var(--line); }
+.tool.flip .t-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.tool.flip .t-demo { order: 2; border-inline-end: 0; border-inline-start: 1px solid var(--line); }
+.t-info { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(22px, 3.4vw, 40px); }
+@media (max-width: 900px) {
+  .t-grid, .tool.flip .t-grid { grid-template-columns: minmax(0, 1fr); }
+  .t-demo, .tool.flip .t-demo { order: 0; border: 0; border-block-end: 1px solid var(--line); }
+}
+.appbig { display: inline-flex; align-items: center; gap: 10px; padding-block: 5px; padding-inline: 5px 12px; border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line)); background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 5px; font-weight: 600; font-size: 14.5px; }
+.appbig .ab { width: 32px; height: 30px; font-size: 13px; border-radius: 4px; }
+.t-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.tool h2 { font-size: clamp(3.4rem, 6.4vw, 5rem); transition: color .2s; }
+.tool:hover h2 { color: var(--accent); }
+.t-he { font: 700 2.2rem/1 var(--display); color: var(--muted); }
+.tagline { margin: 0; font-weight: 600; font-size: clamp(1.12rem, 1.7vw, 1.3rem); line-height: 1.4; }
+.t-desc { color: var(--muted); margin: 0; max-width: 52ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; margin: 2px 0 0; padding: 0; font-size: 14px; color: var(--muted); }
+.facts li { display: inline-flex; align-items: center; gap: 8px; }
+.facts li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.dl { display: flex; flex-wrap: wrap; gap: 10px; padding-block-start: 6px; }
+.dlb small { font: 500 11px/1 var(--mono); opacity: .72; direction: ltr; }
+.dlb svg .arr { transition: translate .25s cubic-bezier(.2,.8,.2,1); }
+.dlb:hover svg .arr { animation: dlBob .7s ease-in-out infinite alternate; }
+@keyframes dlBob { to { translate: 0 2.5px; } }
+/* after a click the button fills like an export bar */
+.dlb .fill { position: absolute; inset: 0; background: rgba(255,255,255,.3); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+[dir="rtl"] .dlb .fill { transform-origin: right; }
+.btn-ghost.dlb .fill { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+.dlb.going .fill { transform: scaleX(1); transition: transform .75s cubic-bezier(.3,.7,.2,1); }
+.os-hint { display: flex; align-items: center; gap: 8px; margin: -4px 0 0; font-size: 13px; color: var(--muted); }
+.os-hint::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: blink 1.6s steps(2) infinite; }
+.t-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-block-start: auto; padding-block-start: 6px; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; color: var(--muted); }
+.t-meta span { unicode-bidi: isolate; }
+:lang(he) .t-meta [data-i18n] { font: 500 12.5px/1.2 var(--body); letter-spacing: .02em; }
+.t-meta span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--line); margin-inline-end: 14px; vertical-align: 2px; }
+/* the details: chips as tabs (the main page's filter chips), the panel swaps in */
+.t-more { border-block-start: 1px solid var(--line); padding: 18px clamp(22px, 3.4vw, 40px) clamp(22px, 3.4vw, 36px); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 20px; }
+.chip { font: 500 14px/1 var(--body); padding: 9px 14px; border-radius: 30px; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s; }
+.chip:hover { color: var(--fg); border-color: var(--muted); }
+.chip:active { transform: scale(.94); }
+.chip[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.tabpanel.swap { animation: swapIn .35s cubic-bezier(.2,.8,.2,1); }
+.tabpanel:focus-visible { outline-offset: 6px; }
+.feat { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 36px; }
+@media (max-width: 720px) { .feat { grid-template-columns: minmax(0, 1fr); } }
+.feat li { position: relative; padding-inline-start: 24px; font-size: 15px; }
+/* a keyframe diamond for each point */
+.feat li::before { content: ""; position: absolute; inset-inline-start: 3px; top: .62em; width: 8px; height: 8px; rotate: 45deg; background: var(--accent); }
+.tabpanel.swap .feat li { animation: stepIn .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 35ms); }
+.req { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 22px; margin: 0; }
+.req dt { font: 500 11.5px/1.9 var(--mono); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+:lang(he) .req dt { font: 500 13.5px/1.6 var(--body); letter-spacing: 0; }
+.req dd { margin: 0; font-size: 15px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.steps li { display: grid; gap: 4px; padding: 10px 14px; border: 1px solid var(--line); border-block-start: 2px solid var(--c, var(--accent)); background: var(--bg); font-size: 15px; }
+.tabpanel.swap .steps li { animation: stepIn .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes stepIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.steps li > span:first-child { font: 500 10.5px/1 var(--mono); letter-spacing: .14em; color: var(--muted); direction: ltr; text-align: left; }
+[dir="rtl"] .steps li > span:first-child { text-align: right; }
+.steps li:nth-child(1) { --c: #C0C000; } .steps li:nth-child(2) { --c: #00C0C0; } .steps li:nth-child(3) { --c: #00C000; } .steps li:nth-child(4) { --c: #C000C0; }
+.path { font: 500 12.5px/1.6 var(--mono); padding: 1px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; unicode-bidi: isolate; overflow-wrap: anywhere; }
+.t-note { margin: 14px 0 0; padding: 10px 14px; border: 1px dashed var(--line); color: var(--muted); font-size: 14.5px; }
+.t-lic { margin: 0; max-width: 64ch; font-size: 15px; }
+.nw { white-space: nowrap; }
+.adobe-note { margin: clamp(20px, 3vw, 32px) 0 0; color: var(--muted); font-size: 13px; max-width: 90ch; }
+
+/* the viewer frame (as the main page's showreel monitor) */
+.viewer { position: relative; aspect-ratio: 5 / 4; max-width: 100%; background: #08090C; border: 1px solid var(--line); overflow: hidden; display: block; width: 100%; color: #EDECE7; }
+.t-demo .viewer { aspect-ratio: auto; height: 100%; min-height: 400px; border: 0; container-type: size; }
+@media (max-width: 900px) { .t-demo .viewer { aspect-ratio: 16 / 10; height: auto; min-height: 0; } }
+@media (max-width: 560px) { .t-demo .viewer { aspect-ratio: 4 / 3.3; } }
+.plate { position: absolute; inset: -20%; background:
+  radial-gradient(40% 50% at 30% 40%, #1D6FA3 0%, transparent 70%),
+  radial-gradient(35% 45% at 72% 62%, #8A2E7A 0%, transparent 70%),
+  radial-gradient(30% 40% at 55% 25%, #C78A1E 0%, transparent 70%), #07080B;
+  filter: blur(22px) saturate(1.15) hue-rotate(var(--hue, 0deg)); animation: drift 14s ease-in-out infinite alternate; opacity: .85;
+  translate: calc(var(--mx, 0) * -18px) calc(var(--my, 0) * -14px); transition: translate .4s cubic-bezier(.2,.8,.2,1); }
+@keyframes drift { from { transform: translate(-3%, -2%) scale(1); } to { transform: translate(3%, 2%) scale(1.08); } }
+.grain { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); pointer-events: none; }
+.safe { position: absolute; inset: 7% 5%; border: 1px dashed rgba(255,255,255,.16); translate: calc(var(--mx, 0) * 6px) calc(var(--my, 0) * 5px); transition: translate .4s cubic-bezier(.2,.8,.2,1); }
+.hud { position: absolute; z-index: 6; inset-inline: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; direction: ltr; pointer-events: none; }
+.hud.t { top: 12px; } .hud.b { bottom: 12px; }
+.rec { display: inline-flex; align-items: center; gap: 7px; }
+.rec::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rec); animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.tc { font-size: 15px; background: rgba(0,0,0,.55); padding: 3px 8px; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.pill { background: rgba(0,0,0,.5); padding: 4px 8px; border-radius: 3px; transition: background .3s, color .3s; }
+.pill.on { background: #52C6FF; color: #04141D; }
+
+/* GALIM demo: Hebrew captions appear as the speech plays; pop-ups go on a video track, regular captions on the caption track */
+.gl .plate { --hue: 0deg; }
+.gl-pop { position: absolute; z-index: 3; inset-inline: 6%; top: 24%; display: flex; flex-wrap: wrap; justify-content: center; gap: .1em .26em; direction: rtl;
+  font: 700 clamp(30px, 10.5cqi, 80px)/1.02 var(--display); letter-spacing: .01em; }
+.gl-pop span { display: inline-block; padding: .02em .16em; border-radius: .08em; color: #fff; text-shadow: 0 .04em .2em rgba(0,0,0,.45); opacity: 0; transform: scale(.4) translateY(.25em);
+  transition: transform .34s cubic-bezier(.3,1.7,.5,1), opacity .12s, background .15s, color .15s; }
+.gl-pop span.in { opacity: 1; transform: none; }
+.gl-pop span.now { background: #52C6FF; color: #04141D; text-shadow: none; }
+.gl[data-style="b"] .gl-pop span.now { background: none; color: #FFD84A; text-shadow: 0 .04em .2em rgba(0,0,0,.55); transform: scale(1.08); }
+.gl-line { position: absolute; z-index: 3; left: 50%; bottom: 38%; translate: -50% 6px; max-width: 88%; direction: rtl; text-align: center;
+  font: 600 clamp(14px, 3.7cqi, 26px)/1.35 var(--body); color: #fff; background: rgba(0,0,0,.66); padding: .25em .75em; border-radius: 3px; opacity: 0; transition: opacity .2s, translate .3s cubic-bezier(.2,.8,.2,1); }
+.gl-line.in { opacity: 1; translate: -50% 0; }
+.gl-tl { position: absolute; z-index: 4; inset-inline: 4%; bottom: 13%; height: 27%; display: grid; grid-template-rows: repeat(3, 1fr); direction: ltr;
+  background: rgba(12,13,17,.84); border: 1px solid rgba(255,255,255,.14); border-radius: 4px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font: 500 clamp(8px, 1.6cqi, 11px)/1 var(--mono); color: #8D8F9A; overflow: hidden; }
+.gl-lane { position: relative; display: grid; grid-template-columns: 2.8em minmax(0, 1fr); align-items: stretch; border-block-end: 1px solid rgba(255,255,255,.07); }
+.gl-lane:last-child { border: 0; }
+.gl-lane > b { display: grid; place-items: center; font-weight: 500; border-inline-end: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); }
+.gl-trk { position: relative; }
+.cb { position: absolute; top: 16%; bottom: 16%; left: calc(var(--s) * 100%); width: calc(var(--w) * 100%); display: flex; align-items: center; justify-content: flex-start; padding-inline: .5em; overflow: hidden; white-space: nowrap;
+  direction: rtl; font: 500 1em/1 var(--body); color: #fff; border-radius: 2px; background: rgba(82,198,255,.34); border: 1px solid #52C6FF; animation: cbGrow var(--d) linear both; }
+.cb.v { background: rgba(185,166,240,.34); border-color: #B9A6F0; }
+@keyframes cbGrow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.gl-wave { position: absolute; inset: 14% 2px; display: flex; align-items: center; gap: 2px; }
+.gl-wave i { flex: 1; height: calc(var(--h) * 100%); min-height: 2px; border-radius: 1px; background: rgba(122,207,140,.38); transition: background .15s; }
+.gl-wave i.on { background: #7ACF8C; }
+.gl-ph { position: absolute; top: 0; bottom: 0; left: calc(2.8em + var(--ph, 0) * (100% - 2.8em)); width: 1.5px; background: #52C6FF; box-shadow: 0 0 8px #52C6FF; z-index: 2; pointer-events: none; }
+
+/* UnPrecompose demo: caption precomps are picked, the panel's button is clicked, they open up into text layers */
+.up .plate { --hue: 150deg; opacity: .55; }
+.tl { position: absolute; z-index: 3; top: 15%; bottom: 13%; left: 4%; right: 33%; display: flex; flex-direction: column; background: rgba(12,13,17,.86); border: 1px solid rgba(255,255,255,.14); border-radius: 4px;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 24px 60px -20px rgba(0,0,0,.8); color: #C9CAD2; direction: ltr;
+  font: 500 11px/1 var(--mono); container-type: inline-size; translate: calc(var(--mx, 0) * 6px) calc(var(--my, 0) * 5px); transition: translate .4s cubic-bezier(.2,.8,.2,1); }
+.tl > * { font-size: clamp(8.5px, 2.9cqi, 13px); }
+.tl-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: .85em 1em; border-block-end: 1px solid rgba(255,255,255,.1); }
+.tl-tab { color: #fff; display: inline-flex; gap: .7em; align-items: center; }
+.tl-tab::before { content: ""; width: .8em; height: .8em; border-radius: 2px; background: #8FC3F0; }
+.tl-tc { color: #52C6FF; font-size: 1.2em; font-variant-numeric: tabular-nums; }
+.tl-body { position: relative; flex: 1; overflow: hidden; }
+.tl-ruler { position: absolute; top: 0; height: 8%; left: 40%; right: 0; border-block-end: 1px solid rgba(255,255,255,.1);
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1px, transparent 1px 10%) bottom / 100% 45% no-repeat,
+              repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 1px, transparent 1px 2.5%) bottom / 100% 22% no-repeat; }
+.ly { position: absolute; left: 0; right: 0; top: calc(11% + var(--r) * 17.5%); height: 15.5%; display: grid; grid-template-columns: 40% minmax(0, 1fr);
+  transition: top .6s cubic-bezier(.2,.8,.2,1), opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1); }
+.ly .nm { display: flex; align-items: center; gap: .6em; padding-inline: .8em; background: rgba(255,255,255,.035); border-block-end: 1px solid rgba(255,255,255,.06); white-space: nowrap; overflow: hidden; transition: background .2s, color .2s; }
+.ly .nm::before { content: ""; flex: none; width: .75em; height: .75em; border-radius: 2px; background: var(--c); }
+.ly .nm b { font-weight: 500; color: #7D7F8A; }
+.ly .nm .k { flex: none; display: grid; place-items: center; width: 1.35em; height: 1.2em; border: 1px solid rgba(255,255,255,.3); border-radius: 2px; font-size: .78em; color: #EDECE7; }
+.ly .nm .k.pc { border-style: double; border-width: 3px; width: 1.3em; height: 1.15em; }
+.ly .nm .he { direction: rtl; font-family: var(--body); font-size: 1.05em; overflow: hidden; text-overflow: ellipsis; }
+.ly .bar { position: relative; border-block-end: 1px solid rgba(255,255,255,.06); }
+.ly .bar::before { content: ""; position: absolute; left: calc(var(--s) * 100% + 2px); right: calc((1 - var(--e)) * 100% + 2px); top: 20%; bottom: 20%; border-radius: 2px;
+  background: color-mix(in srgb, var(--c) 42%, transparent); border: 1px solid color-mix(in srgb, var(--c) 80%, transparent); transition: background .2s, box-shadow .2s; }
+.ly.sel .nm { background: rgba(82,198,255,.2); color: #fff; }
+.ly.sel .bar::before { background: color-mix(in srgb, var(--c) 78%, transparent); box-shadow: 0 0 0 1px #fff; }
+.P1 { --r: 0; --c: #B9A6F0; } .P2 { --r: 1; --c: #B9A6F0; } .FT { --r: 2; --c: #7ACF8C; }
+.T1, .T2 { --r: 0; } .T3, .T4 { --r: 1; }
+.T1, .T2, .T3, .T4 { --c: #E58AC0; opacity: 0; transform: scaleY(.3); }
+.unpacked .P1, .unpacked .P2 { opacity: 0; transform: scaleY(.5); }
+.unpacked .T1 { --r: 0; } .unpacked .T2 { --r: 1; } .unpacked .T3 { --r: 2; } .unpacked .T4 { --r: 3; } .unpacked .FT { --r: 4; }
+.unpacked .T1, .unpacked .T2, .unpacked .T3, .unpacked .T4 { opacity: 1; transform: none; }
+.unpacked .T2 { transition-delay: .06s; } .unpacked .T3 { transition-delay: .12s; } .unpacked .T4 { transition-delay: .18s; }
+.ph { position: absolute; top: 0; bottom: 0; left: calc(40% + var(--ph, 0) * 60%); width: 1.5px; background: #52C6FF; box-shadow: 0 0 10px #52C6FF; z-index: 2; pointer-events: none; }
+.ph::before { content: ""; position: absolute; top: 0; left: -4.5px; border: 5px solid transparent; border-top: 6px solid #52C6FF; }
+/* the script's panel */
+.sui { position: absolute; z-index: 4; top: 15%; right: 4%; width: 26%; display: grid; gap: .7em; padding: 0 .8em .9em; background: #22242C; border: 1px solid rgba(255,255,255,.18); border-radius: 4px; direction: ltr;
+  box-shadow: 0 18px 40px -16px rgba(0,0,0,.8); font: 500 clamp(8.5px, 1.75cqi, 12.5px)/1.25 var(--body); color: #D9DAE0;
+  translate: calc(var(--mx, 0) * 9px) calc(var(--my, 0) * 7px); transition: translate .4s cubic-bezier(.2,.8,.2,1); }
+.sui-t { margin-inline: -.8em; padding: .7em .8em; border-block-end: 1px solid rgba(255,255,255,.1); font-family: var(--mono); color: #fff; letter-spacing: .04em; }
+.sui-b { padding: .6em .5em; text-align: center; border: 1px solid rgba(255,255,255,.22); border-radius: 3px; background: #2E3039; transition: background .15s, color .15s, border-color .15s; }
+.sui-b.hit { background: #52C6FF; color: #04141D; border-color: #52C6FF; }
+.sui-done { display: flex; gap: .5em; align-items: flex-start; color: #7ACF8C; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; }
+.sui-done.in { opacity: 1; transform: none; }
+.sui-done::before { content: ""; flex: none; width: 1em; height: .85em; margin-top: .15em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5.2 4.6 8.3 10.5 1.7' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5.2 4.6 8.3 10.5 1.7' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ptr { position: absolute; z-index: 7; left: 88%; top: 92%; width: clamp(11px, 2.2cqi, 16px); height: auto; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); pointer-events: none;
+  transition: left .55s cubic-bezier(.45,.05,.2,1), top .55s cubic-bezier(.45,.05,.2,1); }
+.ptr.clk { animation: clk .25s ease-out; }
+@keyframes clk { 50% { scale: .8; } }
+@media (max-width: 560px) { .gl-tl { bottom: 17.5%; } .up .hud.b { display: none; } .tl { right: 4%; bottom: 30%; } .sui { top: auto; bottom: 6%; right: 4%; left: 4%; width: auto; grid-template-columns: 1fr 1fr; padding-block-start: .8em; } .sui-t, .sui-done { display: none; } }
+
+/* made by: the way back to the portfolio */
+.maker-grid { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+@media (max-width: 860px) { .maker-grid { grid-template-columns: minmax(0, 1fr); } }
+.portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; border: 1px solid var(--line); overflow: hidden; background: var(--surface); }
+@media (max-width: 860px) { .portrait { max-width: 340px; width: 100%; margin-inline: auto; } }
+.p-bg { position: absolute; inset: 0; background:
+  radial-gradient(60% 50% at 50% 38%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 70%),
+  linear-gradient(0deg, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px) 0 0 / 100% 12.5%,
+  linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px) 0 0 / 12.5% 100%; }
+.p-bars { position: absolute; top: 0; inset-inline: 0; }
+.portrait img { position: absolute; bottom: 0; left: 50%; height: 86%; width: auto; max-width: none; translate: calc(-50% + var(--mx, 0) * 10px) calc(var(--my, 0) * 6px); transition: translate .5s cubic-bezier(.2,.8,.2,1), scale .5s cubic-bezier(.2,.8,.2,1); transform-origin: bottom center; filter: drop-shadow(0 20px 40px rgba(0,0,0,.35)); }
+.portrait:hover img { scale: 1.03; }
+.portrait::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 22%; background: linear-gradient(0deg, var(--surface), transparent); pointer-events: none; }
+.p-hud { position: absolute; z-index: 1; top: 18px; inset-inline: 16px; display: flex; justify-content: space-between; font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--muted); direction: ltr; }
+.maker-txt h2 { margin-block: 10px 18px; }
+.maker-txt p { color: var(--muted); font-size: 17px; max-width: 58ch; margin: 0 0 26px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.mini-lbl { display: block; margin-block: 34px 12px; }
+.mini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 640px) { .mini { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mini a { display: grid; gap: 8px; text-decoration: none; }
+.mini .th { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); background: #0A0B0F; transition: border-color .3s, box-shadow .3s, transform .35s cubic-bezier(.2,.8,.2,1); }
+.mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .3s; }
+.mini .th::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(8,9,12,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23fff'/%3E%3C/svg%3E") 55% 50% / 14px no-repeat; border: 1px solid rgba(255,255,255,.4); opacity: 0; scale: .7; transition: opacity .25s, scale .3s cubic-bezier(.2,.8,.2,1); }
+.mini a:hover .th { border-color: var(--accent); box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--accent) 60%, transparent); transform: translateY(-3px); }
+.mini a:hover img { transform: scale(1.07); filter: saturate(1.1) hue-rotate(12deg); }
+.mini a:hover .th::after { opacity: 1; scale: 1; }
+.mini .cl { font: 500 10.5px/1 var(--mono); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+.mini b { font-weight: 500; font-size: 13.5px; line-height: 1.35; transition: color .2s; }
+.mini a:hover b { color: var(--accent); }
+
+/* feedback */
+.fb { padding-block-start: 0; }
+.fb-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 64px); align-items: end; padding-block-start: clamp(48px, 7vw, 80px); border-block-start: 1px solid var(--line); }
+@media (max-width: 860px) { .fb-grid { grid-template-columns: minmax(0, 1fr); } }
+.fb h2 { margin-block: 10px 16px; }
+.fb p { color: var(--muted); margin: 0; max-width: 46ch; }
+.cc-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cc { display: grid; justify-items: center; gap: 10px; padding: 24px 14px 20px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; text-align: center; transition: border-color .25s, transform .25s; }
+.cc:hover { border-color: var(--accent); transform: translateY(-3px); }
+.cc .ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); color: var(--accent); transition: transform .4s cubic-bezier(.2,.8,.2,1), background .25s, color .25s, border-color .25s; }
+.cc:hover .ic { background: var(--accent); color: var(--accent-ink); border-color: transparent; transform: rotate(-8deg) scale(1.08); }
+.cc svg { width: 19px; height: 19px; fill: currentColor; }
+.cc b { font-weight: 600; }
+.cc small { font: 500 12px/1.3 var(--mono); color: var(--muted); direction: ltr; }
+
+/* scroll reveal (added by the script, so without it everything simply shows) */
+.rv { opacity: 0; translate: 0 26px; }
+.rv.in { opacity: 1; translate: none; transition: opacity .7s ease, translate .8s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
+
+/* the panel that opens on download: what happens next, and the showreel meanwhile */
+.dlg { padding: 0; border: 0; background: transparent; color: var(--fg); width: min(960px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: visible; }
+.dlg::backdrop { background: rgba(5,6,9,.76); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.dlg[open] { animation: dlgIn .55s cubic-bezier(.2,.8,.2,1); }
+.dlg[open]::backdrop { animation: fade .3s ease; }
+@keyframes dlgIn { from { opacity: 0; transform: translateY(22px) scale(.96); } }
+@keyframes fade { from { opacity: 0; } }
+.dlg-in { position: relative; max-height: calc(100dvh - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 40px 100px -30px rgba(0,0,0,.8); }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px 0; padding-inline: clamp(22px, 3.4vw, 38px) 12px; }
+.dlg-head .eyebrow { display: inline-flex; }
+.dlg-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(20px, 3.4vw, 40px); align-items: center; padding: clamp(10px, 1.6vw, 16px) clamp(22px, 3.4vw, 38px) clamp(22px, 3.4vw, 38px); }
+@media (max-width: 760px) { .dlg-grid { grid-template-columns: minmax(0, 1fr); } }
+.dlg-txt { min-width: 0; }
+.dlg h2 { font-size: clamp(2.6rem, 5.4vw, 4rem); margin-block: 0 14px; }
+.dlg p { color: var(--muted); margin: 0 0 14px; }
+.dlg .again { font-size: 14px; }
+.dlg-note { font-size: 13.5px; color: var(--fg) !important; padding: 10px 12px; border: 1px dashed var(--rec); background: color-mix(in srgb, var(--rec) 8%, transparent); }
+.dlg-while { color: var(--fg) !important; font-weight: 500; }
+.dlg .ctas { margin-block-start: 22px; }
+.dlg-x { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; transition: border-color .2s, rotate .3s cubic-bezier(.2,.8,.2,1); }
+.dlg-x::before, .dlg-x::after { content: ""; position: absolute; left: 12px; right: 12px; top: 50%; height: 1.5px; margin-top: -.75px; background: currentColor; rotate: 45deg; }
+.dlg-x::after { rotate: -45deg; }
+.dlg-x:hover { border-color: var(--fg); rotate: 90deg; }
+@keyframes crtOn { 0% { clip-path: inset(49.5% 0 49.5% 0); filter: brightness(2.4) saturate(0); } 40% { clip-path: inset(0 0 0 0); filter: brightness(1.5) saturate(.5); } 100% { clip-path: inset(0 0 0 0); filter: none; } }
+.dlg[open] .rbox { animation: crtOn .8s cubic-bezier(.3,.7,.2,1) .15s backwards; }
+@media (max-width: 760px) { .dlg-reel { max-width: 420px; width: 100%; margin-inline: auto; } }
+/* the showreel player: YouTube's own buttons are cut away, as on the main page */
+.rbox .poster { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; scale: 1.42; transition: opacity .6s; }
+.rbox .poster.hd { scale: 1.06; }
+.rbox.live .poster { opacity: 0; pointer-events: none; }
+.rbox .reel { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .5s; container-type: size; --ar: 1.25; }
+.rbox.live .reel { opacity: 1; }
+.vbox { position: absolute; inset: 0; overflow: hidden; }
+.vbox iframe { position: absolute; left: 0; top: -72px; width: 100%; height: calc(100% + 144px); border: 0; pointer-events: none; }
+@supports (width: 1cqw) {
+  .vbox { inset: auto; left: 50%; top: 50%; width: min(100cqw, 101cqh * var(--ar, 1.7778)); height: calc(min(100cqw, 101cqh * var(--ar, 1.7778)) / var(--ar, 1.7778)); translate: -50% -50%; }
+}
+.spin { position: absolute; z-index: 5; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid rgba(255,255,255,.22); border-top-color: #52C6FF; background: rgba(8,9,12,.82); box-shadow: 0 0 0 13px rgba(8,9,12,.82); opacity: 0; pointer-events: none; transition: opacity .2s; animation: spin .8s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+.rbox.wait .spin { opacity: 1; }
+.bigplay { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #EDECE7; cursor: pointer; }
+.bigplay:focus-visible { outline-offset: -4px; }
+.bigplay i { opacity: 0; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(8,9,12,.5); border: 1px solid rgba(255,255,255,.4); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: opacity .2s, background .2s, color .2s, transform .2s; }
+.bigplay svg { width: 22px; height: 22px; margin-left: 3px; fill: currentColor; }
+.rbox.paused .bigplay i, .rbox.idle .bigplay i, .bigplay:focus-visible i { opacity: 1; }
+.rbox:hover .bigplay i { background: #52C6FF; color: #04141D; border-color: transparent; transform: scale(1.06); }
+.snd { position: absolute; z-index: 5; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px 0 8px; border-radius: 30px; border: 1px solid transparent; font: 600 12px/1 var(--body); cursor: pointer;
+  background: #52C6FF; color: #04141D; animation: ring 2.2s ease-out infinite; transition: background .2s, color .2s; }
+.snd svg { width: 16px; height: 16px; fill: currentColor; }
+.snd .on, .snd[aria-pressed="true"] .off { display: none; }
+.snd[aria-pressed="true"] .on { display: block; }
+.snd[aria-pressed="true"] { background: rgba(8,9,12,.6); color: #EDECE7; border-color: rgba(255,255,255,.3); animation: none; }
+.rbox:not(.live) .snd { display: none; }
+@keyframes ring { from { box-shadow: 0 0 0 0 rgba(82,198,255,.7); } to { box-shadow: 0 0 0 9px transparent; } }
+.yt-out { position: absolute; z-index: 6; inset: auto 12px 12px auto; display: none; }
+.rbox.failed .yt-out { display: inline-flex; }
+.rbox.failed .bigplay { display: none; }
+
+/* mobile menu (as on the main page) */
+.menu-btn { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: none; cursor: pointer; position: relative; flex: 0 0 auto; }
+.menu-btn i { position: absolute; left: 12px; right: 12px; height: 1.5px; background: var(--fg); transition: transform .3s cubic-bezier(.2,.8,.2,1), top .3s; }
+.menu-btn i:first-child { top: 16px; } .menu-btn i:last-child { top: 24px; }
+.menu-btn[aria-expanded="true"] i:first-child { top: 20px; transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] i:last-child { top: 20px; transform: rotate(-45deg); }
+.mnav { position: fixed; inset: 0; z-index: 15; background: var(--bg); padding: calc(96px + env(safe-area-inset-top, 0px)) var(--gut) calc(28px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; justify-content: space-between; animation: mnavIn .35s cubic-bezier(.2,.8,.2,1); overflow-y: auto; }
+@keyframes mnavIn { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.mnav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.mnav li { display: flex; align-items: baseline; justify-content: space-between; border-block-end: 1px solid var(--line); padding-block: 10px; animation: mnavItem .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 50ms + 80ms); }
+@keyframes mnavItem { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.mnav a { font-family: var(--display); font-weight: 700; font-size: 3.4rem; line-height: 1; text-decoration: none; color: var(--fg); }
+.mnav a[aria-current] { color: var(--accent); }
+.mnav li span { color: var(--muted); font-size: 12px; }
+.mnav-foot { display: grid; gap: 10px; margin-block-start: 24px; }
+.mnav-foot a { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 1px solid var(--line); text-decoration: none; font: 600 15px/1.2 var(--body); }
+.mnav-foot a span:last-child { direction: ltr; color: var(--muted); font-family: var(--mono); font-size: 13px; font-weight: 500; }
+body.menu-open { overflow: hidden; }
+body.menu-open .cur { display: none; }
+@media (max-width: 820px) { .menu-btn { display: block; } }
+
+/* language switch glitch */
+body.swap main { animation: swap .32s steps(3) 1; }
+body.swap .bars { animation: barsFlick .32s steps(4) 1; }
+@keyframes swap { 0% { opacity: .35; filter: blur(2px); } 100% { opacity: 1; filter: none; } }
+@keyframes barsFlick { 0%, 50% { filter: invert(1); } 25%, 100% { filter: none; } }
+
+footer { padding-block: 36px 60px; border-block-start: 1px solid var(--line); }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 14px; }
+footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer nav a { transition: color .15s; }
+footer nav a:hover { color: var(--fg); }
+
+@media (max-width: 520px) {
+  .hero p.sub { font-size: 16.5px; }
+  .dl, .dl .btn { width: 100%; }
+  .dl .btn { justify-content: center; }
+  .cc-row { gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="skip">דילוג לתוכן</a>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="/">GalFrank<b>Studio</b></a>
+    <nav class="nav-links" aria-label="ראשי" data-i18n-aria="nav.main"><ul>
+      <li><a href="/#work" data-i18n="nav.work">עבודות</a></li>
+      <li><a href="/#about" data-i18n="nav.about">אודות</a></li>
+      <li><a href="/#services" data-i18n="nav.services">שירותים</a></li>
+      <li><a href="/#contact" data-i18n="nav.contact">צור קשר</a></li>
+      <li><a href="/tools/" aria-current="page" data-i18n="nav.tools">כלים</a></li>
+    </ul></nav>
+    <span class="stc" id="stc" aria-hidden="true">TC 00:00:00:00</span>
+    <button class="lang" id="langBtn" type="button" lang="en" aria-label="EN, switch to English">EN</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i></button>
+    <a class="btn btn-primary btn-sm" href="/#contact" data-i18n="cta.talk">בואו נדבר</a>
+  </div>
+  <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+</header>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<nav class="mnav" id="mnav" hidden aria-label="תפריט" data-i18n-aria="nav.menu">
+  <ol>
+    <li style="--i:0"><a href="/#work" data-i18n="nav.work">עבודות</a><span class="mono">01</span></li>
+    <li style="--i:1"><a href="/#about" data-i18n="nav.about">אודות</a><span class="mono">02</span></li>
+    <li style="--i:2"><a href="/#services" data-i18n="nav.services">שירותים</a><span class="mono">03</span></li>
+    <li style="--i:3"><a href="/#contact" data-i18n="nav.contact">צור קשר</a><span class="mono">04</span></li>
+    <li style="--i:4"><a href="#top" aria-current="page" data-i18n="nav.tools">כלים</a><span class="mono">05</span></li>
+  </ol>
+  <div class="mnav-foot" id="mnavFoot"></div>
+</nav>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero.eyebrow">פלאגינים · סקריפטים · חינם</span>
+        <h1 data-i18n-html="hero.title">כלים שחוסכים לי שעות.<br><em>עכשיו גם לכם.</em></h1>
+        <p class="sub" data-i18n="hero.sub"></p>
+      </div>
+      <nav class="jump" aria-label="הכלים" data-i18n-aria="hero.jump">
+        <a class="jc" href="#galim" style="--i:0"><span class="ab" aria-hidden="true">Pr</span><span><span class="nm">GALIM</span><small data-i18n="jump.galim"></small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="jc" href="#unprecompose" style="--i:1"><span class="ab" aria-hidden="true">Ae</span><span><span class="nm">UnPrecompose</span><small data-i18n="jump.unp"></small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </nav>
+    </div>
+    <div class="phone-note" id="phoneNote" hidden>
+      <span data-i18n="phone.note"></span>
+      <button class="btn btn-ghost btn-sm" type="button" id="shareBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5m-4.5 4.5L12 3.5 16.5 8M5 12v7.5h14V12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="phone.btn"></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="tool-sec" id="galim">
+  <div class="wrap">
+    <article class="tool" data-tool="galim" aria-labelledby="galim-h">
+      <div class="t-grid">
+        <div class="t-demo" aria-hidden="true">
+          <div class="viewer gl" id="glDemo" data-cursor>
+            <div class="plate"></div><div class="grain"></div><div class="safe"></div>
+            <div class="hud t"><span class="rec">GALIM · HE</span><span class="pill" id="glMode">POP-UP CAPTIONS</span></div>
+            <div class="gl-pop" id="glPop"></div>
+            <div class="gl-line" id="glLine"></div>
+            <div class="gl-tl">
+              <div class="gl-lane"><b>V2</b><div class="gl-trk" id="glV2"></div></div>
+              <div class="gl-lane"><b>C1</b><div class="gl-trk" id="glC1"></div></div>
+              <div class="gl-lane"><b>A1</b><div class="gl-trk"><div class="gl-wave" id="glWave"></div></div></div>
+              <div class="gl-ph"></div>
+            </div>
+            <div class="hud b"><span>PREMIERE PRO</span><span class="tc" id="glTc">00:00:00:00</span></div>
+          </div>
+        </div>
+        <div class="t-info">
+          <span class="eyebrow">TOOL 01 · PREMIERE PRO PANEL</span>
+          <span class="appbig"><span class="ab" aria-hidden="true">Pr</span><span data-i18n="galim.app">ל-Adobe Premiere Pro בלבד</span></span>
+          <div class="t-name"><h2 id="galim-h">GALIM</h2><span class="t-he" lang="he">גלים</span></div>
+          <p class="tagline" data-i18n="galim.tagline"></p>
+          <p class="t-desc" data-i18n="galim.desc"></p>
+          <ul class="facts" data-facts="galim"></ul>
+          <div class="dl" data-dl="galim"></div>
+          <p class="os-hint" data-hint="galim" hidden></p>
+          <div class="t-meta"><span>v1.5</span><span>WINDOWS 10/11</span><span>macOS 13.4+&lrm;</span><span data-i18n="meta.free">FREE</span></div>
+        </div>
+      </div>
+      <div class="t-more" data-tabs="galim"></div>
+    </article>
+  </div>
+</section>
+
+<section class="tool-sec" id="unprecompose">
+  <div class="wrap">
+    <article class="tool flip" data-tool="unprecompose" aria-labelledby="unp-h">
+      <div class="t-grid">
+        <div class="t-demo" aria-hidden="true">
+          <div class="viewer up" id="upDemo" data-cursor>
+            <div class="plate"></div><div class="grain"></div>
+            <div class="hud t"><span class="rec">UNPRECOMPOSE.JSX</span><span>AFTER EFFECTS</span></div>
+            <div class="tl" id="upTl">
+              <div class="tl-top"><span class="tl-tab">Main Comp</span><span class="tl-tc" id="upTc">00:00:00:00</span></div>
+              <div class="tl-body">
+                <div class="tl-ruler"></div>
+                <div class="ly P1" style="--s:.03;--e:.5"><span class="nm"><b>1</b><i class="k pc"></i>Captions_01</span><span class="bar"></span></div>
+                <div class="ly P2" style="--s:.52;--e:.97"><span class="nm"><b>2</b><i class="k pc"></i>Captions_02</span><span class="bar"></span></div>
+                <div class="ly T1" style="--s:.03;--e:.25"><span class="nm"><b>1</b><i class="k">T</i><span class="he">שלום לכולם</span></span><span class="bar"></span></div>
+                <div class="ly T2" style="--s:.27;--e:.5"><span class="nm"><b>2</b><i class="k">T</i><span class="he">היום נדבר על</span></span><span class="bar"></span></div>
+                <div class="ly T3" style="--s:.52;--e:.74"><span class="nm"><b>3</b><i class="k">T</i><span class="he">עריכה מהירה</span></span><span class="bar"></span></div>
+                <div class="ly T4" style="--s:.76;--e:.97"><span class="nm"><b>4</b><i class="k">T</i><span class="he">בלי לחפור</span></span><span class="bar"></span></div>
+                <div class="ly FT" style="--s:0;--e:1"><span class="nm"><b>3</b>Footage.mp4</span><span class="bar"></span></div>
+                <div class="ph"></div>
+              </div>
+            </div>
+            <div class="sui">
+              <div class="sui-t">UnPrecompose</div>
+              <div class="sui-b" id="upB1">Un-Precompose Selected Layers</div>
+              <div class="sui-b">Un-Precompose Selected Comps</div>
+              <div class="sui-done" id="upDone">Ctrl+Z undoes the whole run</div>
+            </div>
+            <svg class="ptr" id="upPtr" viewBox="0 0 12 18"><path d="M1 1v14l3.6-3.3 2.4 5.4 2.3-1-2.4-5.3H12z" fill="#fff" stroke="#000" stroke-width="1" stroke-linejoin="round"/></svg>
+            <div class="hud b"><span>SCRIPTUI PANEL</span><span></span></div>
+          </div>
+        </div>
+        <div class="t-info">
+          <span class="eyebrow">TOOL 02 · AFTER EFFECTS SCRIPT</span>
+          <span class="appbig"><span class="ab" aria-hidden="true">Ae</span><span data-i18n="unp.app">ל-Adobe After Effects בלבד</span></span>
+          <div class="t-name"><h2 id="unp-h">UnPrecompose</h2></div>
+          <p class="tagline" data-i18n="unp.tagline"></p>
+          <p class="t-desc" data-i18n="unp.desc"></p>
+          <ul class="facts" data-facts="unprecompose"></ul>
+          <div class="dl" data-dl="unprecompose"></div>
+          <div class="t-meta"><span>SCRIPTUI PANEL</span><span>&lrm;.JSX</span><span>AE 2027 · WINDOWS</span><span data-i18n="meta.free">FREE</span></div>
+        </div>
+      </div>
+      <div class="t-more" data-tabs="unprecompose"></div>
+    </article>
+    <p class="adobe-note" data-i18n="adobe"></p>
+  </div>
+</section>
+
+<section class="maker" id="maker">
+  <div class="wrap maker-grid">
+    <figure class="portrait" id="portrait">
+      <div class="p-bg" aria-hidden="true"></div>
+      <div class="bars p-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <img src="/img/gal-640.webp" srcset="/img/gal-640.webp 640w, /img/gal-960.webp 960w" sizes="(max-width: 860px) 340px, 440px" alt="Gal Frank" width="1280" height="1157" loading="lazy" decoding="async">
+      <figcaption class="p-hud" aria-hidden="true"><span class="rec">CAM A</span><span>GAL FRANK</span></figcaption>
+    </figure>
+    <div class="maker-txt">
+      <span class="eyebrow">MADE BY</span>
+      <h2 data-i18n="maker.title">מי בנה את זה?</h2>
+      <p data-i18n="maker.p"></p>
+      <div class="ctas">
+        <button class="btn btn-primary" type="button" data-reel="maker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor"/></svg><span data-i18n="maker.reel">צפו בשואוריל</span></button>
+        <a class="btn btn-ghost" href="/#work" data-i18n="maker.work">לכל העבודות</a>
+      </div>
+      <span class="eyebrow mini-lbl" data-i18n="maker.recent">מהעבודות שלי</span>
+      <ul class="mini" id="mini"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="fb" id="feedback">
+  <div class="wrap">
+    <div class="fb-grid">
+      <div>
+        <span class="eyebrow">NOTES · FEEDBACK</span>
+        <h2 data-i18n="fb.title">מצאתם באג? יש רעיון?</h2>
+        <p data-i18n="fb.p"></p>
+      </div>
+      <div class="cc-row" id="ccRow"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span data-i18n="footer.copy">© 2026 גל פרנק סטודיו</span>
+    <nav aria-label="קישורים בתחתית העמוד" data-i18n-aria="nav.footer"><a href="/" data-i18n="nav.home">לאתר הראשי</a><a href="/#work" data-i18n="nav.work">עבודות</a><a href="/#contact" data-i18n="nav.contact">צור קשר</a></nav>
+  </div>
+</footer>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-in">
+    <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="dlg-head">
+      <span class="eyebrow rec" id="dlgEye">DOWNLOAD</span>
+      <button class="dlg-x" type="button" id="dlgX" aria-label="סגירה" data-i18n-aria="dlg.close"></button>
+    </div>
+    <div class="dlg-grid">
+      <div class="dlg-txt">
+        <h2 id="dlgTitle">השואוריל שלי.</h2>
+        <p id="dlgMsg"></p>
+        <p class="dlg-note" id="dlgNote" hidden></p>
+        <p class="again" id="dlgAgainP" hidden><a id="dlgAgain" href="#" target="_blank" rel="noopener"></a></p>
+        <p class="dlg-while" id="dlgWhile"></p>
+        <div class="ctas">
+          <a class="btn btn-primary btn-sm" href="/#work" data-i18n="dlg.work">לכל העבודות</a>
+          <a class="btn btn-ghost btn-sm" href="/#contact" data-i18n="cta.talk">בואו נדבר</a>
+        </div>
+      </div>
+      <div class="dlg-reel">
+        <div class="viewer rbox idle" id="rbox" data-cursor>
+          <img class="poster" id="rPoster" src="https://i.ytimg.com/vi/o4o1LXvFJ8A/hqdefault.jpg" alt="" onerror="this.remove()">
+          <div class="reel"><div class="vbox"><div id="reelPlayer"></div></div></div>
+          <span class="spin" aria-hidden="true"></span>
+          <button class="bigplay" id="rPlay" type="button" aria-label="ניגון"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg></i></button>
+          <div class="hud t"><span class="rec">GF_REEL_2026</span><span>25 FPS · 5:4</span></div>
+          <button class="snd" id="sndBtn" type="button" aria-pressed="false" aria-label="הפעלת סאונד"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M16 9.5l5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="sndLbl"></span></button>
+          <a class="btn btn-primary btn-sm yt-out" href="https://youtu.be/o4o1LXvFJ8A" target="_blank" rel="noopener" data-i18n="reel.yt">צפו ביוטיוב</a>
+          <div class="hud b"><span></span><span class="tc" id="rTc">00:00:00:00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ===================== CONTENT =====================
+   The two tools. Everything said about them comes from the owner's own description; don't add features, numbers or claims.
+   files[].url = the download link. GALIM's ZIPs (149 / 215 MB) are too big to host with the site (25 MiB per file):
+   they go on Google Drive ("Anyone with the link"); host them exactly as they are, never unzip and re-zip (it can break the Mac installer).
+   UnPrecompose is one small .jsx, so it can sit on the site itself (e.g. "/downloads/UnPrecompose.jsx").
+   Leave url "" while there is no file: the button then opens the panel with a "preview" note and downloads nothing.
+   The words for each tool (description, features, requirements, install steps) are in T below, in Hebrew and English. */
+const CONFIG = {
+  whatsapp: "972549254435",
+  email: "GalFrankStudio@gmail.com",
+  showreel: "o4o1LXvFJ8A",            // YouTube id of the showreel (same video as the main page)
+  mixpanel: "d62c7f35fb49554cf8a86177945fe81f",   // visitor stats, as on the main page. "" = no stats
+  tools: [
+    { id: "galim", name: "GALIM", version: "1.5",
+      files: [{ os: "win", url: "", size: "149 MB" }, { os: "mac", url: "", size: "215 MB" }] },
+    { id: "unprecompose", name: "UnPrecompose", version: "",
+      files: [{ os: "jsx", url: "", size: ".jsx" }] }
+  ],
+  // a few projects from the main page, shown under "Who made these?" (they link to the work section there)
+  work: [
+    { yt: "_I6NwyulsNI", client: "EL AL",  he: "אביב אלוש בפרסומת לאל על",          en: "Aviv Alush in an EL AL ad" },
+    { yt: "hPZs5GoSZ_g", client: "Awareness", he: "סרטון מודעות לאנדומטריוזיס",      en: "Endometriosis awareness video" },
+    { yt: "kDnVEXnvuYw", client: "Leumit", he: "לאומית: סרטון אנימציה לעולים חדשים", en: "Leumit: animated video for new immigrants" },
+    { yt: "qz4KccE5tec", client: "Amdocs", he: "Amdocs Go Green",                    en: "Amdocs Go Green" }
+  ]
+};
+
+const P = (s) => '<span class="path" dir="ltr">' + s + "</span>";
+const T = {
+  he: {
+    "skip": "דילוג לתוכן", "nav.work": "עבודות", "nav.about": "אודות", "nav.services": "שירותים", "nav.contact": "צור קשר", "nav.tools": "כלים",
+    "nav.home": "לאתר הראשי", "nav.main": "ראשי", "nav.menu": "תפריט", "nav.footer": "קישורים בתחתית העמוד", "cta.talk": "בואו נדבר",
+    "hero.eyebrow": "פלאגינים · סקריפטים · חינם",
+    "hero.title": "כלים שחוסכים לי שעות.<br><em>עכשיו גם לכם.</em>",
+    "hero.sub": "שני כלים חינמיים שבניתי לעבודה שלי, כל אחד לתוכנה אחרת של Adobe. הם לא תלויים זה בזה: בוחרים את מה שצריך, מורידים ומתחילים לעבוד.",
+    "hero.jump": "הכלים", "jump.galim": "כתוביות בעברית · ל-Premiere Pro", "jump.unp": "פריקומפים בחזרה לשכבות טקסט · ל-After Effects",
+    "phone.note": "הכלים עובדים במחשב, בתוך Premiere ו-After Effects. גולשים מהטלפון? שלחו לעצמכם את הקישור.", "phone.btn": "שליחת הקישור", "phone.copied": "הקישור הועתק",
+    "meta.free": "חינם",
+    "dl.win": "הורדה ל-Windows", "dl.mac": "הורדה ל-Mac", "dl.jsx": "הורדת הסקריפט", "dl.opening": "פותח את Drive…", "dl.preparing": "מכין…", "dl.starting": "מתחיל…",
+    "os.mac": "זיהינו Mac: הכפתור המודגש מתאים למחשב שלכם", "os.win": "זיהינו Windows: הכפתור המודגש מתאים למחשב שלכם",
+    "inst.step": "STEP",
+    "galim.app": "ל-Adobe Premiere Pro בלבד",
+    "galim.tagline": "גנרטור לכתוביות ישראליות מטורפות",
+    "galim.desc": "פאנל בתוך Premiere שמקשיב לטיימליין, מתמלל את הדיבור בעברית ויוצר את הכתוביות, בלי לצאת מ-Premiere.",
+    "galim.facts": ["עובד על המחשב שלכם, בלי חשבון", "שום אודיו לא עולה לרשת", "רק מוסיף לפרויקט, אף פעם לא מוחק"],
+    "galim.tabs": ["מה הוא עושה", "דרישות", "התקנה", "רישיון"],
+    "galim.feat": [
+      "מתמלל את כל הטיימליין או רק בין In ל-Out, מערוצי האודיו שתבחרו",
+      "כתוביות רגילות: נכנסות למסלול כתוביות אמיתי של Premiere",
+      "כתוביות קופצות: כתוביות מונפשות מילה אחרי מילה לרילס ושורטס, ב-7 סגנונות, כקליפ וידאו שקוף על מסלול וידאו ריק",
+      "מחלק שורות לפי המשמעות של המשפט, לא רק לפי מספר מילים",
+      "מתקנים מילים בתוך הפאנל, וגוררים מילים בין שורות",
+      "מסמן מילים שכדאי לבדוק",
+      "מילון אישי לשמות ולמותגים, והוא יכול להציע מילים חדשות מתוך התיקונים שלכם",
+      "חיפוש בתמלול, רשימה של שתיקות ארוכות, וייצוא ל-TXT או SRT",
+      "מראה בערך כמה זמן ייקח התמלול וכמה זמן נשאר",
+      "עובד על המחשב שלכם: בלי חשבון, ושום אודיו לא עולה לרשת",
+      "רק מוסיף לפרויקט: אף פעם לא מוחק או חותך כלום, ולפני שהוא מוסיף הוא שומר גיבוי של קובץ הפרויקט שנשמר לאחרונה"
+    ],
+    "galim.req": [
+      ["Premiere Pro", "גרסה 15.4 ומעלה"],
+      ["Windows", "Windows 10 או 11"],
+      ["Mac", "macOS 13.4 ומעלה (Apple Silicon ו-Intel)"],
+      ["מקום בדיסק", "כ-3GB פנויים"],
+      ["אינטרנט", "רק בהתקנה הראשונה (הורדה של 1.6GB)"],
+      ["שפה", "הממשק בעברית, והוא בנוי לדיבור בעברית"]
+    ],
+    "galim.inst": ["פתחו את קובץ ה-ZIP.", "סגרו את Premiere.", "הריצו את " + P("INSTALL-Windows") + " או " + P("INSTALL-Mac") + ".", "ב-Premiere: " + P("Window › Extensions › GALIM") + "."],
+    "galim.instNote": "תוכנות ההתקנה לא חתומות, ולכן בפעם הראשונה Windows ו-Mac מציגים אזהרת אבטחה. קובץ ה-README שבתוך כל ZIP מסביר על מה ללחוץ.",
+    "galim.lic": "חינם לשימוש, גם בעבודות בתשלום, ומותר לשתף אותו כמו שהוא, בלי שינויים. אסור למכור אותו, לשנות לו את השם או להסיר את הקרדיט. הנוסח המלא נמצא בקובץ LICENSE.txt שבתוך כל ZIP.",
+    "unp.app": "ל-Adobe After Effects בלבד",
+    "unp.tagline": "מחזיר פריקומפים של כתוביות לשכבות טקסט שאפשר לערוך",
+    "unp.desc": "כשהכתוביות תקועות בתוך פריקומפים, הסקריפט מוציא את שכבות הטקסט לקומפוזיציה הראשית, עם אותו תזמון ואותו מראה, כדי שתוכלו לערוך אותן ישירות. אחר כך הוא מוחק את הפריקומפים שהתרוקנו.",
+    "unp.facts": ["פאנל סקריפט, קובץ \u2066.jsx\u2069 אחד", "Ctrl+Z אחד מבטל את כל הפעולה", "אני משתמש בו ב-After Effects 2027 על Windows"],
+    "unp.tabs": ["איך משתמשים", "מה לא עובר", "התקנה"],
+    "unp.use": ["בטיימליין: בחרו את הפריקומפים של הכתוביות ולחצו " + P("Un-Precompose Selected Layers") + ".", "או בחלון Project: בחרו קומפוזיציות ולחצו " + P("Un-Precompose Selected Comps") + ".", "Ctrl+Z אחד מבטל את כל הפעולה."],
+    "unp.lim": ["אפקטים, מסכות, שקיפות (Opacity) ומצבי מיזוג שנמצאים על שכבת הפריקומפ עצמה לא עוברים, והסקריפט מציג רשימה של מה שלא עבר.", "הוא מדלג על פריקומפים עם Time Remapping או Time Stretch."],
+    "unp.inst": ["העתיקו את הקובץ לתיקייה " + P("Support Files\\Scripts\\ScriptUI Panels") + " שבתוך התיקייה של After Effects.", "הפעילו מחדש את After Effects.", "פתחו את הסקריפט מתפריט " + P("Window") + "."],
+    "adobe": "GALIM ו-UnPrecompose הם כלים עצמאיים של Gal Frank Studio. הם לא קשורים ל-Adobe ולא מאושרים על ידה. Adobe, Premiere Pro ו-After Effects הם סימנים מסחריים של Adobe.",
+    "maker.title": "מי בנה את זה?",
+    "maker.p": "אני גל פרנק, עורך וידאו ומעצב מושן עם יותר מ-10 שנות ניסיון. ביום-יום אני עורך פרסומות, סרטי תדמית ותוכן למותגים כמו אל על, אינטל ולאומית, ואת הכלים האלה בניתי כדי לעבוד מהר יותר.",
+    "maker.reel": "צפו בשואוריל", "maker.work": "לכל העבודות", "maker.recent": "מהעבודות שלי",
+    "fb.title": "מצאתם באג? יש רעיון?", "fb.p": "ספרו לי. אני משפר את הכלים לפי מה שעורכים באמת צריכים.",
+    "fb.wa": "וואטסאפ", "fb.mail": "אימייל", "fb.waText": "היי גל, לגבי הכלים באתר: ", "fb.mailSubject": "פידבק על הכלים",
+    "dlg.close": "סגירה", "dlg.work": "לכל העבודות",
+    "dlg.dl.title": "{tool} בדרך אליכם.",
+    "dlg.dl.drive": "Google Drive נפתח בלשונית חדשה. בקבצים גדולים Google שואלים אם להוריד בלי סריקת וירוסים: לחצו Download anyway.",
+    "dlg.dl.site": "ההורדה התחילה. הקובץ יופיע בתיקיית ההורדות שלכם.",
+    "dlg.dl.preview": "תצוגה מקדימה: הקישור להורדה עוד לא מחובר, אז שום קובץ לא יורד.",
+    "dlg.dl.again": "לא נפתח? לחצו כאן",
+    "dlg.dl.while": "בזמן שזה יורד, דקה מהשואוריל שלי:",
+    "dlg.reel.title": "השואוריל שלי.",
+    "dlg.reel.msg": "פרסומות, סרטי תדמית, מושן ותוכן למותגים. ככה נראית העבודה שלי ביום-יום.",
+    "dlg.reel.while": "רוצים לראות עוד? כל העבודות מחכות באתר.",
+    "reel.label": "שואוריל 2026", "reel.play": "ניגון השואוריל", "reel.pause": "השהיית השואוריל", "reel.sound": "סאונד", "reel.unmute": "הפעלת סאונד", "reel.mute": "השתקה", "reel.yt": "צפו ביוטיוב",
+    "footer.copy": "© {y} גל פרנק סטודיו"
+  },
+  en: {
+    "skip": "Skip to content", "nav.work": "Work", "nav.about": "About", "nav.services": "Services", "nav.contact": "Contact", "nav.tools": "Tools",
+    "nav.home": "Main site", "nav.main": "Main", "nav.menu": "Menu", "nav.footer": "Footer links", "cta.talk": "Let's talk",
+    "hero.eyebrow": "Plugins · Scripts · Free",
+    "hero.title": "Tools that save me hours.<br><em>Now they're yours.</em>",
+    "hero.sub": "Two free tools I built for my own work, each for a different Adobe app. They don't depend on each other: pick the one you need, download it and get going.",
+    "hero.jump": "The tools", "jump.galim": "Hebrew captions · for Premiere Pro", "jump.unp": "Caption precomps back to text layers · for After Effects",
+    "phone.note": "These tools run on a computer, inside Premiere and After Effects. On your phone? Send yourself the link.", "phone.btn": "Send the link", "phone.copied": "Link copied",
+    "meta.free": "Free",
+    "dl.win": "Download for Windows", "dl.mac": "Download for Mac", "dl.jsx": "Download the script", "dl.opening": "Opening Drive…", "dl.preparing": "Preparing…", "dl.starting": "Starting…",
+    "os.mac": "Looks like a Mac: the highlighted button is yours", "os.win": "Looks like Windows: the highlighted button is yours",
+    "inst.step": "STEP",
+    "galim.app": "For Adobe Premiere Pro only",
+    "galim.tagline": "A generator for insanely good Israeli captions",
+    "galim.desc": "A panel inside Premiere that listens to the timeline, transcribes the Hebrew speech and creates the captions, all without leaving Premiere.",
+    "galim.facts": ["Runs on your computer, no account", "No audio is uploaded", "Only adds to the project, never deletes"],
+    "galim.tabs": ["What it does", "Requirements", "Install", "License"],
+    "galim.feat": [
+      "Transcribes the whole timeline or only In to Out, from the audio tracks you choose",
+      "Regular captions: go onto a real Premiere caption track",
+      "Pop-up captions: animated word-by-word captions for reels and shorts, in 7 styles, placed as a transparent video clip on an empty video track",
+      "Splits lines by the meaning of the sentence, not just by word count",
+      "Fix words in the panel, and drag words between lines",
+      "Marks words worth checking",
+      "Personal dictionary for names and brands, and it can suggest new entries from your corrections",
+      "Search the transcript, list long silences, export TXT or SRT",
+      "Shows roughly how long a transcription will take and how much time is left",
+      "Works on your own computer: no account, and no audio is uploaded",
+      "Only adds to the project: it never deletes or cuts anything, and it backs up the last saved project file before adding"
+    ],
+    "galim.req": [
+      ["Premiere Pro", "15.4 or newer"],
+      ["Windows", "Windows 10 or 11"],
+      ["Mac", "macOS 13.4 or newer (Apple Silicon and Intel)"],
+      ["Disk", "About 3 GB free"],
+      ["Internet", "For the first install only (1.6 GB download)"],
+      ["Language", "The interface is in Hebrew, and it is made for Hebrew speech"]
+    ],
+    "galim.inst": ["Open the ZIP.", "Close Premiere.", "Run " + P("INSTALL-Windows") + " or " + P("INSTALL-Mac") + ".", "In Premiere: " + P("Window › Extensions › GALIM") + "."],
+    "galim.instNote": "The installers aren't signed, so Windows and Mac show a security warning the first time. The README inside each ZIP explains what to click.",
+    "galim.lic": "Free to use, also for paid work, and free to share unchanged. No selling, renaming or removing the credit. The full text is in LICENSE.txt inside each ZIP.",
+    "unp.app": "For Adobe After Effects only",
+    "unp.tagline": "Turns caption precomps back into editable text layers",
+    "unp.desc": "When captions are stuck inside precomps, it pulls the text layers out into the main comp with the same timing and look, so you can edit them directly. Then it removes the empty precomps.",
+    "unp.facts": ["A script panel, one .jsx file", "One Ctrl+Z undoes the whole run", "I use it in After Effects 2027 on Windows"],
+    "unp.tabs": ["How to use", "Limits", "Install"],
+    "unp.use": ["In the timeline: select the caption precomps and click " + P("Un-Precompose Selected Layers") + ".", "Or in the Project panel: select comps and click " + P("Un-Precompose Selected Comps") + ".", "One Ctrl+Z undoes the whole run."],
+    "unp.lim": ["Effects, masks, opacity and blending modes on the precomp layer itself don't carry over, and it lists what was lost.", "It skips precomps with time remapping or time stretch."],
+    "unp.inst": ["Copy the file into " + P("Support Files\\Scripts\\ScriptUI Panels") + " inside the After Effects folder.", "Restart After Effects.", "Open it from the " + P("Window") + " menu."],
+    "adobe": "GALIM and UnPrecompose are independent tools by Gal Frank Studio, not affiliated with or endorsed by Adobe. Adobe, Premiere Pro and After Effects are trademarks of Adobe.",
+    "maker.title": "Who made these?",
+    "maker.p": "I'm Gal Frank, a video editor and motion designer with 10+ years of experience. By day I edit commercials, brand films and content for brands like EL AL, Intel and Leumit, and I built these tools to work faster.",
+    "maker.reel": "Watch the showreel", "maker.work": "See all my work", "maker.recent": "From my work",
+    "fb.title": "Found a bug? Got an idea?", "fb.p": "Tell me. I improve these tools based on what editors actually need.",
+    "fb.wa": "WhatsApp", "fb.mail": "Email", "fb.waText": "Hi Gal, about the tools on your site: ", "fb.mailSubject": "Feedback on your tools",
+    "dlg.close": "Close", "dlg.work": "See all my work",
+    "dlg.dl.title": "{tool} is on its way.",
+    "dlg.dl.drive": "Google Drive opened in a new tab. For big files Google asks whether to download without a virus scan: click Download anyway.",
+    "dlg.dl.site": "Your download has started. You'll find the file in your Downloads folder.",
+    "dlg.dl.preview": "Preview: the download link isn't connected yet, so nothing downloads.",
+    "dlg.dl.again": "Didn't open? Click here",
+    "dlg.dl.while": "While it downloads, a minute of my showreel:",
+    "dlg.reel.title": "My showreel.",
+    "dlg.reel.msg": "Commercials, brand films, motion and content for brands. This is what my days look like.",
+    "dlg.reel.while": "Want more? All my work is on the site.",
+    "reel.label": "Showreel 2026", "reel.play": "Play the showreel", "reel.pause": "Pause the showreel", "reel.sound": "Sound", "reel.unmute": "Sound on", "reel.mute": "Mute", "reel.yt": "Watch on YouTube",
+    "footer.copy": "© {y} Gal Frank Studio"
+  }
+};
+
+const SOCIAL = {"wa": {"w": 448, "h": 512, "d": "M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"}, "mail": {"w": 512, "h": 512, "d": "M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"}};
+
+/* ===================== HELPERS ===================== */
+const $ = (s) => document.querySelector(s);
+let lang = "he";
+const t = (k) => (T[lang][k] != null ? T[lang][k] : T.he[k] != null ? T.he[k] : k);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ico = (k) => '<svg viewBox="0 0 ' + SOCIAL[k].w + " " + SOCIAL[k].h + '" aria-hidden="true"><path d="' + SOCIAL[k].d + '"/></svg>';
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const pad = (n) => String(n).padStart(2, "0");
+const toTC = (s, withHours = true) => {
+  const total = Math.floor(s * 25), f = total % 25, sec = Math.floor(total / 25) % 60, min = Math.floor(total / 1500) % 60, hr = Math.floor(total / 90000);
+  return (withHours ? pad(hr) + ":" : "") + pad(min) + ":" + pad(sec) + ":" + pad(f);
+};
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const DL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="arr" d="M12 3.5v11.5m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const TID = { galim: "galim", unprecompose: "unp" };   // tool id → its key in T
+
+/* which computer this is: the matching GALIM button comes first and is highlighted */
+const OS = (() => {
+  const ua = navigator.userAgent || "", p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  if (/android|iphone|ipad|ipod/i.test(ua) || (/mac/i.test(p) && navigator.maxTouchPoints > 1)) return "mobile";
+  if (/mac/i.test(p) || /Mac OS X/.test(ua)) return "mac";
+  if (/win/i.test(p) || /Windows/.test(ua)) return "win";
+  return "";
+})();
+
+/* ===================== TEXT + RENDERING ===================== */
+function renderText() {
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n).replace("{y}", new Date().getFullYear())));
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml).split("<br>").map((l, i) => '<span class="w" style="animation-delay:' + i * 110 + 'ms">' + l + "</span>").join("<br>")));
+  $("#langBtn").textContent = lang === "he" ? "EN" : "עב";
+  $("#langBtn").lang = lang === "he" ? "en" : "he";
+  $("#langBtn").setAttribute("aria-label", lang === "he" ? "EN, switch to English" : "עב, מעבר לעברית");
+  const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t("fb.waText"));
+  const mail = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(t("fb.mailSubject"));
+  $("#ccRow").innerHTML =
+    '<a class="cc" href="' + esc(wa) + '" target="_blank" rel="noopener"><span class="ic">' + ico("wa") + "</span><b>" + t("fb.wa") + "</b><small>054-925-4435</small></a>" +
+    '<a class="cc" href="' + esc(mail) + '"><span class="ic">' + ico("mail") + "</span><b>" + t("fb.mail") + "</b><small>" + esc(CONFIG.email).replace("@", "@<wbr>") + "</small></a>";
+  $("#mnavFoot").innerHTML =
+    '<a href="' + esc(wa) + '" target="_blank" rel="noopener"><span>' + t("fb.wa") + "</span><span>054-925-4435</span></a>" +
+    '<a href="' + esc(mail) + '"><span>' + t("fb.mail") + "</span><span>" + esc(CONFIG.email) + "</span></a>";
+  $("#mini").innerHTML = CONFIG.work.map((w, i) =>
+    '<li style="--i:' + i + '"><a href="/#work"><span class="th"><img src="https://i.ytimg.com/vi/' + w.yt + '/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></span>' +
+    '<span class="cl">' + esc(w.client) + "</span><b>" + esc(w[lang]) + "</b></a></li>").join("");
+  CONFIG.tools.forEach(renderTool);
+  renderPanelText();
+  reelUI();
+}
+
+/* the files for this computer first */
+const orderFiles = (files) => files.slice().sort((a, b) => (b.os === OS) - (a.os === OS));
+const isSite = (url) => /^\/(?!\/)/.test(url);   // a file on this site (not a link elsewhere)
+const tabState = {};
+function renderTool(tl) {
+  const k = TID[tl.id], files = orderFiles(tl.files);
+  document.querySelector('[data-facts="' + tl.id + '"]').innerHTML = t(k + ".facts").map((f) => "<li>" + esc(f) + "</li>").join("");
+  document.querySelector('[data-dl="' + tl.id + '"]').innerHTML = files.map((f, j) =>
+    '<a class="btn ' + (j === 0 ? "btn-primary" : "btn-ghost") + ' dlb" href="' + esc(f.url || "#" + tl.id) + '"' +
+    (f.url ? (isSite(f.url) ? " download" : ' target="_blank" rel="noopener"') : "") +
+    ' data-tool="' + tl.id + '" data-os="' + f.os + '"><span class="fill"></span>' + DL_ICON + '<span class="lb">' + t("dl." + f.os) + "</span><small>" + esc(f.size) + "</small></a>").join("");
+  const hint = document.querySelector('[data-hint="' + tl.id + '"]');
+  if (hint) { const show = files.length > 1 && files.some((f) => f.os === OS); hint.hidden = !show; if (show) hint.textContent = t("os." + OS); }
+  /* the details, as tabs */
+  const step = (html, i, tag) => '<li style="--i:' + i + '"><span>' + (tag || t("inst.step") + " " + pad(i + 1)) + "</span><span>" + html + "</span></li>";
+  const panels = tl.id === "galim"
+    ? ['<ul class="feat">' + t("galim.feat").map((f, i) => '<li style="--i:' + i + '">' + esc(f) + "</li>").join("") + "</ul>",
+       '<dl class="req">' + t("galim.req").map(([a, b]) => "<dt>" + esc(a) + "</dt><dd>" + esc(b) + "</dd>").join("") + "</dl>",
+       '<ol class="steps">' + t("galim.inst").map((s, i) => step(s, i)).join("") + '</ol><p class="t-note">' + esc(t("galim.instNote")) + "</p>",
+       '<p class="t-lic">' + esc(t("galim.lic")) + "</p>"]
+    : ['<ol class="steps">' + t("unp.use").map((s, i) => step(s, i)).join("") + "</ol>",
+       '<ul class="feat">' + t("unp.lim").map((f, i) => '<li style="--i:' + i + '">' + esc(f) + "</li>").join("") + "</ul>",
+       '<ol class="steps">' + t("unp.inst").map((s, i) => step(s, i)).join("") + "</ol>"];
+  const cur = tabState[tl.id] || 0, labels = t(k + ".tabs");
+  document.querySelector('[data-tabs="' + tl.id + '"]').innerHTML =
+    '<div class="tabs" role="tablist" aria-label="' + esc(tl.name) + '">' + labels.map((l, i) =>
+      '<button class="chip" type="button" role="tab" id="' + tl.id + "-t" + i + '" aria-controls="' + tl.id + "-p" + i + '" aria-selected="' + (i === cur) + '" tabindex="' + (i === cur ? 0 : -1) + '">' + esc(l) + "</button>").join("") + "</div>" +
+    panels.map((html, i) => '<div class="tabpanel" role="tabpanel" id="' + tl.id + "-p" + i + '" aria-labelledby="' + tl.id + "-t" + i + '" tabindex="0"' + (i === cur ? "" : " hidden") + ">" + html + "</div>").join("");
+}
+function selectTab(id, i, focus) {
+  const box = document.querySelector('[data-tabs="' + id + '"]'), tabs = [...box.querySelectorAll('[role="tab"]')];
+  i = (i + tabs.length) % tabs.length;
+  if (tabState[id] === i && !focus) return;
+  tabState[id] = i;
+  tabs.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+  box.querySelectorAll('[role="tabpanel"]').forEach((p, j) => { p.hidden = j !== i; p.classList.remove("swap"); if (j === i) { void p.offsetWidth; p.classList.add("swap"); } });
+  if (focus) tabs[i].focus();
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest('[role="tab"]'); if (!b) return;
+  const box = b.closest("[data-tabs]"), id = box.dataset.tabs, i = [...box.querySelectorAll('[role="tab"]')].indexOf(b);
+  if (tabState[id] !== i && booted) track("Tool Tab", { tool: (CONFIG.tools.find((x) => x.id === id) || {}).name, tab: T.en[TID[id] + ".tabs"][i] });
+  selectTab(id, i);
+});
+document.addEventListener("keydown", (e) => {
+  const b = e.target.closest && e.target.closest('[role="tab"]'); if (!b) return;
+  const box = b.closest("[data-tabs]"), id = box.dataset.tabs, n = box.querySelectorAll('[role="tab"]').length, cur = tabState[id] || 0;
+  const fwd = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight", back = fwd === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+  const to = e.key === fwd ? cur + 1 : e.key === back ? cur - 1 : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null;
+  if (to == null) return;
+  e.preventDefault(); selectTab(id, to, true);
+});
+
+function setLang(l) {
+  if (booted && l !== lang) track("Language Switch", { from: lang, to: l });
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "he" ? "rtl" : "ltr";
+  try { localStorage.setItem("gf-lang", l); } catch (e) {}
+  renderText();
+  fitHeadline();
+  document.body.classList.remove("swap"); void document.body.offsetWidth;
+  if (booted) document.body.classList.add("swap");
+}
+let booted = false;
+/* keep each headline line on one row: shrink the font until the widest line fits */
+function fitHeadline() {
+  const h = document.querySelector(".hero h1"); if (!h) return;
+  h.style.fontSize = "";
+  const max = parseFloat(getComputedStyle(h).fontSize), avail = h.clientWidth;
+  const widest = Math.max(...[...h.querySelectorAll(".w")].map((l) => l.scrollWidth));
+  if (avail > 0 && widest > avail) h.style.fontSize = Math.floor(max * avail / widest * 0.98) + "px";
+}
+addEventListener("resize", fitHeadline);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeadline);
+
+/* ===================== THE TWO DEMOS ===================== */
+/* run a list of [time ms, action] steps in a loop, with a per-frame callback; pauses while off-screen or in a background tab */
+function runLoop(root, steps, LOOP, frame) {
+  let start = 0, idx = 0, raf = 0, running = false, elapsed = 0, inView = !("IntersectionObserver" in window);
+  function tick(now) {
+    elapsed = now - start;
+    if (elapsed >= LOOP) { start += LOOP * Math.floor(elapsed / LOOP); elapsed = now - start; idx = 0; }
+    while (idx < steps.length && elapsed >= steps[idx][0]) steps[idx++][1]();
+    if (frame) frame(elapsed / LOOP, elapsed);
+    raf = requestAnimationFrame(tick);
+  }
+  function run(on) {
+    if (on === running) return; running = on;
+    if (on) { start = performance.now() - elapsed; raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf);
+  }
+  const update = () => run(inView && !document.hidden);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { inView = en.isIntersecting; update(); }).observe(root);
+  document.addEventListener("visibilitychange", update);
+  update();
+}
+
+/* GALIM: the speech plays (waveform + playhead); pop-up captions pop word by word on the video track (V2),
+   regular captions appear as lines on the caption track (C1) */
+function initGalimDemo() {
+  const v = $("#glDemo"), pop = $("#glPop"), line = $("#glLine"), mode = $("#glMode"), v2 = $("#glV2"), c1 = $("#glC1"), wave = $("#glWave"), tc = $("#glTc");
+  let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const N = 72;
+  wave.innerHTML = Array.from({ length: N }, (_, i) => '<i style="--h:' + (i % 13 > 10 ? 0.08 : 0.2 + 0.8 * rnd()).toFixed(2) + '"></i>').join("");
+  const bars = [...wave.children];
+  const SEQ = [
+    { mode: "pop", words: ["גנרטור", "לכתוביות"] },
+    { mode: "pop", words: ["ישראליות", "מטורפות"], style: "b" },
+    { mode: "line", text: "מתמלל את הדיבור בעברית" },
+    { mode: "line", text: "ויוצר את הכתוביות בתוך Premiere" }
+  ];
+  const WORD = 440, LINE = 1500, TAIL = 520, GAP = 260;
+  const steps = [[0, () => { pop.innerHTML = ""; line.classList.remove("in"); v2.innerHTML = ""; c1.innerHTML = ""; bars.forEach((b) => b.classList.remove("on")); lit = 0; }]];
+  const blocks = [];
+  let at = 350;
+  SEQ.forEach((s) => {
+    const start = at;
+    if (s.mode === "pop") {
+      steps.push([start, () => { mode.textContent = "POP-UP CAPTIONS"; mode.classList.add("on"); v.dataset.style = s.style || "a"; line.classList.remove("in"); pop.innerHTML = s.words.map((w) => "<span>" + w + "</span>").join(" "); }]);
+      s.words.forEach((w, wi) => steps.push([start + wi * WORD + 30, () => [...pop.children].forEach((x, k) => { x.classList.toggle("in", k <= wi); x.classList.toggle("now", k === wi); })]));
+      at = start + s.words.length * WORD + TAIL;
+    } else {
+      steps.push([start, () => { mode.textContent = "CAPTION TRACK"; mode.classList.remove("on"); pop.innerHTML = ""; line.textContent = s.text; line.classList.add("in"); }]);
+      at = start + LINE;
+      steps.push([at, () => line.classList.remove("in")]);
+    }
+    blocks.push([start, at, s]);
+    at += GAP;
+  });
+  const LOOP = at + 900;
+  blocks.forEach(([a, b, s]) => steps.push([a, () => {
+    const el = document.createElement("span");
+    el.className = "cb" + (s.mode === "pop" ? " v" : "");
+    el.style.cssText = "--s:" + (a / LOOP).toFixed(4) + ";--w:" + ((b - a) / LOOP).toFixed(4) + ";--d:" + (b - a) + "ms";
+    el.textContent = s.mode === "pop" ? s.words.join(" ") : s.text;
+    (s.mode === "pop" ? v2 : c1).appendChild(el);
+  }]));
+  steps.sort((x, y) => x[0] - y[0]);
+  let lit = 0;
+  const frame = (p) => {
+    v.style.setProperty("--ph", p.toFixed(4));
+    tc.textContent = toTC(p * LOOP / 1000);
+    const n = Math.floor(p * N);
+    if (n !== lit) { bars.forEach((b, i) => b.classList.toggle("on", i < n)); lit = n; }
+  };
+  if (REDUCE) {   // a still frame: the first pop-up caption, both words in
+    steps.filter((s) => s[0] <= 350 + WORD + 40).forEach((s) => s[1]()); frame(0.2); return;
+  }
+  runLoop(v, steps, LOOP, frame);
+}
+
+/* UnPrecompose: two caption precomps are picked, "Un-Precompose Selected Layers" is clicked,
+   and they open up into text layers with the same timing; the empty precomps are gone */
+function initUnpDemo() {
+  const v = $("#upDemo"), tl = $("#upTl"), ptr = $("#upPtr"), b1 = $("#upB1"), done = $("#upDone"), tc = $("#upTc");
+  const P1 = tl.querySelector(".P1 .nm"), P2 = tl.querySelector(".P2 .nm");
+  const go = (el) => {
+    if (!el) { ptr.style.left = "88%"; ptr.style.top = "92%"; return; }
+    const r = el.getBoundingClientRect(), R = v.getBoundingClientRect();
+    ptr.style.left = (r.left - R.left + r.width * 0.55) + "px"; ptr.style.top = (r.top - R.top + r.height * 0.5) + "px";
+  };
+  const click = () => { ptr.classList.remove("clk"); void ptr.offsetWidth; ptr.classList.add("clk"); };
+  const sel = (sels, on) => sels.forEach((s) => tl.querySelector(s).classList.toggle("sel", on));
+  const reset = () => { tl.classList.remove("unpacked"); tl.querySelectorAll(".sel").forEach((x) => x.classList.remove("sel")); b1.classList.remove("hit"); done.classList.remove("in"); go(null); };
+  const unpack = () => { b1.classList.remove("hit"); sel([".P1", ".P2"], false); tl.classList.add("unpacked"); sel([".T1", ".T2", ".T3", ".T4"], true); go(null); };
+  if (REDUCE) { tl.classList.add("unpacked"); done.classList.add("in"); return; }
+  const steps = [
+    [0, reset],
+    [600, () => go(P1)], [1050, () => { click(); sel([".P1"], true); }],
+    [1400, () => go(P2)], [1850, () => { click(); sel([".P2"], true); }],
+    [2250, () => go(b1)], [2800, () => { click(); b1.classList.add("hit"); }],
+    [3100, unpack],
+    [3600, () => done.classList.add("in")],
+    [4700, () => sel([".T1", ".T2", ".T3", ".T4"], false)]
+  ];
+  const LOOP = 7800;
+  runLoop(v, steps, LOOP, (p) => { tl.style.setProperty("--ph", p.toFixed(4)); tc.textContent = toTC(p * 8); });
+}
+
+/* ===================== DOWNLOADS ===================== */
+let panelTool = null, panelFile = null, panelMode = "reel";
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".dlb"); if (!b) return;
+  const tl = CONFIG.tools.find((x) => x.id === b.dataset.tool), f = tl && tl.files.find((x) => x.os === b.dataset.os);
+  if (!f) return;
+  if (!f.url) e.preventDefault();   // preview: no file yet
+  track("Tool Download", { tool: tl.name, os: f.os, detected_os: OS || "unknown", version: tl.version, linked: !!f.url });
+  const lb = b.querySelector(".lb");
+  b.classList.remove("going"); void b.offsetWidth; b.classList.add("going");
+  lb.textContent = t(!f.url ? "dl.preparing" : isSite(f.url) ? "dl.starting" : "dl.opening");
+  setTimeout(() => openPanel("download", tl, f), REDUCE ? 0 : 650);
+  setTimeout(() => { b.classList.remove("going"); lb.textContent = t("dl." + f.os); }, 1500);
+});
+
+/* phones: the tools run on a computer, so offer to send the link */
+if (OS === "mobile") $("#phoneNote").hidden = false;
+$("#shareBtn").addEventListener("click", async () => {
+  const url = "https://galfrank.com/tools/", lbl = $("#shareBtn span");
+  track("Tools Link Shared", { how: navigator.share ? "share sheet" : "copy" });
+  if (navigator.share) { try { await navigator.share({ title: document.title, url }); } catch (err) {} return; }
+  try { await navigator.clipboard.writeText(url); lbl.textContent = t("phone.copied"); setTimeout(() => (lbl.textContent = t("phone.btn")), 2200); } catch (err) {}
+});
+
+/* ===================== THE PANEL + SHOWREEL ===================== */
+function renderPanelText() {
+  const dl = panelMode === "download", url = panelFile && panelFile.url;
+  $("#dlgEye").textContent = dl ? "DOWNLOAD · " + (panelTool ? panelTool.name.toUpperCase() : "") : "SHOWREEL · 2026";
+  $("#dlgTitle").textContent = t(dl ? "dlg.dl.title" : "dlg.reel.title").replace("{tool}", panelTool ? panelTool.name : "");
+  $("#dlgMsg").textContent = !dl ? t("dlg.reel.msg") : !url ? "" : isSite(url) ? t("dlg.dl.site") : t("dlg.dl.drive");
+  $("#dlgMsg").hidden = !$("#dlgMsg").textContent;
+  $("#dlgNote").hidden = !(dl && panelFile && !url);
+  $("#dlgNote").textContent = t("dlg.dl.preview");
+  $("#dlgAgainP").hidden = !(dl && url && !isSite(url));
+  $("#dlgAgain").textContent = t("dlg.dl.again");
+  if (url) $("#dlgAgain").href = url;
+  $("#dlgWhile").textContent = t(dl ? "dlg.dl.while" : "dlg.reel.while");
+}
+function openPanel(mode, tl, f, from) {
+  panelMode = mode; panelTool = tl || null; panelFile = f || null;
+  renderPanelText();
+  const d = $("#dlg");
+  if (!d.open) { d.showModal(); track("Showreel Opened", { from: mode === "download" ? "download" : from || "button", where: "tools" }); }
+  startReel(mode !== "download");
+}
+$("#dlgX").addEventListener("click", () => $("#dlg").close());
+$("#dlg").addEventListener("click", (e) => { if (e.target === $("#dlg")) $("#dlg").close(); });
+$("#dlg").addEventListener("close", () => { RP.want = false; if (RP.ready) try { RP.player.pauseVideo(); } catch (err) {} });
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-reel]"); if (b) openPanel("reel", null, null, b.dataset.reel); });
+
+const ORIGIN = /^https?:$/.test(location.protocol) ? location.origin : "";
+const ytVars = (v) => Object.assign({ enablejsapi: 1 }, ORIGIN ? { origin: ORIGIN } : {}, v);
+let ytApi = null;
+function loadYT() {
+  if (!ytApi) {
+    ytApi = new Promise((resolve, reject) => {
+      if (window.YT && YT.Player) return resolve(YT);
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(window.YT); };
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api"; s.async = true; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  return ytApi;
+}
+const RP = { player: null, ready: false, state: -1, want: false, sound: false, failed: false, raf: 0, stall: 0 };
+const rbox = $("#rbox");
+/* a sharper poster once the 640px still has loaded (this video has no full-HD still; the 640px one has the same black bars, so it keeps the same zoom) */
+(() => { const p = $("#rPoster"), hi = new Image(); hi.onload = () => { if (hi.naturalWidth > 120 && p) p.src = hi.src; }; hi.src = "https://i.ytimg.com/vi/" + CONFIG.showreel + "/sddefault.jpg"; })();
+function startReel(sound) {
+  RP.want = true; RP.sound = sound;
+  if (RP.failed) return;
+  if (RP.ready) return playReel();
+  rbox.classList.add("wait"); rbox.classList.remove("idle");
+  loadYT().then((YT) => {
+    if (RP.player) return;
+    RP.player = new YT.Player("reelPlayer", {
+      width: "100%", height: "100%", videoId: CONFIG.showreel,
+      playerVars: ytVars({ autoplay: 0, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, playsinline: 1, rel: 0, loop: 1, playlist: CONFIG.showreel }),
+      events: {
+        onReady: () => { RP.ready = true; try { const f = RP.player.getIframe(); f.title = t("reel.label"); f.tabIndex = -1; } catch (err) {} if (RP.want) playReel(); else rbox.classList.remove("wait"); },
+        onStateChange: onReelState,
+        onError: reelFailed
+      }
+    });
+  }, reelFailed);
+}
+function reelFailed() { RP.failed = true; rbox.classList.remove("wait", "live", "idle"); rbox.classList.add("failed"); }
+function playReel() {
+  const p = RP.player;
+  /* watching on purpose: with sound. While a download starts: muted, with the sound button offered */
+  if (RP.sound) { p.unMute(); p.setVolume(100); } else p.mute();
+  p.playVideo(); reelUI();
+  /* the browser may hold back autoplay (e.g. power saving): then offer the play button instead of a spinner */
+  clearTimeout(RP.stall);
+  RP.stall = setTimeout(() => { if (RP.state !== 1 && rbox.classList.contains("wait")) { rbox.classList.remove("wait"); rbox.classList.add("idle"); } }, 6000);
+}
+function onReelState(e) {
+  RP.state = e.data;
+  if (e.data === 1) { rbox.classList.add("live"); rbox.classList.remove("wait", "paused", "idle"); if (!RP.raf) RP.raf = requestAnimationFrame(reelTick); }
+  else if (e.data === 2) { rbox.classList.add("paused"); rbox.classList.remove("wait"); }
+  else if (e.data === 0) { try { RP.player.seekTo(0, true); RP.player.playVideo(); } catch (err) {} }
+  reelUI();
+}
+function reelTick() {
+  RP.raf = 0;
+  if (!RP.ready || RP.state !== 1 || !$("#dlg").open) return;
+  try { $("#rTc").textContent = toTC(RP.player.getCurrentTime()); } catch (err) {}
+  RP.raf = requestAnimationFrame(reelTick);
+}
+function reelUI() {
+  let muted = true;
+  try { if (RP.ready) muted = RP.player.isMuted(); } catch (err) {}
+  const b = $("#sndBtn");
+  b.setAttribute("aria-pressed", String(!muted));
+  b.setAttribute("aria-label", t(muted ? "reel.unmute" : "reel.mute"));
+  $("#sndLbl").textContent = muted ? t("reel.sound") : "";
+  $("#rPlay").setAttribute("aria-label", t(RP.state === 1 ? "reel.pause" : "reel.play"));
+}
+$("#sndBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (!RP.ready) return;
+  const p = RP.player;
+  if (p.isMuted()) { p.unMute(); p.setVolume(100); track("Showreel Sound On", { where: "tools" }); } else p.mute();
+  setTimeout(reelUI, 60); reelUI();
+});
+function toggleReel() {
+  if (RP.failed) return;
+  if (!RP.ready) return startReel(true);
+  if (RP.state === 1) RP.player.pauseVideo(); else { RP.want = true; RP.player.playVideo(); }
+}
+$("#rPlay").addEventListener("click", toggleReel);
+
+/* ===================== MENU ===================== */
+function setMenu(open, returnFocus) {
+  const was = !$("#mnav").hidden;
+  $("#mnav").hidden = !open; $("#menuBtn").setAttribute("aria-expanded", open); document.body.classList.toggle("menu-open", open);
+  document.querySelectorAll("#main, footer, .skip").forEach((el) => (el.inert = open));
+  if (open && !was) $("#mnav a").focus({ preventScroll: true });
+  else if (!open && was && returnFocus) $("#menuBtn").focus();
+}
+$("#menuBtn").addEventListener("click", () => setMenu($("#mnav").hidden, true));
+$("#mnav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#mnav").hidden) setMenu(false, true); });
+addEventListener("resize", () => { if (innerWidth > 820 && !$("#mnav").hidden) setMenu(false); });
+$("#langBtn").addEventListener("click", () => setLang(lang === "he" ? "en" : "he"));
+
+/* ===================== MOTION ===================== */
+function initInteractions() {
+  /* scroll: header progress bar + page timecode */
+  const progBar = $("#progBar"), stc = $("#stc");
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? clamp(scrollY / max, 0, 1) : 0;
+    progBar.style.setProperty("--p", p);
+    stc.textContent = "TC " + toTC(p * 120);
+  }
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+
+  /* ripple on every button */
+  document.addEventListener("pointerdown", (e) => {
+    const b = e.target.closest(".btn"); if (!b || REDUCE) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement("span");
+    s.className = "rip"; s.style.cssText = "width:" + d + "px;height:" + d + "px;left:" + (e.clientX - r.left - d / 2) + "px;top:" + (e.clientY - r.top - d / 2) + "px";
+    b.appendChild(s); setTimeout(() => s.remove(), 650);
+  });
+
+  if (REDUCE || !("IntersectionObserver" in window)) return;
+
+  /* section headings flash like a cut when they enter */
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.remove("cut"); void en.target.offsetWidth; en.target.classList.add("cut"); io.unobserve(en.target); } }), { threshold: 0.6 });
+  document.querySelectorAll("section:not(.hero) h2").forEach((h) => io.observe(h));
+
+  /* blocks rise in as they scroll into view */
+  const rv = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (!en.isIntersecting) return; rv.unobserve(en.target);
+    en.target.classList.add("in");
+    setTimeout(() => en.target.classList.remove("rv", "in"), 1400);
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".tool, #portrait, .mini li, .cc").forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight * 0.92) return;   // already on screen: no fade
+    el.classList.add("rv"); rv.observe(el);
+  });
+
+  if (!FINE) return;
+
+  /* custom cursor */
+  const cur = $("#cur");
+  let cx = innerWidth / 2, cy = innerHeight / 2, x = cx, y = cy;
+  addEventListener("pointermove", (e) => { cx = e.clientX; cy = e.clientY; cur.classList.add("on"); }, { passive: true });
+  document.addEventListener("pointerleave", () => cur.classList.remove("on"));
+  addEventListener("pointerdown", () => cur.classList.add("down"));
+  addEventListener("pointerup", () => cur.classList.remove("down"));
+  (function loop() { x += (cx - x) * 0.22; y += (cy - y) * 0.22; cur.style.transform = "translate3d(" + x + "px," + y + "px,0)"; requestAnimationFrame(loop); })();
+  document.addEventListener("pointerover", (e) => {
+    const special = e.target.closest("[data-cursor]");
+    const link = e.target.closest("a, button, [role=tab]");
+    cur.classList.remove("media", "link");
+    if (link && !link.matches("[data-cursor]")) cur.classList.add("link");
+    else if (special) cur.classList.add("media");
+  });
+
+  /* magnetic buttons (delegated: the download buttons are redrawn when the language changes) */
+  document.addEventListener("pointermove", (e) => {
+    const b = e.target.closest(".btn, .lang"); if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.style.transition = "transform .15s, background .15s, border-color .15s, translate .25s cubic-bezier(.2,.8,.2,1)";
+    b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.22) + "px " + ((e.clientY - r.top - r.height / 2) * 0.3) + "px";
+  });
+  document.addEventListener("pointerout", (e) => { const b = e.target.closest(".btn, .lang"); if (b && !b.contains(e.relatedTarget)) b.style.translate = ""; });
+
+  /* parallax: the demos and the portrait */
+  [$("#glDemo"), $("#upDemo"), $("#portrait")].forEach((el) => {
+    el.addEventListener("pointermove", (e) => { const r = el.getBoundingClientRect(); el.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5) * 2); el.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5) * 2); });
+    el.addEventListener("pointerleave", () => { el.style.setProperty("--mx", 0); el.style.setProperty("--my", 0); });
+  });
+
+  /* tool blocks: a soft spotlight follows the pointer */
+  document.querySelectorAll(".tool").forEach((card) => card.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--x", (e.clientX - r.left) + "px"); card.style.setProperty("--y", (e.clientY - r.top) + "px");
+  }));
+}
+
+/* ===================== VISITOR STATS (Mixpanel, as on the main page) =====================
+   Same project and rules as index.html: EU region, nothing from localhost, ?notrack / ?track per browser,
+   preview links marked site = "preview". Page views carry the address, so this page shows up as /tools/. */
+const statsQueue = [];
+let statsOn = false;
+function track(event, props) {
+  if (!statsOn) return;
+  const p = Object.assign({ lang, page: "tools" }, props);
+  try { window.mixpanel ? window.mixpanel.track(event, p) : statsQueue.push([event, p]); } catch (e) {}
+}
+function initStats() {
+  const host = location.hostname;
+  if (!CONFIG.mixpanel || location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(host)) return;
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.has("notrack")) localStorage.setItem("gf-notrack", "1");
+    if (q.has("track")) localStorage.removeItem("gf-notrack");
+    if (q.has("notrack") || q.has("track")) { q.delete("notrack"); q.delete("track"); history.replaceState(null, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); }
+    if (localStorage.getItem("gf-notrack")) return;
+  } catch (e) {}
+  statsOn = true;
+  let loaded = false;
+  const load = () => {
+    if (loaded) return; loaded = true;
+    /* Mixpanel's own loader snippet, unchanged (mixpanel-browser 2.84) */
+    (function(e,c){if(!c.__SV){var l,h;window.mixpanel=c;c._i=[];c.init=function(q,r,f){function t(d,a){var g=a.split(".");2==g.length&&(d=d[g[0]],a=g[1]);d[a]=function(){d.push([a].concat(Array.prototype.slice.call(arguments,0)))}}var b=c;"undefined"!==typeof f?b=c[f]=[]:f="mixpanel";b.people=b.people||[];b.toString=function(d){var a="mixpanel";"mixpanel"!==f&&(a+="."+f);d||(a+=" (stub)");return a};b.people.toString=function(){return b.toString(1)+".people (stub)"};l="disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders start_session_recording stop_session_recording people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split(" ");
+    for(h=0;h<l.length;h++)t(b,l[h]);var n="set set_once union unset remove delete".split(" ");b.get_group=function(){function d(p){a[p]=function(){b.push([g,[p].concat(Array.prototype.slice.call(arguments,0))])}}for(var a={},g=["get_group"].concat(Array.prototype.slice.call(arguments,0)),m=0;m<n.length;m++)d(n[m]);return a};c._i.push([q,r,f])};c.__SV=1.2;var k=e.createElement("script");k.type="text/javascript";k.async=!0;k.src="undefined"!==typeof MIXPANEL_CUSTOM_LIB_URL?MIXPANEL_CUSTOM_LIB_URL:"file:"===
+    e.location.protocol&&"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//)?"https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js":"//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js";e=e.getElementsByTagName("script")[0];e.parentNode.insertBefore(k,e)}})(document,window.mixpanel||[]);
+    const mp = window.mixpanel;
+    mp.init(CONFIG.mixpanel, { api_host: "https://api-eu.mixpanel.com", persistence: "localStorage", track_pageview: false });
+    mp.register({ site: /(^|\.)galfrank\.com$/.test(host) ? "live" : "preview" });
+    mp.track_pageview({ lang, page: "tools" });
+    statsQueue.splice(0).forEach(([event, p]) => mp.track(event, p));
+  };
+  addEventListener("load", () => setTimeout(load, 0), { once: true });
+  setTimeout(load, 4000);
+  if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver((list) => list.forEach((en) => {
+      if (en.isIntersecting) { seen.unobserve(en.target); track("Section Viewed", { section: en.target.id }); }
+    }), { rootMargin: "0px 0px -50% 0px" });
+    document.querySelectorAll("#main section[id]:not(#top)").forEach((el) => seen.observe(el));
+  }
+}
+/* contact links */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href]"); if (!a) return;
+  const href = a.getAttribute("href"), kind = /wa\.me\//.test(href) ? "WhatsApp" : /^mailto:/.test(href) ? "Email" : "";
+  if (kind) track("Contact Click", { channel: kind, where: a.closest("#mnav") ? "menu" : "tools feedback" });
+  else if (/^\/#work$/.test(href)) track("Portfolio Link", { from: a.closest("dialog") ? "panel" : (a.closest("section[id]") || {}).id || "page" });
+}, true);
+
+/* ===================== BOOT ===================== */
+let initial = "he";
+try { initial = localStorage.getItem("gf-lang") || "he"; } catch (e) {}
+if (location.hash === "#en") initial = "en";
+setLang(initial);
+booted = true;
+initStats();
+initGalimDemo();
+initUnpDemo();
+initInteractions();
+</script>
+</body>
+</html>
