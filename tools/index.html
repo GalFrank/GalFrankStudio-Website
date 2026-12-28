@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>כלים חינמיים לעורכים · Gal Frank Studio</title>
-<meta name="description" content="פלאגינים וסקריפטים חינמיים ל-Premiere ול-After Effects מאת גל פרנק, עורך וידאו ומעצב מושן. Galim ל-Mac ול-Windows, וסקריפט Pre-compose ל-After Effects. בלי הרשמה.">
+<title>כלים חינמיים לעורכים: GALIM ו-UnPrecompose · Gal Frank Studio</title>
+<meta name="description" content="כלים חינמיים מאת גל פרנק: GALIM, פאנל ל-Premiere Pro שמתמלל דיבור בעברית ויוצר כתוביות, ו-UnPrecompose, סקריפט ל-After Effects שמחזיר פריקומפים של כתוביות לשכבות טקסט שאפשר לערוך.">
 <link rel="canonical" href="https://galfrank.com/tools/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -16,13 +16,13 @@
 <meta property="og:site_name" content="GalFrankStudio">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="כלים חינמיים לעורכים · GalFrankStudio">
-<meta property="og:description" content="פלאגינים וסקריפטים חינמיים ל-Premiere ול-After Effects. מורידים ומתחילים לעבוד, בלי הרשמה.">
+<meta property="og:description" content="GALIM: כתוביות בעברית ל-Premiere Pro. UnPrecompose: פריקומפים של כתוביות בחזרה לשכבות טקסט ב-After Effects. חינם.">
 <meta property="og:image" content="https://i.ytimg.com/vi/o4o1LXvFJ8A/hqdefault.jpg">
 <meta property="og:image:width" content="480">
 <meta property="og:image:height" content="360">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="כלים חינמיים לעורכים · GalFrankStudio">
-<meta name="twitter:description" content="פלאגינים וסקריפטים חינמיים ל-Premiere ול-After Effects. מורידים ומתחילים לעבוד, בלי הרשמה.">
+<meta name="twitter:description" content="GALIM: כתוביות בעברית ל-Premiere Pro. UnPrecompose: פריקומפים של כתוביות בחזרה לשכבות טקסט ב-After Effects. חינם.">
 <meta name="twitter:image" content="https://i.ytimg.com/vi/o4o1LXvFJ8A/hqdefault.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +50,6 @@ img { max-width: 100%; }
   --gut: clamp(16px, 4vw, 48px);
   --max: 1240px;
   color-scheme: dark;
-  interpolate-size: allow-keywords;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
@@ -80,8 +79,6 @@ a { color: inherit; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 h2 { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 7vw, 5.2rem); line-height: .9; letter-spacing: .01em; }
 section { padding-block: clamp(64px, 10vw, 120px); scroll-margin-top: 70px; }
-.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-block-end: 40px; }
-.sec-head .eyebrow { display: block; margin-block-end: 10px; }
 
 /* color bars */
 .bars { display: grid; grid-template-columns: repeat(7, 1fr); height: 5px; }
@@ -142,128 +139,63 @@ header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; 
 /* headlines: RGB split on hover, words rise in, section headings flash like a cut when they enter */
 @keyframes rgb { 0% { text-shadow: -3px 0 #C000C0, 3px 0 #00C0C0; } 50% { text-shadow: 3px 0 #C000C0, -3px 0 #00C0C0; } 100% { text-shadow: none; } }
 @keyframes wordIn { from { transform: translateY(.25em); filter: blur(6px); } to { transform: none; filter: none; } }
+@keyframes cardIn { from { transform: translateY(18px) scale(.97); opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes swapIn { from { opacity: .3; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 h2.cut { animation: rgb .3s steps(2) 1; }
 
-/* hero */
-.hero { padding-block: clamp(40px, 7vw, 88px) clamp(48px, 7vw, 80px); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+/* intro: short, then straight to the two tools */
+.hero { padding-block: clamp(36px, 6vw, 76px) clamp(20px, 3vw, 36px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(28px, 5vw, 64px); align-items: end; }
 @media (max-width: 920px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
 .hero-grid > div { min-width: 0; }
-.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(3.6rem, 7.6vw, 6.8rem); line-height: .88; margin-block: 18px 22px; cursor: default; transition: text-shadow .2s; }
+.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(3.2rem, 6.2vw, 5.6rem); line-height: .88; margin-block: 16px 20px; cursor: default; transition: text-shadow .2s; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero h1:hover { animation: rgb .35s steps(2) 2; }
 .hero h1 .w { display: inline-block; white-space: nowrap; animation: wordIn .7s cubic-bezier(.2,.8,.2,1) both; }
-.hero p.sub { color: var(--muted); font-size: 18px; max-width: 46ch; margin: 0 0 30px; }
-.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 28px 0 0; padding: 0; font-size: 14px; color: var(--muted); }
-.facts li { display: inline-flex; align-items: center; gap: 8px; }
-.facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.hero p.sub { color: var(--muted); font-size: 18px; max-width: 48ch; margin: 0; }
+/* the two tools, with the app each one is for */
+.jump { display: grid; gap: 12px; }
+.jc { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--line); background: var(--surface); text-decoration: none;
+  transition: border-color .25s, transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; animation: cardIn .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.3s + var(--i) * .12s); }
+.jc:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 18px 36px -22px color-mix(in srgb, var(--accent) 60%, transparent); }
+.jc .nm { display: block; font: 700 2rem/1 var(--display); letter-spacing: .01em; transition: color .2s; }
+.jc:hover .nm { color: var(--accent); }
+.jc small { display: block; margin-block-start: 4px; font-size: 14px; color: var(--muted); }
+.jc .go { width: 20px; height: 20px; color: var(--muted); transition: translate .3s cubic-bezier(.2,.8,.2,1), color .2s; }
+.jc:hover .go { color: var(--accent); translate: 0 3px; }
+.ab { display: grid; place-items: center; width: 44px; height: 42px; border-radius: 5px; font: 600 16px/1 var(--mono); color: color-mix(in srgb, var(--accent) 78%, var(--fg)); background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.jc:hover .ab { transform: rotate(-8deg) scale(1.06); }
+.phone-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin-block-start: 28px; padding: 14px 16px; border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 6%, transparent); font-size: 15px; }
 
-/* the viewer frame (as the main page's showreel monitor) */
-.viewer { position: relative; aspect-ratio: 5 / 4; max-width: 100%; background: #08090C; border: 1px solid var(--line); overflow: hidden; display: block; width: 100%; color: #EDECE7; }
-.plate { position: absolute; inset: -20%; background:
-  radial-gradient(40% 50% at 30% 40%, #1D6FA3 0%, transparent 70%),
-  radial-gradient(35% 45% at 72% 62%, #8A2E7A 0%, transparent 70%),
-  radial-gradient(30% 40% at 55% 25%, #C78A1E 0%, transparent 70%), #07080B;
-  filter: blur(22px) saturate(1.15) hue-rotate(calc(var(--hue, 0deg) + var(--p, 0) * 60deg)); animation: drift 14s ease-in-out infinite alternate; opacity: .85;
-  translate: calc(var(--mx, 0) * -18px) calc(var(--my, 0) * -14px); transition: translate .4s cubic-bezier(.2,.8,.2,1); }
-@keyframes drift { from { transform: translate(-3%, -2%) scale(1); } to { transform: translate(3%, 2%) scale(1.08); } }
-.grain { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); pointer-events: none; }
-.safe { position: absolute; inset: 7% 5%; border: 1px dashed rgba(255,255,255,.18); translate: calc(var(--mx, 0) * 6px) calc(var(--my, 0) * 5px); transition: translate .4s cubic-bezier(.2,.8,.2,1); }
-.hud { position: absolute; z-index: 4; inset-inline: 14px; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; direction: ltr; pointer-events: none; }
-.hud.t { top: 12px; } .hud.b { bottom: 12px; }
-.rec { display: inline-flex; align-items: center; gap: 7px; }
-.rec::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rec); animation: blink 1.2s steps(2) infinite; }
-@keyframes blink { 50% { opacity: .15; } }
-.tc { font-size: 15px; background: rgba(0,0,0,.55); padding: 3px 8px; border-radius: 3px; font-variant-numeric: tabular-nums; }
-/* the monitor powers on and grows into place on page load */
-@keyframes monitorIn { from { transform: scale(.84); opacity: 0; } 55% { opacity: 1; } to { transform: none; opacity: 1; } }
-@keyframes crtOn { 0% { clip-path: inset(49.5% 0 49.5% 0); filter: brightness(2.4) saturate(0); } 40% { clip-path: inset(0 0 0 0); filter: brightness(1.5) saturate(.5); } 100% { clip-path: inset(0 0 0 0); filter: none; } }
-.monitor { min-width: 0; transform-origin: 50% 45%; animation: monitorIn 1.1s cubic-bezier(.2,.8,.2,1) .1s backwards; }
-.monitor .viewer { animation: crtOn .8s cubic-bezier(.3,.7,.2,1) .2s backwards; }
-@media (max-width: 920px) { .monitor { max-width: 560px; width: 100%; } }
-
-/* hero monitor: a little After Effects timeline, looping: three layers get picked and pre-composed into one */
-.tl { position: absolute; z-index: 3; inset: 15% 6% 14%; display: flex; flex-direction: column; background: rgba(12,13,17,.82); border: 1px solid rgba(255,255,255,.14); border-radius: 4px;
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 24px 60px -20px rgba(0,0,0,.8); color: #C9CAD2; direction: ltr;
-  font: 500 11px/1 var(--mono); container-type: inline-size;
-  translate: calc(var(--mx, 0) * 8px) calc(var(--my, 0) * 6px); transition: translate .4s cubic-bezier(.2,.8,.2,1); }
-.tl > * { font-size: clamp(8px, 2.25cqi, 12px); }
-.tl-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: .9em 1em; border-block-end: 1px solid rgba(255,255,255,.1); }
-.tl-tab { color: #fff; display: inline-flex; gap: .7em; align-items: center; }
-.tl-tab::before { content: ""; width: .8em; height: .8em; border-radius: 2px; background: #B9A6F0; }
-.tl-tc { color: #52C6FF; font-size: 1.25em; font-variant-numeric: tabular-nums; }
-.tl-body { position: relative; flex: 1; overflow: hidden; }
-.tl-ruler { position: absolute; top: 0; height: 10%; left: 36%; right: 0; border-block-end: 1px solid rgba(255,255,255,.1);
-  background: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1px, transparent 1px 10%) bottom / 100% 45% no-repeat,
-              repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 1px, transparent 1px 2.5%) bottom / 100% 22% no-repeat; }
-.ly { position: absolute; left: 0; right: 0; top: calc(13% + var(--r) * 20%); height: 17%; display: grid; grid-template-columns: 36% 1fr;
-  transition: top .6s cubic-bezier(.2,.8,.2,1), opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1); }
-.ly .nm { display: flex; align-items: center; gap: .7em; padding-inline: .9em; background: rgba(255,255,255,.035); border-block-end: 1px solid rgba(255,255,255,.06); white-space: nowrap; overflow: hidden; transition: background .2s, color .2s; }
-.ly .nm::before { content: ""; flex: none; width: .8em; height: .8em; border-radius: 2px; background: var(--c); }
-.ly .nm b { font-weight: 500; color: #7D7F8A; }
-.ly .bar { position: relative; border-block-end: 1px solid rgba(255,255,255,.06); }
-.ly .bar::before { content: ""; position: absolute; left: calc(var(--s) * 100% + 4px); right: calc((1 - var(--e)) * 100% + 4px); top: 20%; bottom: 20%; border-radius: 2px;
-  background: color-mix(in srgb, var(--c) 42%, transparent); border: 1px solid color-mix(in srgb, var(--c) 80%, transparent); transition: background .2s, box-shadow .2s; }
-.ly.sel .nm { background: rgba(82,198,255,.2); color: #fff; }
-.ly.sel .bar::before { background: color-mix(in srgb, var(--c) 78%, transparent); box-shadow: 0 0 0 1px #fff; }
-.L1 { --r: 0; --c: #E8C04A; } .L2 { --r: 1; --c: #8FC3F0; } .L3 { --r: 2; --c: #E58AC0; } .L4 { --r: 3; --c: #7ACF8C; }
-.PC { --r: 0; --c: #B9A6F0; opacity: 0; transform: scaleY(.4); }
-.tl.merged .L1, .tl.merged .L2, .tl.merged .L3 { --r: 0; opacity: 0; }
-.tl.merged .L4 { --r: 1; }
-.tl.merged .PC { opacity: 1; transform: none; }
-.tl.merged .PC .nm { background: rgba(82,198,255,.2); color: #fff; animation: pcFlash .7s steps(3) 1; }
-@keyframes pcFlash { 0%, 66% { background: rgba(185,166,240,.55); } }
-.ph { position: absolute; top: 0; bottom: 0; left: calc(36% + var(--ph, 0) * 64%); width: 1.5px; background: #52C6FF; box-shadow: 0 0 10px #52C6FF; z-index: 2; pointer-events: none; }
-.ph::before { content: ""; position: absolute; top: 0; left: -4.5px; border: 5px solid transparent; border-top: 6px solid #52C6FF; }
-.tl-menu { position: absolute; z-index: 3; left: 20%; top: 71%; display: flex; gap: 1.6em; align-items: center; padding: .75em .9em; background: #23252E; border: 1px solid rgba(255,255,255,.2); border-radius: 3px;
-  box-shadow: 0 12px 30px rgba(0,0,0,.5); color: #EDECE7; opacity: 0; transform: translateY(-6px) scale(.94); transform-origin: top left; transition: opacity .2s, transform .3s cubic-bezier(.2,.8,.2,1); }
-.tl-menu kbd { font: inherit; color: #8D8F9A; }
-.tl.menu-on .tl-menu { opacity: 1; transform: none; }
-.tl.menu-hit .tl-menu { background: #52C6FF; color: #04141D; }
-.tl.menu-hit .tl-menu kbd { color: #04141D; }
-.ptr { position: absolute; z-index: 4; left: var(--px, 86%); top: var(--py, 96%); width: 1.3em; height: auto; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6));
-  transition: left .55s cubic-bezier(.45,.05,.2,1), top .55s cubic-bezier(.45,.05,.2,1); }
-.ptr.clk { animation: clk .25s ease-out; }
-@keyframes clk { 50% { scale: .8; } }
-.tl-cap { position: absolute; z-index: 4; left: 50%; bottom: 5.2%; translate: -50% 0; white-space: nowrap; font: 500 11px/1 var(--mono); letter-spacing: .1em; color: rgba(237,236,231,.7); }
-
-/* downloads */
-.tools { padding-block-start: clamp(40px, 6vw, 72px); }
-.sec-note { color: var(--muted); max-width: 42ch; margin: 0; font-size: 15px; text-wrap: balance; }
-.phone-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin-block-end: 24px; padding: 14px 16px; border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 6%, transparent); font-size: 15px; }
-.tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 32px); perspective: 1400px; align-items: start; }
-@media (max-width: 880px) { .tool-grid { grid-template-columns: minmax(0, 1fr); } }
-.tool { position: relative; isolation: isolate; display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--surface); transform-style: preserve-3d;
-  transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s; }
+/* one block per tool: its demo, what it is, the download, and tabs with the details */
+.tool-sec { padding-block: clamp(24px, 4vw, 44px); }
+.tool { position: relative; isolation: isolate; border: 1px solid var(--line); background: var(--surface); transition: border-color .3s, box-shadow .3s; }
 .tool::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; pointer-events: none;
-  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
-.tool:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 26px 50px -26px color-mix(in srgb, var(--accent) 50%, transparent); }
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%); }
+.tool:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--accent) 50%, transparent); }
 .tool:hover::before { opacity: 1; }
-.t-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #08090C; border-block-end: 1px solid var(--line); color: #EDECE7; }
-.t-word { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; font: 700 clamp(4.2rem, 10vw, 7.6rem)/1 var(--display); letter-spacing: .01em; color: rgba(255,255,255,.94);
-  text-shadow: 0 10px 40px rgba(0,0,0,.35); direction: ltr; translate: calc(var(--mx, 0) * -12px) calc(var(--my, 0) * -8px); transition: translate .4s cubic-bezier(.2,.8,.2,1), scale .5s cubic-bezier(.2,.8,.2,1); }
-.tool:hover .t-word { scale: 1.04; animation: rgb .35s steps(2) 2; }
-.t-media .hud { font-size: 11px; }
-.t-soon { background: rgba(0,0,0,.5); padding: 4px 7px; border-radius: 3px; letter-spacing: .1em; }
-/* a playhead scans across the card's picture while the pointer is on it */
-.t-media::after { content: ""; position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 2px; background: #52C6FF; box-shadow: 0 0 12px #52C6FF; opacity: 0; transition: opacity .2s; }
-.tool:hover .t-media::after { opacity: 1; animation: scan 2.6s linear infinite; }
-@keyframes scan { from { left: 0; } to { left: 100%; } }
-.t-body { display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 3vw, 30px); }
-.t-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 500 11px/1 var(--mono); letter-spacing: .14em; color: var(--muted); }
-.t-meta span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--line); margin-inline-end: 14px; vertical-align: 2px; }
-.tool h3 { font: 700 clamp(2.8rem, 5vw, 3.6rem)/.9 var(--display); letter-spacing: .01em; transition: color .2s; }
-.tool:hover h3 { color: var(--accent); }
-.apps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.apps li { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 4px 10px 4px 4px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); transition: border-color .2s, transform .2s; }
-[dir="rtl"] .apps li { padding: 4px 4px 4px 10px; }
-.apps li:hover { transform: translateY(-2px); }
-.tool:hover .apps li { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
-.apps b { display: grid; place-items: center; width: 24px; height: 22px; border-radius: 3px; font: 600 11px/1 var(--mono); color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+.t-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.t-demo { min-width: 0; border-inline-end: 1px solid var(--line); }
+.tool.flip .t-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.tool.flip .t-demo { order: 2; border-inline-end: 0; border-inline-start: 1px solid var(--line); }
+.t-info { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(22px, 3.4vw, 40px); }
+@media (max-width: 900px) {
+  .t-grid, .tool.flip .t-grid { grid-template-columns: minmax(0, 1fr); }
+  .t-demo, .tool.flip .t-demo { order: 0; border: 0; border-block-end: 1px solid var(--line); }
+}
+.appbig { display: inline-flex; align-items: center; gap: 10px; padding-block: 5px; padding-inline: 5px 12px; border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line)); background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 5px; font-weight: 600; font-size: 14.5px; }
+.appbig .ab { width: 32px; height: 30px; font-size: 13px; border-radius: 4px; }
+.t-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.tool h2 { font-size: clamp(3.4rem, 6.4vw, 5rem); transition: color .2s; }
+.tool:hover h2 { color: var(--accent); }
+.t-he { font: 700 2.2rem/1 var(--display); color: var(--muted); }
+.tagline { margin: 0; font-weight: 600; font-size: clamp(1.12rem, 1.7vw, 1.3rem); line-height: 1.4; }
 .t-desc { color: var(--muted); margin: 0; max-width: 52ch; }
-.dl { display: flex; flex-wrap: wrap; gap: 10px; padding-block-start: 4px; }
-.dlb small { font: 500 11px/1 var(--mono); opacity: .7; direction: ltr; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; margin: 2px 0 0; padding: 0; font-size: 14px; color: var(--muted); }
+.facts li { display: inline-flex; align-items: center; gap: 8px; }
+.facts li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.dl { display: flex; flex-wrap: wrap; gap: 10px; padding-block-start: 6px; }
+.dlb small { font: 500 11px/1 var(--mono); opacity: .72; direction: ltr; }
 .dlb svg .arr { transition: translate .25s cubic-bezier(.2,.8,.2,1); }
 .dlb:hover svg .arr { animation: dlBob .7s ease-in-out infinite alternate; }
 @keyframes dlBob { to { translate: 0 2.5px; } }
@@ -272,33 +204,150 @@ h2.cut { animation: rgb .3s steps(2) 1; }
 [dir="rtl"] .dlb .fill { transform-origin: right; }
 .btn-ghost.dlb .fill { background: color-mix(in srgb, var(--accent) 25%, transparent); }
 .dlb.going .fill { transform: scaleX(1); transition: transform .75s cubic-bezier(.3,.7,.2,1); }
-.os-hint { display: flex; align-items: center; gap: 8px; margin: -2px 0 0; font-size: 13px; color: var(--muted); }
+.os-hint { display: flex; align-items: center; gap: 8px; margin: -4px 0 0; font-size: 13px; color: var(--muted); }
 .os-hint::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: blink 1.6s steps(2) infinite; }
-/* install steps open in place, like clips on a timeline */
-.inst { border-block-start: 1px solid var(--line); padding-block-start: 14px; }
-.inst summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; font-weight: 600; font-size: 15px; }
-.inst summary::-webkit-details-marker { display: none; }
-.inst summary i { position: relative; flex: none; width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; transition: border-color .2s, background .2s, rotate .4s cubic-bezier(.2,.8,.2,1); }
-.inst summary i::before, .inst summary i::after { content: ""; position: absolute; left: 7px; right: 7px; top: 50%; height: 1.5px; margin-top: -.75px; background: currentColor; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-.inst summary i::after { transform: rotate(90deg); }
-.inst[open] summary i { rotate: 180deg; border-color: var(--accent); }
-.inst[open] summary i::after { transform: rotate(0); }
-.inst summary:hover i { border-color: var(--accent); }
-.inst::details-content { block-size: 0; overflow: hidden; transition: block-size .45s cubic-bezier(.2,.8,.2,1), content-visibility .45s allow-discrete; }
-.inst[open]::details-content { block-size: auto; }
-.steps { list-style: none; margin: 14px 0 2px; padding: 0; display: grid; gap: 8px; }
-.steps li { display: grid; gap: 4px; padding: 10px 14px; border: 1px solid var(--line); border-block-start: 2px solid var(--c, var(--accent)); background: var(--bg); font-size: 14.5px; }
-.inst[open] .steps li { animation: stepIn .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
+.t-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-block-start: auto; padding-block-start: 6px; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; color: var(--muted); }
+.t-meta span { unicode-bidi: isolate; }
+:lang(he) .t-meta [data-i18n] { font: 500 12.5px/1.2 var(--body); letter-spacing: .02em; }
+.t-meta span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--line); margin-inline-end: 14px; vertical-align: 2px; }
+/* the details: chips as tabs (the main page's filter chips), the panel swaps in */
+.t-more { border-block-start: 1px solid var(--line); padding: 18px clamp(22px, 3.4vw, 40px) clamp(22px, 3.4vw, 36px); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 20px; }
+.chip { font: 500 14px/1 var(--body); padding: 9px 14px; border-radius: 30px; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s; }
+.chip:hover { color: var(--fg); border-color: var(--muted); }
+.chip:active { transform: scale(.94); }
+.chip[aria-selected="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.tabpanel.swap { animation: swapIn .35s cubic-bezier(.2,.8,.2,1); }
+.tabpanel:focus-visible { outline-offset: 6px; }
+.feat { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 36px; }
+@media (max-width: 720px) { .feat { grid-template-columns: minmax(0, 1fr); } }
+.feat li { position: relative; padding-inline-start: 24px; font-size: 15px; }
+/* a keyframe diamond for each point */
+.feat li::before { content: ""; position: absolute; inset-inline-start: 3px; top: .62em; width: 8px; height: 8px; rotate: 45deg; background: var(--accent); }
+.tabpanel.swap .feat li { animation: stepIn .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 35ms); }
+.req { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 22px; margin: 0; }
+.req dt { font: 500 11.5px/1.9 var(--mono); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+:lang(he) .req dt { font: 500 13.5px/1.6 var(--body); letter-spacing: 0; }
+.req dd { margin: 0; font-size: 15px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.steps li { display: grid; gap: 4px; padding: 10px 14px; border: 1px solid var(--line); border-block-start: 2px solid var(--c, var(--accent)); background: var(--bg); font-size: 15px; }
+.tabpanel.swap .steps li { animation: stepIn .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 70ms); }
 @keyframes stepIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.steps li > span:first-child { font: 500 10.5px/1 var(--mono); letter-spacing: .14em; color: var(--muted); direction: ltr; text-align: start; }
+.steps li > span:first-child { font: 500 10.5px/1 var(--mono); letter-spacing: .14em; color: var(--muted); direction: ltr; text-align: left; }
+[dir="rtl"] .steps li > span:first-child { text-align: right; }
 .steps li:nth-child(1) { --c: #C0C000; } .steps li:nth-child(2) { --c: #00C0C0; } .steps li:nth-child(3) { --c: #00C000; } .steps li:nth-child(4) { --c: #C000C0; }
-.path { font: 500 12.5px/1.5 var(--mono); padding: 1px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; white-space: nowrap; unicode-bidi: isolate; }
-:lang(he) .path:not([dir="ltr"]) { font: 500 13.5px/1.5 var(--body); }
-.tbd { color: var(--muted); border-block-end: 1px dashed var(--muted); }
+.path { font: 500 12.5px/1.6 var(--mono); padding: 1px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; unicode-bidi: isolate; overflow-wrap: anywhere; }
+.t-note { margin: 14px 0 0; padding: 10px 14px; border: 1px dashed var(--line); color: var(--muted); font-size: 14.5px; }
+.t-lic { margin: 0; max-width: 64ch; font-size: 15px; }
 .nw { white-space: nowrap; }
+.adobe-note { margin: clamp(20px, 3vw, 32px) 0 0; color: var(--muted); font-size: 13px; max-width: 90ch; }
+
+/* the viewer frame (as the main page's showreel monitor) */
+.viewer { position: relative; aspect-ratio: 5 / 4; max-width: 100%; background: #08090C; border: 1px solid var(--line); overflow: hidden; display: block; width: 100%; color: #EDECE7; }
+.t-demo .viewer { aspect-ratio: auto; height: 100%; min-height: 400px; border: 0; container-type: size; }
+@media (max-width: 900px) { .t-demo .viewer { aspect-ratio: 16 / 10; height: auto; min-height: 0; } }
+@media (max-width: 560px) { .t-demo .viewer { aspect-ratio: 4 / 3.3; } }
+.plate { position: absolute; inset: -20%; background:
+  radial-gradient(40% 50% at 30% 40%, #1D6FA3 0%, transparent 70%),
+  radial-gradient(35% 45% at 72% 62%, #8A2E7A 0%, transparent 70%),
+  radial-gradient(30% 40% at 55% 25%, #C78A1E 0%, transparent 70%), #07080B;
+  filter: blur(22px) saturate(1.15) hue-rotate(var(--hue, 0deg)); animation: drift 14s ease-in-out infinite alternate; opacity: .85;
+  translate: calc(var(--mx, 0) * -18px) calc(var(--my, 0) * -14px); transition: translate .4s cubic-bezier(.2,.8,.2,1); }
+@keyframes drift { from { transform: translate(-3%, -2%) scale(1); } to { transform: translate(3%, 2%) scale(1.08); } }
+.grain { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); pointer-events: none; }
+.safe { position: absolute; inset: 7% 5%; border: 1px dashed rgba(255,255,255,.16); translate: calc(var(--mx, 0) * 6px) calc(var(--my, 0) * 5px); transition: translate .4s cubic-bezier(.2,.8,.2,1); }
+.hud { position: absolute; z-index: 6; inset-inline: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; direction: ltr; pointer-events: none; }
+.hud.t { top: 12px; } .hud.b { bottom: 12px; }
+.rec { display: inline-flex; align-items: center; gap: 7px; }
+.rec::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rec); animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.tc { font-size: 15px; background: rgba(0,0,0,.55); padding: 3px 8px; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.pill { background: rgba(0,0,0,.5); padding: 4px 8px; border-radius: 3px; transition: background .3s, color .3s; }
+.pill.on { background: #52C6FF; color: #04141D; }
+
+/* GALIM demo: Hebrew captions appear as the speech plays; pop-ups go on a video track, regular captions on the caption track */
+.gl .plate { --hue: 0deg; }
+.gl-pop { position: absolute; z-index: 3; inset-inline: 6%; top: 24%; display: flex; flex-wrap: wrap; justify-content: center; gap: .1em .26em; direction: rtl;
+  font: 700 clamp(30px, 10.5cqi, 80px)/1.02 var(--display); letter-spacing: .01em; }
+.gl-pop span { display: inline-block; padding: .02em .16em; border-radius: .08em; color: #fff; text-shadow: 0 .04em .2em rgba(0,0,0,.45); opacity: 0; transform: scale(.4) translateY(.25em);
+  transition: transform .34s cubic-bezier(.3,1.7,.5,1), opacity .12s, background .15s, color .15s; }
+.gl-pop span.in { opacity: 1; transform: none; }
+.gl-pop span.now { background: #52C6FF; color: #04141D; text-shadow: none; }
+.gl[data-style="b"] .gl-pop span.now { background: none; color: #FFD84A; text-shadow: 0 .04em .2em rgba(0,0,0,.55); transform: scale(1.08); }
+.gl-line { position: absolute; z-index: 3; left: 50%; bottom: 38%; translate: -50% 6px; max-width: 88%; direction: rtl; text-align: center;
+  font: 600 clamp(14px, 3.7cqi, 26px)/1.35 var(--body); color: #fff; background: rgba(0,0,0,.66); padding: .25em .75em; border-radius: 3px; opacity: 0; transition: opacity .2s, translate .3s cubic-bezier(.2,.8,.2,1); }
+.gl-line.in { opacity: 1; translate: -50% 0; }
+.gl-tl { position: absolute; z-index: 4; inset-inline: 4%; bottom: 13%; height: 27%; display: grid; grid-template-rows: repeat(3, 1fr); direction: ltr;
+  background: rgba(12,13,17,.84); border: 1px solid rgba(255,255,255,.14); border-radius: 4px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font: 500 clamp(8px, 1.6cqi, 11px)/1 var(--mono); color: #8D8F9A; overflow: hidden; }
+.gl-lane { position: relative; display: grid; grid-template-columns: 2.8em minmax(0, 1fr); align-items: stretch; border-block-end: 1px solid rgba(255,255,255,.07); }
+.gl-lane:last-child { border: 0; }
+.gl-lane > b { display: grid; place-items: center; font-weight: 500; border-inline-end: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); }
+.gl-trk { position: relative; }
+.cb { position: absolute; top: 16%; bottom: 16%; left: calc(var(--s) * 100%); width: calc(var(--w) * 100%); display: flex; align-items: center; justify-content: flex-start; padding-inline: .5em; overflow: hidden; white-space: nowrap;
+  direction: rtl; font: 500 1em/1 var(--body); color: #fff; border-radius: 2px; background: rgba(82,198,255,.34); border: 1px solid #52C6FF; animation: cbGrow var(--d) linear both; }
+.cb.v { background: rgba(185,166,240,.34); border-color: #B9A6F0; }
+@keyframes cbGrow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.gl-wave { position: absolute; inset: 14% 2px; display: flex; align-items: center; gap: 2px; }
+.gl-wave i { flex: 1; height: calc(var(--h) * 100%); min-height: 2px; border-radius: 1px; background: rgba(122,207,140,.38); transition: background .15s; }
+.gl-wave i.on { background: #7ACF8C; }
+.gl-ph { position: absolute; top: 0; bottom: 0; left: calc(2.8em + var(--ph, 0) * (100% - 2.8em)); width: 1.5px; background: #52C6FF; box-shadow: 0 0 8px #52C6FF; z-index: 2; pointer-events: none; }
+
+/* UnPrecompose demo: caption precomps are picked, the panel's button is clicked, they open up into text layers */
+.up .plate { --hue: 150deg; opacity: .55; }
+.tl { position: absolute; z-index: 3; top: 15%; bottom: 13%; left: 4%; right: 33%; display: flex; flex-direction: column; background: rgba(12,13,17,.86); border: 1px solid rgba(255,255,255,.14); border-radius: 4px;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 24px 60px -20px rgba(0,0,0,.8); color: #C9CAD2; direction: ltr;
+  font: 500 11px/1 var(--mono); container-type: inline-size; translate: calc(var(--mx, 0) * 6px) calc(var(--my, 0) * 5px); transition: translate .4s cubic-bezier(.2,.8,.2,1); }
+.tl > * { font-size: clamp(8.5px, 2.9cqi, 13px); }
+.tl-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: .85em 1em; border-block-end: 1px solid rgba(255,255,255,.1); }
+.tl-tab { color: #fff; display: inline-flex; gap: .7em; align-items: center; }
+.tl-tab::before { content: ""; width: .8em; height: .8em; border-radius: 2px; background: #8FC3F0; }
+.tl-tc { color: #52C6FF; font-size: 1.2em; font-variant-numeric: tabular-nums; }
+.tl-body { position: relative; flex: 1; overflow: hidden; }
+.tl-ruler { position: absolute; top: 0; height: 8%; left: 40%; right: 0; border-block-end: 1px solid rgba(255,255,255,.1);
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1px, transparent 1px 10%) bottom / 100% 45% no-repeat,
+              repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 1px, transparent 1px 2.5%) bottom / 100% 22% no-repeat; }
+.ly { position: absolute; left: 0; right: 0; top: calc(11% + var(--r) * 17.5%); height: 15.5%; display: grid; grid-template-columns: 40% minmax(0, 1fr);
+  transition: top .6s cubic-bezier(.2,.8,.2,1), opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1); }
+.ly .nm { display: flex; align-items: center; gap: .6em; padding-inline: .8em; background: rgba(255,255,255,.035); border-block-end: 1px solid rgba(255,255,255,.06); white-space: nowrap; overflow: hidden; transition: background .2s, color .2s; }
+.ly .nm::before { content: ""; flex: none; width: .75em; height: .75em; border-radius: 2px; background: var(--c); }
+.ly .nm b { font-weight: 500; color: #7D7F8A; }
+.ly .nm .k { flex: none; display: grid; place-items: center; width: 1.35em; height: 1.2em; border: 1px solid rgba(255,255,255,.3); border-radius: 2px; font-size: .78em; color: #EDECE7; }
+.ly .nm .k.pc { border-style: double; border-width: 3px; width: 1.3em; height: 1.15em; }
+.ly .nm .he { direction: rtl; font-family: var(--body); font-size: 1.05em; overflow: hidden; text-overflow: ellipsis; }
+.ly .bar { position: relative; border-block-end: 1px solid rgba(255,255,255,.06); }
+.ly .bar::before { content: ""; position: absolute; left: calc(var(--s) * 100% + 2px); right: calc((1 - var(--e)) * 100% + 2px); top: 20%; bottom: 20%; border-radius: 2px;
+  background: color-mix(in srgb, var(--c) 42%, transparent); border: 1px solid color-mix(in srgb, var(--c) 80%, transparent); transition: background .2s, box-shadow .2s; }
+.ly.sel .nm { background: rgba(82,198,255,.2); color: #fff; }
+.ly.sel .bar::before { background: color-mix(in srgb, var(--c) 78%, transparent); box-shadow: 0 0 0 1px #fff; }
+.P1 { --r: 0; --c: #B9A6F0; } .P2 { --r: 1; --c: #B9A6F0; } .FT { --r: 2; --c: #7ACF8C; }
+.T1, .T2 { --r: 0; } .T3, .T4 { --r: 1; }
+.T1, .T2, .T3, .T4 { --c: #E58AC0; opacity: 0; transform: scaleY(.3); }
+.unpacked .P1, .unpacked .P2 { opacity: 0; transform: scaleY(.5); }
+.unpacked .T1 { --r: 0; } .unpacked .T2 { --r: 1; } .unpacked .T3 { --r: 2; } .unpacked .T4 { --r: 3; } .unpacked .FT { --r: 4; }
+.unpacked .T1, .unpacked .T2, .unpacked .T3, .unpacked .T4 { opacity: 1; transform: none; }
+.unpacked .T2 { transition-delay: .06s; } .unpacked .T3 { transition-delay: .12s; } .unpacked .T4 { transition-delay: .18s; }
+.ph { position: absolute; top: 0; bottom: 0; left: calc(40% + var(--ph, 0) * 60%); width: 1.5px; background: #52C6FF; box-shadow: 0 0 10px #52C6FF; z-index: 2; pointer-events: none; }
+.ph::before { content: ""; position: absolute; top: 0; left: -4.5px; border: 5px solid transparent; border-top: 6px solid #52C6FF; }
+/* the script's panel */
+.sui { position: absolute; z-index: 4; top: 15%; right: 4%; width: 26%; display: grid; gap: .7em; padding: 0 .8em .9em; background: #22242C; border: 1px solid rgba(255,255,255,.18); border-radius: 4px; direction: ltr;
+  box-shadow: 0 18px 40px -16px rgba(0,0,0,.8); font: 500 clamp(8.5px, 1.75cqi, 12.5px)/1.25 var(--body); color: #D9DAE0;
+  translate: calc(var(--mx, 0) * 9px) calc(var(--my, 0) * 7px); transition: translate .4s cubic-bezier(.2,.8,.2,1); }
+.sui-t { margin-inline: -.8em; padding: .7em .8em; border-block-end: 1px solid rgba(255,255,255,.1); font-family: var(--mono); color: #fff; letter-spacing: .04em; }
+.sui-b { padding: .6em .5em; text-align: center; border: 1px solid rgba(255,255,255,.22); border-radius: 3px; background: #2E3039; transition: background .15s, color .15s, border-color .15s; }
+.sui-b.hit { background: #52C6FF; color: #04141D; border-color: #52C6FF; }
+.sui-done { display: flex; gap: .5em; align-items: flex-start; color: #7ACF8C; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; }
+.sui-done.in { opacity: 1; transform: none; }
+.sui-done::before { content: ""; flex: none; width: 1em; height: .85em; margin-top: .15em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5.2 4.6 8.3 10.5 1.7' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5.2 4.6 8.3 10.5 1.7' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ptr { position: absolute; z-index: 7; left: 88%; top: 92%; width: clamp(11px, 2.2cqi, 16px); height: auto; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); pointer-events: none;
+  transition: left .55s cubic-bezier(.45,.05,.2,1), top .55s cubic-bezier(.45,.05,.2,1); }
+.ptr.clk { animation: clk .25s ease-out; }
+@keyframes clk { 50% { scale: .8; } }
+@media (max-width: 560px) { .gl-tl { bottom: 17.5%; } .up .hud.b { display: none; } .tl { right: 4%; bottom: 30%; } .sui { top: auto; bottom: 6%; right: 4%; left: 4%; width: auto; grid-template-columns: 1fr 1fr; padding-block-start: .8em; } .sui-t, .sui-done { display: none; } }
 
 /* made by: the way back to the portfolio */
-.maker { padding-block-start: 0; }
 .maker-grid { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 @media (max-width: 860px) { .maker-grid { grid-template-columns: minmax(0, 1fr); } }
 .portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; border: 1px solid var(--line); overflow: hidden; background: var(--surface); }
@@ -314,6 +363,7 @@ h2.cut { animation: rgb .3s steps(2) 1; }
 .p-hud { position: absolute; z-index: 1; top: 18px; inset-inline: 16px; display: flex; justify-content: space-between; font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--muted); direction: ltr; }
 .maker-txt h2 { margin-block: 10px 18px; }
 .maker-txt p { color: var(--muted); font-size: 17px; max-width: 58ch; margin: 0 0 26px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .mini-lbl { display: block; margin-block: 34px 12px; }
 .mini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
 @media (max-width: 640px) { .mini { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -328,7 +378,7 @@ h2.cut { animation: rgb .3s steps(2) 1; }
 .mini b { font-weight: 500; font-size: 13.5px; line-height: 1.35; transition: color .2s; }
 .mini a:hover b { color: var(--accent); }
 
-/* feedback + terms */
+/* feedback */
 .fb { padding-block-start: 0; }
 .fb-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 64px); align-items: end; padding-block-start: clamp(48px, 7vw, 80px); border-block-start: 1px solid var(--line); }
 @media (max-width: 860px) { .fb-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -342,7 +392,6 @@ h2.cut { animation: rgb .3s steps(2) 1; }
 .cc svg { width: 19px; height: 19px; fill: currentColor; }
 .cc b { font-weight: 600; }
 .cc small { font: 500 12px/1.3 var(--mono); color: var(--muted); direction: ltr; }
-.terms { margin: 40px 0 0; padding-block-start: 18px; border-block-start: 1px solid var(--line); color: var(--muted); font-size: 13.5px; max-width: none; }
 
 /* scroll reveal (added by the script, so without it everything simply shows) */
 .rv { opacity: 0; translate: 0 26px; }
@@ -357,10 +406,10 @@ h2.cut { animation: rgb .3s steps(2) 1; }
 @keyframes fade { from { opacity: 0; } }
 .dlg-in { position: relative; max-height: calc(100dvh - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 40px 100px -30px rgba(0,0,0,.8); }
 .dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px 0; padding-inline: clamp(22px, 3.4vw, 38px) 12px; }
+.dlg-head .eyebrow { display: inline-flex; }
 .dlg-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(20px, 3.4vw, 40px); align-items: center; padding: clamp(10px, 1.6vw, 16px) clamp(22px, 3.4vw, 38px) clamp(22px, 3.4vw, 38px); }
 @media (max-width: 760px) { .dlg-grid { grid-template-columns: minmax(0, 1fr); } }
 .dlg-txt { min-width: 0; }
-.dlg-head .eyebrow { display: inline-flex; }
 .dlg h2 { font-size: clamp(2.6rem, 5.4vw, 4rem); margin-block: 0 14px; }
 .dlg p { color: var(--muted); margin: 0 0 14px; }
 .dlg .again { font-size: 14px; }
@@ -371,10 +420,10 @@ h2.cut { animation: rgb .3s steps(2) 1; }
 .dlg-x::before, .dlg-x::after { content: ""; position: absolute; left: 12px; right: 12px; top: 50%; height: 1.5px; margin-top: -.75px; background: currentColor; rotate: 45deg; }
 .dlg-x::after { rotate: -45deg; }
 .dlg-x:hover { border-color: var(--fg); rotate: 90deg; }
+@keyframes crtOn { 0% { clip-path: inset(49.5% 0 49.5% 0); filter: brightness(2.4) saturate(0); } 40% { clip-path: inset(0 0 0 0); filter: brightness(1.5) saturate(.5); } 100% { clip-path: inset(0 0 0 0); filter: none; } }
 .dlg[open] .rbox { animation: crtOn .8s cubic-bezier(.3,.7,.2,1) .15s backwards; }
 @media (max-width: 760px) { .dlg-reel { max-width: 420px; width: 100%; margin-inline: auto; } }
 /* the showreel player: YouTube's own buttons are cut away, as on the main page */
-.rbox { cursor: pointer; }
 .rbox .poster { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; scale: 1.42; transition: opacity .6s; }
 .rbox .poster.hd { scale: 1.06; }
 .rbox.live .poster { opacity: 0; pointer-events: none; }
@@ -441,8 +490,8 @@ footer nav a:hover { color: var(--fg); }
 
 @media (max-width: 520px) {
   .hero p.sub { font-size: 16.5px; }
-  .t-body { gap: 12px; }
-  .dl .btn { flex: 1 1 100%; justify-content: center; }
+  .dl, .dl .btn { width: 100%; }
+  .dl .btn { justify-content: center; }
   .cc-row { gap: 8px; }
 }
 </style>
@@ -476,7 +525,7 @@ footer nav a:hover { color: var(--fg); }
     <li style="--i:1"><a href="/#about" data-i18n="nav.about">אודות</a><span class="mono">02</span></li>
     <li style="--i:2"><a href="/#services" data-i18n="nav.services">שירותים</a><span class="mono">03</span></li>
     <li style="--i:3"><a href="/#contact" data-i18n="nav.contact">צור קשר</a><span class="mono">04</span></li>
-    <li style="--i:4"><a href="#tools" aria-current="page" data-i18n="nav.tools">כלים</a><span class="mono">05</span></li>
+    <li style="--i:4"><a href="#top" aria-current="page" data-i18n="nav.tools">כלים</a><span class="mono">05</span></li>
   </ol>
   <div class="mnav-foot" id="mnavFoot"></div>
 </nav>
@@ -484,54 +533,107 @@ footer nav a:hover { color: var(--fg); }
 <main id="main">
 
 <section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow" data-i18n="hero.eyebrow">פלאגינים · סקריפטים · חינם</span>
-      <h1 data-i18n-html="hero.title">כלים שחוסכים לי שעות.<br><em>עכשיו גם לכם.</em></h1>
-      <p class="sub" data-i18n="hero.sub"></p>
-      <div class="ctas">
-        <a class="btn btn-primary" href="#tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="arr" d="M12 3.5v11.5m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="hero.cta">להורדות</span></a>
-        <button class="btn btn-ghost" type="button" data-reel="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z" fill="currentColor"/></svg><span data-i18n="hero.reel">צפו בשואוריל שלי</span></button>
-      </div>
-      <ul class="facts" id="facts"></ul>
-    </div>
-    <div class="monitor" aria-hidden="true">
-      <div class="viewer" id="viewer" data-cursor>
-        <div class="plate"></div>
-        <div class="grain"></div>
-        <div class="safe"></div>
-        <div class="hud t"><span class="rec">FX_BIN</span><span>FREE · 2 TOOLS</span></div>
-        <div class="tl" id="tl">
-          <div class="tl-top"><span class="tl-tab">Comp 1</span><span class="tl-tc" id="tlTc">00:00:00:00</span></div>
-          <div class="tl-body">
-            <div class="tl-ruler"></div>
-            <div class="ly PC" style="--s:0;--e:.92"><span class="nm"><b>1</b>Pre-comp 1</span><span class="bar"></span></div>
-            <div class="ly L1" style="--s:.08;--e:.72"><span class="nm"><b>1</b>Title</span><span class="bar"></span></div>
-            <div class="ly L2" style="--s:.18;--e:.92"><span class="nm"><b>2</b>Logo</span><span class="bar"></span></div>
-            <div class="ly L3" style="--s:0;--e:.6"><span class="nm"><b>3</b>Shape</span><span class="bar"></span></div>
-            <div class="ly L4" style="--s:0;--e:1"><span class="nm"><b>4</b>BG</span><span class="bar"></span></div>
-            <div class="ph"></div>
-            <div class="tl-menu"><span>Pre-compose…</span><kbd>Ctrl+Shift+C</kbd></div>
-            <svg class="ptr" id="tlPtr" viewBox="0 0 12 18"><path d="M1 1v14l3.6-3.3 2.4 5.4 2.3-1-2.4-5.3H12z" fill="#fff" stroke="#000" stroke-width="1" stroke-linejoin="round"/></svg>
-          </div>
-        </div>
-        <div class="hud b"><span>AE · PR</span><span>MAC · WIN</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="tools" id="tools">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="eyebrow">BIN 01 · 2 ITEMS</span><h2 data-i18n="tools.title">ההורדות</h2></div>
-      <p class="sec-note" data-i18n="tools.note"></p>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero.eyebrow">פלאגינים · סקריפטים · חינם</span>
+        <h1 data-i18n-html="hero.title">כלים שחוסכים לי שעות.<br><em>עכשיו גם לכם.</em></h1>
+        <p class="sub" data-i18n="hero.sub"></p>
+      </div>
+      <nav class="jump" aria-label="הכלים" data-i18n-aria="hero.jump">
+        <a class="jc" href="#galim" style="--i:0"><span class="ab" aria-hidden="true">Pr</span><span><span class="nm">GALIM</span><small data-i18n="jump.galim"></small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="jc" href="#unprecompose" style="--i:1"><span class="ab" aria-hidden="true">Ae</span><span><span class="nm">UnPrecompose</span><small data-i18n="jump.unp"></small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </nav>
     </div>
     <div class="phone-note" id="phoneNote" hidden>
       <span data-i18n="phone.note"></span>
       <button class="btn btn-ghost btn-sm" type="button" id="shareBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5m-4.5 4.5L12 3.5 16.5 8M5 12v7.5h14V12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="phone.btn"></span></button>
     </div>
-    <div class="tool-grid" id="toolGrid"></div>
+  </div>
+</section>
+
+<section class="tool-sec" id="galim">
+  <div class="wrap">
+    <article class="tool" data-tool="galim" aria-labelledby="galim-h">
+      <div class="t-grid">
+        <div class="t-demo" aria-hidden="true">
+          <div class="viewer gl" id="glDemo" data-cursor>
+            <div class="plate"></div><div class="grain"></div><div class="safe"></div>
+            <div class="hud t"><span class="rec">GALIM · HE</span><span class="pill" id="glMode">POP-UP CAPTIONS</span></div>
+            <div class="gl-pop" id="glPop"></div>
+            <div class="gl-line" id="glLine"></div>
+            <div class="gl-tl">
+              <div class="gl-lane"><b>V2</b><div class="gl-trk" id="glV2"></div></div>
+              <div class="gl-lane"><b>C1</b><div class="gl-trk" id="glC1"></div></div>
+              <div class="gl-lane"><b>A1</b><div class="gl-trk"><div class="gl-wave" id="glWave"></div></div></div>
+              <div class="gl-ph"></div>
+            </div>
+            <div class="hud b"><span>PREMIERE PRO</span><span class="tc" id="glTc">00:00:00:00</span></div>
+          </div>
+        </div>
+        <div class="t-info">
+          <span class="eyebrow">TOOL 01 · PREMIERE PRO PANEL</span>
+          <span class="appbig"><span class="ab" aria-hidden="true">Pr</span><span data-i18n="galim.app">ל-Adobe Premiere Pro בלבד</span></span>
+          <div class="t-name"><h2 id="galim-h">GALIM</h2><span class="t-he" lang="he">גלים</span></div>
+          <p class="tagline" data-i18n="galim.tagline"></p>
+          <p class="t-desc" data-i18n="galim.desc"></p>
+          <ul class="facts" data-facts="galim"></ul>
+          <div class="dl" data-dl="galim"></div>
+          <p class="os-hint" data-hint="galim" hidden></p>
+          <div class="t-meta"><span>v1.5</span><span>WINDOWS 10/11</span><span>macOS 13.4+&lrm;</span><span data-i18n="meta.free">FREE</span></div>
+        </div>
+      </div>
+      <div class="t-more" data-tabs="galim"></div>
+    </article>
+  </div>
+</section>
+
+<section class="tool-sec" id="unprecompose">
+  <div class="wrap">
+    <article class="tool flip" data-tool="unprecompose" aria-labelledby="unp-h">
+      <div class="t-grid">
+        <div class="t-demo" aria-hidden="true">
+          <div class="viewer up" id="upDemo" data-cursor>
+            <div class="plate"></div><div class="grain"></div>
+            <div class="hud t"><span class="rec">UNPRECOMPOSE.JSX</span><span>AFTER EFFECTS</span></div>
+            <div class="tl" id="upTl">
+              <div class="tl-top"><span class="tl-tab">Main Comp</span><span class="tl-tc" id="upTc">00:00:00:00</span></div>
+              <div class="tl-body">
+                <div class="tl-ruler"></div>
+                <div class="ly P1" style="--s:.03;--e:.5"><span class="nm"><b>1</b><i class="k pc"></i>Captions_01</span><span class="bar"></span></div>
+                <div class="ly P2" style="--s:.52;--e:.97"><span class="nm"><b>2</b><i class="k pc"></i>Captions_02</span><span class="bar"></span></div>
+                <div class="ly T1" style="--s:.03;--e:.25"><span class="nm"><b>1</b><i class="k">T</i><span class="he">שלום לכולם</span></span><span class="bar"></span></div>
+                <div class="ly T2" style="--s:.27;--e:.5"><span class="nm"><b>2</b><i class="k">T</i><span class="he">היום נדבר על</span></span><span class="bar"></span></div>
+                <div class="ly T3" style="--s:.52;--e:.74"><span class="nm"><b>3</b><i class="k">T</i><span class="he">עריכה מהירה</span></span><span class="bar"></span></div>
+                <div class="ly T4" style="--s:.76;--e:.97"><span class="nm"><b>4</b><i class="k">T</i><span class="he">בלי לחפור</span></span><span class="bar"></span></div>
+                <div class="ly FT" style="--s:0;--e:1"><span class="nm"><b>3</b>Footage.mp4</span><span class="bar"></span></div>
+                <div class="ph"></div>
+              </div>
+            </div>
+            <div class="sui">
+              <div class="sui-t">UnPrecompose</div>
+              <div class="sui-b" id="upB1">Un-Precompose Selected Layers</div>
+              <div class="sui-b">Un-Precompose Selected Comps</div>
+              <div class="sui-done" id="upDone">Ctrl+Z undoes the whole run</div>
+            </div>
+            <svg class="ptr" id="upPtr" viewBox="0 0 12 18"><path d="M1 1v14l3.6-3.3 2.4 5.4 2.3-1-2.4-5.3H12z" fill="#fff" stroke="#000" stroke-width="1" stroke-linejoin="round"/></svg>
+            <div class="hud b"><span>SCRIPTUI PANEL</span><span></span></div>
+          </div>
+        </div>
+        <div class="t-info">
+          <span class="eyebrow">TOOL 02 · AFTER EFFECTS SCRIPT</span>
+          <span class="appbig"><span class="ab" aria-hidden="true">Ae</span><span data-i18n="unp.app">ל-Adobe After Effects בלבד</span></span>
+          <div class="t-name"><h2 id="unp-h">UnPrecompose</h2></div>
+          <p class="tagline" data-i18n="unp.tagline"></p>
+          <p class="t-desc" data-i18n="unp.desc"></p>
+          <ul class="facts" data-facts="unprecompose"></ul>
+          <div class="dl" data-dl="unprecompose"></div>
+          <div class="t-meta"><span>SCRIPTUI PANEL</span><span>&lrm;.JSX</span><span>AE 2027 · WINDOWS</span><span data-i18n="meta.free">FREE</span></div>
+        </div>
+      </div>
+      <div class="t-more" data-tabs="unprecompose"></div>
+    </article>
+    <p class="adobe-note" data-i18n="adobe"></p>
   </div>
 </section>
 
@@ -567,7 +669,6 @@ footer nav a:hover { color: var(--fg); }
       </div>
       <div class="cc-row" id="ccRow"></div>
     </div>
-    <p class="terms" data-i18n="terms"></p>
   </div>
 </section>
 
@@ -617,20 +718,22 @@ footer nav a:hover { color: var(--fg); }
 
 <script>
 /* ===================== CONTENT =====================
-   Each tool: the name, what it works in (pr = Premiere Pro, ae = After Effects), version and date, and its files.
-   url = the download link (a Google Drive link set to "Anyone with the link"). Leave it "" while there is no file:
-   the button then opens the panel with a "preview" note and downloads nothing.
-   The words for each tool (description, install steps) are in T below, under tool → its id, in Hebrew and English. */
+   The two tools. Everything said about them comes from the owner's own description; don't add features, numbers or claims.
+   files[].url = the download link. GALIM's ZIPs (149 / 215 MB) are too big to host with the site (25 MiB per file):
+   they go on Google Drive ("Anyone with the link"); host them exactly as they are, never unzip and re-zip (it can break the Mac installer).
+   UnPrecompose is one small .jsx, so it can sit on the site itself (e.g. "/downloads/UnPrecompose.jsx").
+   Leave url "" while there is no file: the button then opens the panel with a "preview" note and downloads nothing.
+   The words for each tool (description, features, requirements, install steps) are in T below, in Hebrew and English. */
 const CONFIG = {
   whatsapp: "972549254435",
   email: "GalFrankStudio@gmail.com",
   showreel: "o4o1LXvFJ8A",            // YouTube id of the showreel (same video as the main page)
   mixpanel: "d62c7f35fb49554cf8a86177945fe81f",   // visitor stats, as on the main page. "" = no stats
   tools: [
-    { id: "galim", name: "Galim", kind: "PLUGIN", apps: ["pr", "ae"], version: "1.0", date: "DEC 2026", hue: "0deg",
-      files: [{ os: "mac", url: "", size: "~200 MB" }, { os: "win", url: "", size: "~200 MB" }] },
-    { id: "precompose", name: "Precompose", kind: "SCRIPT", apps: ["ae"], version: "1.0", date: "DEC 2026", hue: "150deg",
-      files: [{ os: "any", url: "", size: "< 1 MB" }] }
+    { id: "galim", name: "GALIM", version: "1.5",
+      files: [{ os: "win", url: "", size: "149 MB" }, { os: "mac", url: "", size: "215 MB" }] },
+    { id: "unprecompose", name: "UnPrecompose", version: "",
+      files: [{ os: "jsx", url: "", size: ".jsx" }] }
   ],
   // a few projects from the main page, shown under "Who made these?" (they link to the work section there)
   work: [
@@ -641,49 +744,68 @@ const CONFIG = {
   ]
 };
 
+const P = (s) => '<span class="path" dir="ltr">' + s + "</span>";
 const T = {
   he: {
     "skip": "דילוג לתוכן", "nav.work": "עבודות", "nav.about": "אודות", "nav.services": "שירותים", "nav.contact": "צור קשר", "nav.tools": "כלים",
     "nav.home": "לאתר הראשי", "nav.main": "ראשי", "nav.menu": "תפריט", "nav.footer": "קישורים בתחתית העמוד", "cta.talk": "בואו נדבר",
     "hero.eyebrow": "פלאגינים · סקריפטים · חינם",
     "hero.title": "כלים שחוסכים לי שעות.<br><em>עכשיו גם לכם.</em>",
-    "hero.sub": "פלאגינים וסקריפטים ל-Premiere ול-After Effects, שבניתי לעבודה היומיומית שלי. חינם ובלי הרשמה: מורידים ומתחילים לעבוד.",
-    "hero.cta": "להורדות", "hero.reel": "צפו בשואוריל שלי",
-    facts: ["100% חינם", "Mac + Windows", "בלי הרשמה"],
-    "tools.title": "ההורדות", "tools.note": "חינם לשימוש בפרויקטים אישיים ומסחריים. בלי הרשמה ובלי מייל.",
-    "phone.note": "הכלים עובדים במחשב (Mac / Windows). גולשים מהטלפון? שלחו לעצמכם את הקישור.", "phone.btn": "שליחת הקישור", "phone.copied": "הקישור הועתק",
-    "dl.mac": "הורדה ל-Mac", "dl.win": "הורדה ל-Windows", "dl.any": "הורדה", "dl.opening": "פותח את Drive…", "dl.preparing": "מכין…",
+    "hero.sub": "שני כלים חינמיים שבניתי לעבודה שלי, כל אחד לתוכנה אחרת של Adobe. הם לא תלויים זה בזה: בוחרים את מה שצריך, מורידים ומתחילים לעבוד.",
+    "hero.jump": "הכלים", "jump.galim": "כתוביות בעברית · ל-Premiere Pro", "jump.unp": "פריקומפים בחזרה לשכבות טקסט · ל-After Effects",
+    "phone.note": "הכלים עובדים במחשב, בתוך Premiere ו-After Effects. גולשים מהטלפון? שלחו לעצמכם את הקישור.", "phone.btn": "שליחת הקישור", "phone.copied": "הקישור הועתק",
+    "meta.free": "חינם",
+    "dl.win": "הורדה ל-Windows", "dl.mac": "הורדה ל-Mac", "dl.jsx": "הורדת הסקריפט", "dl.opening": "פותח את Drive…", "dl.preparing": "מכין…", "dl.starting": "מתחיל…",
     "os.mac": "זיהינו Mac: הכפתור המודגש מתאים למחשב שלכם", "os.win": "זיהינו Windows: הכפתור המודגש מתאים למחשב שלכם",
-    "inst.title": "איך מתקינים", "inst.step": "STEP",
-    tool: {
-      galim: {
-        desc: "כאן יבוא משפט או שניים על Galim: מה הוא עושה ואיך הוא חוסך זמן בעריכה.",
-        steps: [
-          "פתחו את קובץ ה-zip שהורדתם.",
-          '<span class="tbd">כאן יבוא שלב ההתקנה המדויק, לפי הקבצים של Galim.</span>',
-          "סגרו ופתחו מחדש את Premiere או After Effects.",
-          ["MAC", 'אם ה-Mac אומר שאי אפשר לאמת את המפתח: <span class="path">הגדרות המערכת › פרטיות ואבטחה</span>, ולחצו "פתח בכל זאת". צריך לעשות את זה רק פעם אחת.']
-        ]
-      },
-      precompose: {
-        desc: "סקריפט קטן ל-After Effects שעושה Pre-compose לשכבות במהירות, בלי לעבור בתפריטים.",
-        steps: [
-          "פתחו את קובץ ה-zip.",
-          'ב-After Effects: <span class="path" dir="ltr">File › Scripts › Run Script File…</span> ובחרו את הקובץ.',
-          'רוצים אותו תמיד בתפריט? העתיקו את הקובץ לתיקייה <span class="path" dir="ltr">Scripts</span> שבתיקיית ההתקנה של After Effects, ופתחו את התוכנה מחדש.'
-        ]
-      }
-    },
+    "inst.step": "STEP",
+    "galim.app": "ל-Adobe Premiere Pro בלבד",
+    "galim.tagline": "גנרטור לכתוביות ישראליות מטורפות",
+    "galim.desc": "פאנל בתוך Premiere שמקשיב לטיימליין, מתמלל את הדיבור בעברית ויוצר את הכתוביות, בלי לצאת מ-Premiere.",
+    "galim.facts": ["עובד על המחשב שלכם, בלי חשבון", "שום אודיו לא עולה לרשת", "רק מוסיף לפרויקט, אף פעם לא מוחק"],
+    "galim.tabs": ["מה הוא עושה", "דרישות", "התקנה", "רישיון"],
+    "galim.feat": [
+      "מתמלל את כל הטיימליין או רק בין In ל-Out, מערוצי האודיו שתבחרו",
+      "כתוביות רגילות: נכנסות למסלול כתוביות אמיתי של Premiere",
+      "כתוביות קופצות: כתוביות מונפשות מילה אחרי מילה לרילס ושורטס, ב-7 סגנונות, כקליפ וידאו שקוף על מסלול וידאו ריק",
+      "מחלק שורות לפי המשמעות של המשפט, לא רק לפי מספר מילים",
+      "מתקנים מילים בתוך הפאנל, וגוררים מילים בין שורות",
+      "מסמן מילים שכדאי לבדוק",
+      "מילון אישי לשמות ולמותגים, והוא יכול להציע מילים חדשות מתוך התיקונים שלכם",
+      "חיפוש בתמלול, רשימה של שתיקות ארוכות, וייצוא ל-TXT או SRT",
+      "מראה בערך כמה זמן ייקח התמלול וכמה זמן נשאר",
+      "עובד על המחשב שלכם: בלי חשבון, ושום אודיו לא עולה לרשת",
+      "רק מוסיף לפרויקט: אף פעם לא מוחק או חותך כלום, ולפני שהוא מוסיף הוא שומר גיבוי של קובץ הפרויקט שנשמר לאחרונה"
+    ],
+    "galim.req": [
+      ["Premiere Pro", "גרסה 15.4 ומעלה"],
+      ["Windows", "Windows 10 או 11"],
+      ["Mac", "macOS 13.4 ומעלה (Apple Silicon ו-Intel)"],
+      ["מקום בדיסק", "כ-3GB פנויים"],
+      ["אינטרנט", "רק בהתקנה הראשונה (הורדה של 1.6GB)"],
+      ["שפה", "הממשק בעברית, והוא בנוי לדיבור בעברית"]
+    ],
+    "galim.inst": ["פתחו את קובץ ה-ZIP.", "סגרו את Premiere.", "הריצו את " + P("INSTALL-Windows") + " או " + P("INSTALL-Mac") + ".", "ב-Premiere: " + P("Window › Extensions › GALIM") + "."],
+    "galim.instNote": "תוכנות ההתקנה לא חתומות, ולכן בפעם הראשונה Windows ו-Mac מציגים אזהרת אבטחה. קובץ ה-README שבתוך כל ZIP מסביר על מה ללחוץ.",
+    "galim.lic": "חינם לשימוש, גם בעבודות בתשלום, ומותר לשתף אותו כמו שהוא, בלי שינויים. אסור למכור אותו, לשנות לו את השם או להסיר את הקרדיט. הנוסח המלא נמצא בקובץ LICENSE.txt שבתוך כל ZIP.",
+    "unp.app": "ל-Adobe After Effects בלבד",
+    "unp.tagline": "מחזיר פריקומפים של כתוביות לשכבות טקסט שאפשר לערוך",
+    "unp.desc": "כשהכתוביות תקועות בתוך פריקומפים, הסקריפט מוציא את שכבות הטקסט לקומפוזיציה הראשית, עם אותו תזמון ואותו מראה, כדי שתוכלו לערוך אותן ישירות. אחר כך הוא מוחק את הפריקומפים שהתרוקנו.",
+    "unp.facts": ["פאנל סקריפט, קובץ \u2066.jsx\u2069 אחד", "Ctrl+Z אחד מבטל את כל הפעולה", "אני משתמש בו ב-After Effects 2027 על Windows"],
+    "unp.tabs": ["איך משתמשים", "מה לא עובר", "התקנה"],
+    "unp.use": ["בטיימליין: בחרו את הפריקומפים של הכתוביות ולחצו " + P("Un-Precompose Selected Layers") + ".", "או בחלון Project: בחרו קומפוזיציות ולחצו " + P("Un-Precompose Selected Comps") + ".", "Ctrl+Z אחד מבטל את כל הפעולה."],
+    "unp.lim": ["אפקטים, מסכות, שקיפות (Opacity) ומצבי מיזוג שנמצאים על שכבת הפריקומפ עצמה לא עוברים, והסקריפט מציג רשימה של מה שלא עבר.", "הוא מדלג על פריקומפים עם Time Remapping או Time Stretch."],
+    "unp.inst": ["העתיקו את הקובץ לתיקייה " + P("Support Files\\Scripts\\ScriptUI Panels") + " שבתוך התיקייה של After Effects.", "הפעילו מחדש את After Effects.", "פתחו את הסקריפט מתפריט " + P("Window") + "."],
+    "adobe": "GALIM ו-UnPrecompose הם כלים עצמאיים של Gal Frank Studio. הם לא קשורים ל-Adobe ולא מאושרים על ידה. Adobe, Premiere Pro ו-After Effects הם סימנים מסחריים של Adobe.",
     "maker.title": "מי בנה את זה?",
     "maker.p": "אני גל פרנק, עורך וידאו ומעצב מושן עם יותר מ-10 שנות ניסיון. ביום-יום אני עורך פרסומות, סרטי תדמית ותוכן למותגים כמו אל על, אינטל ולאומית, ואת הכלים האלה בניתי כדי לעבוד מהר יותר.",
     "maker.reel": "צפו בשואוריל", "maker.work": "לכל העבודות", "maker.recent": "מהעבודות שלי",
     "fb.title": "מצאתם באג? יש רעיון?", "fb.p": "ספרו לי. אני משפר את הכלים לפי מה שעורכים באמת צריכים.",
     "fb.wa": "וואטסאפ", "fb.mail": "אימייל", "fb.waText": "היי גל, לגבי הכלים באתר: ", "fb.mailSubject": "פידבק על הכלים",
-    "terms": "חינם לשימוש בפרויקטים אישיים ומסחריים. הכלים ניתנים כמו שהם (as-is), בלי אחריות. אין למכור אותם או להפיץ אותם בתשלום.",
     "dlg.close": "סגירה", "dlg.work": "לכל העבודות",
     "dlg.dl.title": "{tool} בדרך אליכם.",
-    "dlg.dl.msg": "Google Drive נפתח בלשונית חדשה. בקבצים גדולים Google שואלים אם להוריד בלי סריקת וירוסים: לחצו Download anyway.",
-    "dlg.dl.preview": "תצוגה מקדימה: הקישור ל-Drive עוד לא מחובר, אז שום קובץ לא יורד.",
+    "dlg.dl.drive": "Google Drive נפתח בלשונית חדשה. בקבצים גדולים Google שואלים אם להוריד בלי סריקת וירוסים: לחצו Download anyway.",
+    "dlg.dl.site": "ההורדה התחילה. הקובץ יופיע בתיקיית ההורדות שלכם.",
+    "dlg.dl.preview": "תצוגה מקדימה: הקישור להורדה עוד לא מחובר, אז שום קובץ לא יורד.",
     "dlg.dl.again": "לא נפתח? לחצו כאן",
     "dlg.dl.while": "בזמן שזה יורד, דקה מהשואוריל שלי:",
     "dlg.reel.title": "השואוריל שלי.",
@@ -697,43 +819,61 @@ const T = {
     "nav.home": "Main site", "nav.main": "Main", "nav.menu": "Menu", "nav.footer": "Footer links", "cta.talk": "Let's talk",
     "hero.eyebrow": "Plugins · Scripts · Free",
     "hero.title": "Tools that save me hours.<br><em>Now they're yours.</em>",
-    "hero.sub": "Plugins and scripts for Premiere and After Effects that I built for my own daily work. Free, no sign-up: download and get going.",
-    "hero.cta": "Get the tools", "hero.reel": "Watch my showreel",
-    facts: ["100% free", "Mac + Windows", "No sign-up"],
-    "tools.title": "Downloads", "tools.note": "Free for personal and commercial projects. No sign-up, no email.",
-    "phone.note": "These tools run on a computer (Mac / Windows). On your phone? Send yourself the link.", "phone.btn": "Send the link", "phone.copied": "Link copied",
-    "dl.mac": "Download for Mac", "dl.win": "Download for Windows", "dl.any": "Download", "dl.opening": "Opening Drive…", "dl.preparing": "Preparing…",
+    "hero.sub": "Two free tools I built for my own work, each for a different Adobe app. They don't depend on each other: pick the one you need, download it and get going.",
+    "hero.jump": "The tools", "jump.galim": "Hebrew captions · for Premiere Pro", "jump.unp": "Caption precomps back to text layers · for After Effects",
+    "phone.note": "These tools run on a computer, inside Premiere and After Effects. On your phone? Send yourself the link.", "phone.btn": "Send the link", "phone.copied": "Link copied",
+    "meta.free": "Free",
+    "dl.win": "Download for Windows", "dl.mac": "Download for Mac", "dl.jsx": "Download the script", "dl.opening": "Opening Drive…", "dl.preparing": "Preparing…", "dl.starting": "Starting…",
     "os.mac": "Looks like a Mac: the highlighted button is yours", "os.win": "Looks like Windows: the highlighted button is yours",
-    "inst.title": "How to install", "inst.step": "STEP",
-    tool: {
-      galim: {
-        desc: "A sentence or two about Galim goes here: what it does and how it saves time in the edit.",
-        steps: [
-          "Unzip the file you downloaded.",
-          '<span class="tbd">The exact install step goes here, once I have Galim\'s files.</span>',
-          "Restart Premiere or After Effects.",
-          ["MAC", 'If your Mac says the developer can\'t be verified: <span class="path">System Settings › Privacy &amp; Security</span>, then click "Open Anyway". You only need to do this once.']
-        ]
-      },
-      precompose: {
-        desc: "A small After Effects script that pre-composes layers fast, without digging through menus.",
-        steps: [
-          "Unzip the file.",
-          'In After Effects: <span class="path">File › Scripts › Run Script File…</span> and pick the file.',
-          'Want it in the menu for good? Copy the file into the <span class="path">Scripts</span> folder inside your After Effects folder, then restart it.'
-        ]
-      }
-    },
+    "inst.step": "STEP",
+    "galim.app": "For Adobe Premiere Pro only",
+    "galim.tagline": "A generator for insanely good Israeli captions",
+    "galim.desc": "A panel inside Premiere that listens to the timeline, transcribes the Hebrew speech and creates the captions, all without leaving Premiere.",
+    "galim.facts": ["Runs on your computer, no account", "No audio is uploaded", "Only adds to the project, never deletes"],
+    "galim.tabs": ["What it does", "Requirements", "Install", "License"],
+    "galim.feat": [
+      "Transcribes the whole timeline or only In to Out, from the audio tracks you choose",
+      "Regular captions: go onto a real Premiere caption track",
+      "Pop-up captions: animated word-by-word captions for reels and shorts, in 7 styles, placed as a transparent video clip on an empty video track",
+      "Splits lines by the meaning of the sentence, not just by word count",
+      "Fix words in the panel, and drag words between lines",
+      "Marks words worth checking",
+      "Personal dictionary for names and brands, and it can suggest new entries from your corrections",
+      "Search the transcript, list long silences, export TXT or SRT",
+      "Shows roughly how long a transcription will take and how much time is left",
+      "Works on your own computer: no account, and no audio is uploaded",
+      "Only adds to the project: it never deletes or cuts anything, and it backs up the last saved project file before adding"
+    ],
+    "galim.req": [
+      ["Premiere Pro", "15.4 or newer"],
+      ["Windows", "Windows 10 or 11"],
+      ["Mac", "macOS 13.4 or newer (Apple Silicon and Intel)"],
+      ["Disk", "About 3 GB free"],
+      ["Internet", "For the first install only (1.6 GB download)"],
+      ["Language", "The interface is in Hebrew, and it is made for Hebrew speech"]
+    ],
+    "galim.inst": ["Open the ZIP.", "Close Premiere.", "Run " + P("INSTALL-Windows") + " or " + P("INSTALL-Mac") + ".", "In Premiere: " + P("Window › Extensions › GALIM") + "."],
+    "galim.instNote": "The installers aren't signed, so Windows and Mac show a security warning the first time. The README inside each ZIP explains what to click.",
+    "galim.lic": "Free to use, also for paid work, and free to share unchanged. No selling, renaming or removing the credit. The full text is in LICENSE.txt inside each ZIP.",
+    "unp.app": "For Adobe After Effects only",
+    "unp.tagline": "Turns caption precomps back into editable text layers",
+    "unp.desc": "When captions are stuck inside precomps, it pulls the text layers out into the main comp with the same timing and look, so you can edit them directly. Then it removes the empty precomps.",
+    "unp.facts": ["A script panel, one .jsx file", "One Ctrl+Z undoes the whole run", "I use it in After Effects 2027 on Windows"],
+    "unp.tabs": ["How to use", "Limits", "Install"],
+    "unp.use": ["In the timeline: select the caption precomps and click " + P("Un-Precompose Selected Layers") + ".", "Or in the Project panel: select comps and click " + P("Un-Precompose Selected Comps") + ".", "One Ctrl+Z undoes the whole run."],
+    "unp.lim": ["Effects, masks, opacity and blending modes on the precomp layer itself don't carry over, and it lists what was lost.", "It skips precomps with time remapping or time stretch."],
+    "unp.inst": ["Copy the file into " + P("Support Files\\Scripts\\ScriptUI Panels") + " inside the After Effects folder.", "Restart After Effects.", "Open it from the " + P("Window") + " menu."],
+    "adobe": "GALIM and UnPrecompose are independent tools by Gal Frank Studio, not affiliated with or endorsed by Adobe. Adobe, Premiere Pro and After Effects are trademarks of Adobe.",
     "maker.title": "Who made these?",
     "maker.p": "I'm Gal Frank, a video editor and motion designer with 10+ years of experience. By day I edit commercials, brand films and content for brands like EL AL, Intel and Leumit, and I built these tools to work faster.",
     "maker.reel": "Watch the showreel", "maker.work": "See all my work", "maker.recent": "From my work",
     "fb.title": "Found a bug? Got an idea?", "fb.p": "Tell me. I improve these tools based on what editors actually need.",
     "fb.wa": "WhatsApp", "fb.mail": "Email", "fb.waText": "Hi Gal, about the tools on your site: ", "fb.mailSubject": "Feedback on your tools",
-    "terms": "Free to use in personal and commercial projects. Provided as-is, without warranty. Not for resale or paid redistribution.",
     "dlg.close": "Close", "dlg.work": "See all my work",
     "dlg.dl.title": "{tool} is on its way.",
-    "dlg.dl.msg": "Google Drive opened in a new tab. For big files Google asks whether to download without a virus scan: click Download anyway.",
-    "dlg.dl.preview": "Preview: the Drive link isn't connected yet, so nothing downloads.",
+    "dlg.dl.drive": "Google Drive opened in a new tab. For big files Google asks whether to download without a virus scan: click Download anyway.",
+    "dlg.dl.site": "Your download has started. You'll find the file in your Downloads folder.",
+    "dlg.dl.preview": "Preview: the download link isn't connected yet, so nothing downloads.",
     "dlg.dl.again": "Didn't open? Click here",
     "dlg.dl.while": "While it downloads, a minute of my showreel:",
     "dlg.reel.title": "My showreel.",
@@ -761,9 +901,9 @@ const toTC = (s, withHours = true) => {
 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const DL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="arr" d="M12 3.5v11.5m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-const APPS = { pr: ["Pr", "Premiere Pro"], ae: ["Ae", "After Effects"] };
+const TID = { galim: "galim", unprecompose: "unp" };   // tool id → its key in T
 
-/* which computer this is: the matching download button comes first and is highlighted */
+/* which computer this is: the matching GALIM button comes first and is highlighted */
 const OS = (() => {
   const ua = navigator.userAgent || "", p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
   if (/android|iphone|ipad|ipod/i.test(ua) || (/mac/i.test(p) && navigator.maxTouchPoints > 1)) return "mobile";
@@ -780,7 +920,6 @@ function renderText() {
   $("#langBtn").textContent = lang === "he" ? "EN" : "עב";
   $("#langBtn").lang = lang === "he" ? "en" : "he";
   $("#langBtn").setAttribute("aria-label", lang === "he" ? "EN, switch to English" : "עב, מעבר לעברית");
-  $("#facts").innerHTML = t("facts").map((f) => "<li>" + esc(f) + "</li>").join("");
   const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t("fb.waText"));
   const mail = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(t("fb.mailSubject"));
   $("#ccRow").innerHTML =
@@ -792,40 +931,63 @@ function renderText() {
   $("#mini").innerHTML = CONFIG.work.map((w, i) =>
     '<li style="--i:' + i + '"><a href="/#work"><span class="th"><img src="https://i.ytimg.com/vi/' + w.yt + '/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></span>' +
     '<span class="cl">' + esc(w.client) + "</span><b>" + esc(w[lang]) + "</b></a></li>").join("");
-  renderTools();
+  CONFIG.tools.forEach(renderTool);
   renderPanelText();
   reelUI();
 }
 
 /* the files for this computer first */
 const orderFiles = (files) => files.slice().sort((a, b) => (b.os === OS) - (a.os === OS));
-function renderTools() {
-  const open = new Set([...document.querySelectorAll(".inst[open]")].map((d) => d.dataset.tool));
-  $("#toolGrid").innerHTML = CONFIG.tools.map((tl, i) => {
-    const tx = t("tool")[tl.id] || {}, files = orderFiles(tl.files);
-    const btns = files.map((f, j) =>
-      '<a class="btn ' + (j === 0 ? "btn-primary" : "btn-ghost") + ' dlb" href="' + esc(f.url || "#tools") + '"' + (f.url ? ' target="_blank" rel="noopener"' : "") +
-      ' data-tool="' + tl.id + '" data-os="' + f.os + '"><span class="fill"></span>' + DL_ICON + '<span class="lb">' + t("dl." + f.os) + "</span><small>" + esc(f.size) + "</small></a>").join("");
-    const hint = files.length > 1 && files.some((f) => f.os === OS) ? '<p class="os-hint">' + t("os." + OS) + "</p>" : "";
-    const steps = (tx.steps || []).map((s, k) => {
-      const [tag, html] = Array.isArray(s) ? s : [t("inst.step") + " " + pad(k + 1), s];
-      return '<li style="--i:' + k + '"><span>' + tag + "</span><span>" + html + "</span></li>";
-    }).join("");
-    return '<article class="tool" id="tool-' + tl.id + '" style="--i:' + i + '">' +
-      '<div class="t-media" data-cursor style="--hue:' + tl.hue + '" aria-hidden="true"><div class="plate"></div><div class="grain"></div><div class="safe"></div>' +
-        '<div class="hud t"><span class="rec">' + esc(tl.name.toUpperCase()) + "_DEMO.MP4</span><span>v" + esc(tl.version) + "</span></div>" +
-        '<span class="t-word">' + esc(tl.name) + "</span>" +
-        '<div class="hud b"><span class="t-soon">DEMO LOOP · SOON</span><span class="tc t-tc">00:00:00</span></div></div>' +
-      '<div class="t-body">' +
-        '<div class="t-meta"><span>' + esc(tl.kind) + "</span><span>v" + esc(tl.version) + "</span><span>" + esc(tl.date) + "</span></div>" +
-        "<h3>" + esc(tl.name) + "</h3>" +
-        '<ul class="apps">' + tl.apps.map((a) => "<li><b>" + APPS[a][0] + "</b>" + APPS[a][1] + "</li>").join("") + "</ul>" +
-        '<p class="t-desc">' + esc(tx.desc || "").replace(/[A-Za-z]+(?:-[A-Za-z]+)+/g, (w) => '<span class="nw">' + w + "</span>") + "</p>" +
-        '<div class="dl">' + btns + "</div>" + hint +
-        '<details class="inst" data-tool="' + tl.id + '"' + (open.has(tl.id) ? " open" : "") + "><summary>" + t("inst.title") + '<i aria-hidden="true"></i></summary><ol class="steps">' + steps + "</ol></details>" +
-      "</div></article>";
-  }).join("");
+const isSite = (url) => /^\/(?!\/)/.test(url);   // a file on this site (not a link elsewhere)
+const tabState = {};
+function renderTool(tl) {
+  const k = TID[tl.id], files = orderFiles(tl.files);
+  document.querySelector('[data-facts="' + tl.id + '"]').innerHTML = t(k + ".facts").map((f) => "<li>" + esc(f) + "</li>").join("");
+  document.querySelector('[data-dl="' + tl.id + '"]').innerHTML = files.map((f, j) =>
+    '<a class="btn ' + (j === 0 ? "btn-primary" : "btn-ghost") + ' dlb" href="' + esc(f.url || "#" + tl.id) + '"' +
+    (f.url ? (isSite(f.url) ? " download" : ' target="_blank" rel="noopener"') : "") +
+    ' data-tool="' + tl.id + '" data-os="' + f.os + '"><span class="fill"></span>' + DL_ICON + '<span class="lb">' + t("dl." + f.os) + "</span><small>" + esc(f.size) + "</small></a>").join("");
+  const hint = document.querySelector('[data-hint="' + tl.id + '"]');
+  if (hint) { const show = files.length > 1 && files.some((f) => f.os === OS); hint.hidden = !show; if (show) hint.textContent = t("os." + OS); }
+  /* the details, as tabs */
+  const step = (html, i, tag) => '<li style="--i:' + i + '"><span>' + (tag || t("inst.step") + " " + pad(i + 1)) + "</span><span>" + html + "</span></li>";
+  const panels = tl.id === "galim"
+    ? ['<ul class="feat">' + t("galim.feat").map((f, i) => '<li style="--i:' + i + '">' + esc(f) + "</li>").join("") + "</ul>",
+       '<dl class="req">' + t("galim.req").map(([a, b]) => "<dt>" + esc(a) + "</dt><dd>" + esc(b) + "</dd>").join("") + "</dl>",
+       '<ol class="steps">' + t("galim.inst").map((s, i) => step(s, i)).join("") + '</ol><p class="t-note">' + esc(t("galim.instNote")) + "</p>",
+       '<p class="t-lic">' + esc(t("galim.lic")) + "</p>"]
+    : ['<ol class="steps">' + t("unp.use").map((s, i) => step(s, i)).join("") + "</ol>",
+       '<ul class="feat">' + t("unp.lim").map((f, i) => '<li style="--i:' + i + '">' + esc(f) + "</li>").join("") + "</ul>",
+       '<ol class="steps">' + t("unp.inst").map((s, i) => step(s, i)).join("") + "</ol>"];
+  const cur = tabState[tl.id] || 0, labels = t(k + ".tabs");
+  document.querySelector('[data-tabs="' + tl.id + '"]').innerHTML =
+    '<div class="tabs" role="tablist" aria-label="' + esc(tl.name) + '">' + labels.map((l, i) =>
+      '<button class="chip" type="button" role="tab" id="' + tl.id + "-t" + i + '" aria-controls="' + tl.id + "-p" + i + '" aria-selected="' + (i === cur) + '" tabindex="' + (i === cur ? 0 : -1) + '">' + esc(l) + "</button>").join("") + "</div>" +
+    panels.map((html, i) => '<div class="tabpanel" role="tabpanel" id="' + tl.id + "-p" + i + '" aria-labelledby="' + tl.id + "-t" + i + '" tabindex="0"' + (i === cur ? "" : " hidden") + ">" + html + "</div>").join("");
 }
+function selectTab(id, i, focus) {
+  const box = document.querySelector('[data-tabs="' + id + '"]'), tabs = [...box.querySelectorAll('[role="tab"]')];
+  i = (i + tabs.length) % tabs.length;
+  if (tabState[id] === i && !focus) return;
+  tabState[id] = i;
+  tabs.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+  box.querySelectorAll('[role="tabpanel"]').forEach((p, j) => { p.hidden = j !== i; p.classList.remove("swap"); if (j === i) { void p.offsetWidth; p.classList.add("swap"); } });
+  if (focus) tabs[i].focus();
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest('[role="tab"]'); if (!b) return;
+  const box = b.closest("[data-tabs]"), id = box.dataset.tabs, i = [...box.querySelectorAll('[role="tab"]')].indexOf(b);
+  if (tabState[id] !== i && booted) track("Tool Tab", { tool: (CONFIG.tools.find((x) => x.id === id) || {}).name, tab: T.en[TID[id] + ".tabs"][i] });
+  selectTab(id, i);
+});
+document.addEventListener("keydown", (e) => {
+  const b = e.target.closest && e.target.closest('[role="tab"]'); if (!b) return;
+  const box = b.closest("[data-tabs]"), id = box.dataset.tabs, n = box.querySelectorAll('[role="tab"]').length, cur = tabState[id] || 0;
+  const fwd = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight", back = fwd === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+  const to = e.key === fwd ? cur + 1 : e.key === back ? cur - 1 : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null;
+  if (to == null) return;
+  e.preventDefault(); selectTab(id, to, true);
+});
 
 function setLang(l) {
   if (booted && l !== lang) track("Language Switch", { from: lang, to: l });
@@ -850,42 +1012,107 @@ function fitHeadline() {
 addEventListener("resize", fitHeadline);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeadline);
 
-/* ===================== HERO: the looping timeline ===================== */
-function initTimeline() {
-  const tl = $("#tl"), ptr = $("#tlPtr"), tc = $("#tlTc");
-  const L = (n) => tl.querySelector(".L" + n);
-  const POS = { idle: [84, 96], l1: [20, 21], l2: [20, 41], l3: [20, 61], menu: [30, 78] };
-  const go = (k) => { ptr.style.setProperty("--px", POS[k][0] + "%"); ptr.style.setProperty("--py", POS[k][1] + "%"); };
-  const click = () => { ptr.classList.remove("clk"); void ptr.offsetWidth; ptr.classList.add("clk"); };
-  const sel = (on) => [1, 2, 3].forEach((n) => L(n).classList.toggle("sel", on));
-  if (REDUCE) { sel(true); tl.classList.add("menu-on"); go("menu"); tl.style.setProperty("--ph", .35); tc.textContent = toTC(2.8); return; }
-  const steps = [
-    [0, () => { tl.classList.remove("merged", "menu-on", "menu-hit"); sel(false); go("idle"); }],
-    [650, () => go("l1")], [1150, () => { click(); L(1).classList.add("sel"); }],
-    [1500, () => go("l2")], [1950, () => { click(); L(2).classList.add("sel"); }],
-    [2300, () => go("l3")], [2750, () => { click(); L(3).classList.add("sel"); tl.classList.add("menu-on"); }],
-    [3150, () => go("menu")], [3700, () => { click(); tl.classList.add("menu-hit"); }],
-    [4000, () => { tl.classList.remove("menu-on", "menu-hit"); sel(false); tl.classList.add("merged"); go("idle"); }]
-  ];
-  const LOOP = 7600, COMP = 8;   // one loop = 8 seconds of "comp" time on the playhead
-  let start = 0, idx = 0, raf = 0, running = false, elapsed = 0, inView = true;
-  function frame(now) {
+/* ===================== THE TWO DEMOS ===================== */
+/* run a list of [time ms, action] steps in a loop, with a per-frame callback; pauses while off-screen or in a background tab */
+function runLoop(root, steps, LOOP, frame) {
+  let start = 0, idx = 0, raf = 0, running = false, elapsed = 0, inView = !("IntersectionObserver" in window);
+  function tick(now) {
     elapsed = now - start;
     if (elapsed >= LOOP) { start += LOOP * Math.floor(elapsed / LOOP); elapsed = now - start; idx = 0; }
     while (idx < steps.length && elapsed >= steps[idx][0]) steps[idx++][1]();
-    const p = elapsed / LOOP;
-    tl.style.setProperty("--ph", p.toFixed(4));
-    tc.textContent = toTC(p * COMP);
-    raf = requestAnimationFrame(frame);
+    if (frame) frame(elapsed / LOOP, elapsed);
+    raf = requestAnimationFrame(tick);
   }
   function run(on) {
     if (on === running) return; running = on;
-    if (on) { start = performance.now() - elapsed; raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf);
+    if (on) { start = performance.now() - elapsed; raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf);
   }
   const update = () => run(inView && !document.hidden);
-  if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { inView = en.isIntersecting; update(); }).observe(tl);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { inView = en.isIntersecting; update(); }).observe(root);
   document.addEventListener("visibilitychange", update);
   update();
+}
+
+/* GALIM: the speech plays (waveform + playhead); pop-up captions pop word by word on the video track (V2),
+   regular captions appear as lines on the caption track (C1) */
+function initGalimDemo() {
+  const v = $("#glDemo"), pop = $("#glPop"), line = $("#glLine"), mode = $("#glMode"), v2 = $("#glV2"), c1 = $("#glC1"), wave = $("#glWave"), tc = $("#glTc");
+  let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const N = 72;
+  wave.innerHTML = Array.from({ length: N }, (_, i) => '<i style="--h:' + (i % 13 > 10 ? 0.08 : 0.2 + 0.8 * rnd()).toFixed(2) + '"></i>').join("");
+  const bars = [...wave.children];
+  const SEQ = [
+    { mode: "pop", words: ["גנרטור", "לכתוביות"] },
+    { mode: "pop", words: ["ישראליות", "מטורפות"], style: "b" },
+    { mode: "line", text: "מתמלל את הדיבור בעברית" },
+    { mode: "line", text: "ויוצר את הכתוביות בתוך Premiere" }
+  ];
+  const WORD = 440, LINE = 1500, TAIL = 520, GAP = 260;
+  const steps = [[0, () => { pop.innerHTML = ""; line.classList.remove("in"); v2.innerHTML = ""; c1.innerHTML = ""; bars.forEach((b) => b.classList.remove("on")); lit = 0; }]];
+  const blocks = [];
+  let at = 350;
+  SEQ.forEach((s) => {
+    const start = at;
+    if (s.mode === "pop") {
+      steps.push([start, () => { mode.textContent = "POP-UP CAPTIONS"; mode.classList.add("on"); v.dataset.style = s.style || "a"; line.classList.remove("in"); pop.innerHTML = s.words.map((w) => "<span>" + w + "</span>").join(" "); }]);
+      s.words.forEach((w, wi) => steps.push([start + wi * WORD + 30, () => [...pop.children].forEach((x, k) => { x.classList.toggle("in", k <= wi); x.classList.toggle("now", k === wi); })]));
+      at = start + s.words.length * WORD + TAIL;
+    } else {
+      steps.push([start, () => { mode.textContent = "CAPTION TRACK"; mode.classList.remove("on"); pop.innerHTML = ""; line.textContent = s.text; line.classList.add("in"); }]);
+      at = start + LINE;
+      steps.push([at, () => line.classList.remove("in")]);
+    }
+    blocks.push([start, at, s]);
+    at += GAP;
+  });
+  const LOOP = at + 900;
+  blocks.forEach(([a, b, s]) => steps.push([a, () => {
+    const el = document.createElement("span");
+    el.className = "cb" + (s.mode === "pop" ? " v" : "");
+    el.style.cssText = "--s:" + (a / LOOP).toFixed(4) + ";--w:" + ((b - a) / LOOP).toFixed(4) + ";--d:" + (b - a) + "ms";
+    el.textContent = s.mode === "pop" ? s.words.join(" ") : s.text;
+    (s.mode === "pop" ? v2 : c1).appendChild(el);
+  }]));
+  steps.sort((x, y) => x[0] - y[0]);
+  let lit = 0;
+  const frame = (p) => {
+    v.style.setProperty("--ph", p.toFixed(4));
+    tc.textContent = toTC(p * LOOP / 1000);
+    const n = Math.floor(p * N);
+    if (n !== lit) { bars.forEach((b, i) => b.classList.toggle("on", i < n)); lit = n; }
+  };
+  if (REDUCE) {   // a still frame: the first pop-up caption, both words in
+    steps.filter((s) => s[0] <= 350 + WORD + 40).forEach((s) => s[1]()); frame(0.2); return;
+  }
+  runLoop(v, steps, LOOP, frame);
+}
+
+/* UnPrecompose: two caption precomps are picked, "Un-Precompose Selected Layers" is clicked,
+   and they open up into text layers with the same timing; the empty precomps are gone */
+function initUnpDemo() {
+  const v = $("#upDemo"), tl = $("#upTl"), ptr = $("#upPtr"), b1 = $("#upB1"), done = $("#upDone"), tc = $("#upTc");
+  const P1 = tl.querySelector(".P1 .nm"), P2 = tl.querySelector(".P2 .nm");
+  const go = (el) => {
+    if (!el) { ptr.style.left = "88%"; ptr.style.top = "92%"; return; }
+    const r = el.getBoundingClientRect(), R = v.getBoundingClientRect();
+    ptr.style.left = (r.left - R.left + r.width * 0.55) + "px"; ptr.style.top = (r.top - R.top + r.height * 0.5) + "px";
+  };
+  const click = () => { ptr.classList.remove("clk"); void ptr.offsetWidth; ptr.classList.add("clk"); };
+  const sel = (sels, on) => sels.forEach((s) => tl.querySelector(s).classList.toggle("sel", on));
+  const reset = () => { tl.classList.remove("unpacked"); tl.querySelectorAll(".sel").forEach((x) => x.classList.remove("sel")); b1.classList.remove("hit"); done.classList.remove("in"); go(null); };
+  const unpack = () => { b1.classList.remove("hit"); sel([".P1", ".P2"], false); tl.classList.add("unpacked"); sel([".T1", ".T2", ".T3", ".T4"], true); go(null); };
+  if (REDUCE) { tl.classList.add("unpacked"); done.classList.add("in"); return; }
+  const steps = [
+    [0, reset],
+    [600, () => go(P1)], [1050, () => { click(); sel([".P1"], true); }],
+    [1400, () => go(P2)], [1850, () => { click(); sel([".P2"], true); }],
+    [2250, () => go(b1)], [2800, () => { click(); b1.classList.add("hit"); }],
+    [3100, unpack],
+    [3600, () => done.classList.add("in")],
+    [4700, () => sel([".T1", ".T2", ".T3", ".T4"], false)]
+  ];
+  const LOOP = 7800;
+  runLoop(v, steps, LOOP, (p) => { tl.style.setProperty("--ph", p.toFixed(4)); tc.textContent = toTC(p * 8); });
 }
 
 /* ===================== DOWNLOADS ===================== */
@@ -898,14 +1125,10 @@ document.addEventListener("click", (e) => {
   track("Tool Download", { tool: tl.name, os: f.os, detected_os: OS || "unknown", version: tl.version, linked: !!f.url });
   const lb = b.querySelector(".lb");
   b.classList.remove("going"); void b.offsetWidth; b.classList.add("going");
-  lb.textContent = t(f.url ? "dl.opening" : "dl.preparing");
+  lb.textContent = t(!f.url ? "dl.preparing" : isSite(f.url) ? "dl.starting" : "dl.opening");
   setTimeout(() => openPanel("download", tl, f), REDUCE ? 0 : 650);
   setTimeout(() => { b.classList.remove("going"); lb.textContent = t("dl." + f.os); }, 1500);
 });
-document.addEventListener("toggle", (e) => {
-  const d = e.target; if (!d.classList || !d.classList.contains("inst") || !d.open || !booted) return;
-  track("Install Steps Opened", { tool: (CONFIG.tools.find((x) => x.id === d.dataset.tool) || {}).name });
-}, true);
 
 /* phones: the tools run on a computer, so offer to send the link */
 if (OS === "mobile") $("#phoneNote").hidden = false;
@@ -918,16 +1141,16 @@ $("#shareBtn").addEventListener("click", async () => {
 
 /* ===================== THE PANEL + SHOWREEL ===================== */
 function renderPanelText() {
-  const dl = panelMode === "download";
+  const dl = panelMode === "download", url = panelFile && panelFile.url;
   $("#dlgEye").textContent = dl ? "DOWNLOAD · " + (panelTool ? panelTool.name.toUpperCase() : "") : "SHOWREEL · 2026";
   $("#dlgTitle").textContent = t(dl ? "dlg.dl.title" : "dlg.reel.title").replace("{tool}", panelTool ? panelTool.name : "");
-  $("#dlgMsg").textContent = dl && panelFile && !panelFile.url ? "" : t(dl ? "dlg.dl.msg" : "dlg.reel.msg");
+  $("#dlgMsg").textContent = !dl ? t("dlg.reel.msg") : !url ? "" : isSite(url) ? t("dlg.dl.site") : t("dlg.dl.drive");
   $("#dlgMsg").hidden = !$("#dlgMsg").textContent;
-  $("#dlgNote").hidden = !(dl && panelFile && !panelFile.url);
+  $("#dlgNote").hidden = !(dl && panelFile && !url);
   $("#dlgNote").textContent = t("dlg.dl.preview");
-  $("#dlgAgainP").hidden = !(dl && panelFile && panelFile.url);
+  $("#dlgAgainP").hidden = !(dl && url && !isSite(url));
   $("#dlgAgain").textContent = t("dlg.dl.again");
-  if (panelFile && panelFile.url) $("#dlgAgain").href = panelFile.url;
+  if (url) $("#dlgAgain").href = url;
   $("#dlgWhile").textContent = t(dl ? "dlg.dl.while" : "dlg.reel.while");
 }
 function openPanel(mode, tl, f, from) {
@@ -960,8 +1183,8 @@ function loadYT() {
 }
 const RP = { player: null, ready: false, state: -1, want: false, sound: false, failed: false, raf: 0, stall: 0 };
 const rbox = $("#rbox");
-/* a sharper poster once the big still has loaded */
-(() => { const p = $("#rPoster"), hi = new Image(); hi.onload = () => { if (hi.naturalWidth > 120 && p) { p.src = hi.src; p.classList.add("hd"); } }; hi.src = "https://i.ytimg.com/vi/" + CONFIG.showreel + "/maxresdefault.jpg"; })();
+/* a sharper poster once the 640px still has loaded (this video has no full-HD still; the 640px one has the same black bars, so it keeps the same zoom) */
+(() => { const p = $("#rPoster"), hi = new Image(); hi.onload = () => { if (hi.naturalWidth > 120 && p) p.src = hi.src; }; hi.src = "https://i.ytimg.com/vi/" + CONFIG.showreel + "/sddefault.jpg"; })();
 function startReel(sound) {
   RP.want = true; RP.sound = sound;
   if (RP.failed) return;
@@ -1066,19 +1289,16 @@ function initInteractions() {
   const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.remove("cut"); void en.target.offsetWidth; en.target.classList.add("cut"); io.unobserve(en.target); } }), { threshold: 0.6 });
   document.querySelectorAll("section:not(.hero) h2").forEach((h) => io.observe(h));
 
-  /* cards, the portrait and the project strip rise in as they scroll into view */
+  /* blocks rise in as they scroll into view */
   const rv = new IntersectionObserver((ents) => ents.forEach((en) => {
     if (!en.isIntersecting) return; rv.unobserve(en.target);
     en.target.classList.add("in");
-    setTimeout(() => en.target.classList.remove("rv", "in"), 1400);   // hand the transform back to the hover tilt
-  }), { threshold: 0.15 });
-  const reveal = () => document.querySelectorAll(".tool, #portrait, .mini li, .cc, .phone-note:not([hidden])").forEach((el) => {
-    if (el.dataset.rv) return; el.dataset.rv = 1;
+    setTimeout(() => en.target.classList.remove("rv", "in"), 1400);
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".tool, #portrait, .mini li, .cc").forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight * 0.92) return;   // already on screen: no fade
     el.classList.add("rv"); rv.observe(el);
   });
-  reveal();
-  window.__reveal = reveal;
 
   if (!FINE) return;
 
@@ -1092,7 +1312,7 @@ function initInteractions() {
   (function loop() { x += (cx - x) * 0.22; y += (cy - y) * 0.22; cur.style.transform = "translate3d(" + x + "px," + y + "px,0)"; requestAnimationFrame(loop); })();
   document.addEventListener("pointerover", (e) => {
     const special = e.target.closest("[data-cursor]");
-    const link = e.target.closest("a, button, summary, [role=button]");
+    const link = e.target.closest("a, button, [role=tab]");
     cur.classList.remove("media", "link");
     if (link && !link.matches("[data-cursor]")) cur.classList.add("link");
     else if (special) cur.classList.add("media");
@@ -1107,28 +1327,17 @@ function initInteractions() {
   });
   document.addEventListener("pointerout", (e) => { const b = e.target.closest(".btn, .lang"); if (b && !b.contains(e.relatedTarget)) b.style.translate = ""; });
 
-  /* parallax: the hero monitor and the portrait */
-  [$("#viewer"), $("#portrait")].forEach((el) => {
+  /* parallax: the demos and the portrait */
+  [$("#glDemo"), $("#upDemo"), $("#portrait")].forEach((el) => {
     el.addEventListener("pointermove", (e) => { const r = el.getBoundingClientRect(); el.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5) * 2); el.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5) * 2); });
     el.addEventListener("pointerleave", () => { el.style.setProperty("--mx", 0); el.style.setProperty("--my", 0); });
   });
 
-  /* tool cards: tilt, spotlight, and a scrub across the picture */
-  const grid = $("#toolGrid");
-  grid.addEventListener("pointermove", (e) => {
-    const card = e.target.closest(".tool"); if (!card || card.classList.contains("rv")) return;
-    const r = card.getBoundingClientRect(), px = clamp((e.clientX - r.left) / r.width, 0, 1), py = clamp((e.clientY - r.top) / r.height, 0, 1);
-    card.style.transform = "rotateY(" + ((px - 0.5) * 5) + "deg) rotateX(" + ((0.5 - py) * 3.5) + "deg)";
+  /* tool blocks: a soft spotlight follows the pointer */
+  document.querySelectorAll(".tool").forEach((card) => card.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
     card.style.setProperty("--x", (e.clientX - r.left) + "px"); card.style.setProperty("--y", (e.clientY - r.top) + "px");
-    const m = card.querySelector(".t-media");
-    m.style.setProperty("--p", px.toFixed(3)); m.style.setProperty("--mx", ((px - 0.5) * 2).toFixed(3)); m.style.setProperty("--my", ((py - 0.5) * 2).toFixed(3));
-    card.querySelector(".t-tc").textContent = toTC(px * 12, false);
-  });
-  grid.addEventListener("pointerout", (e) => {
-    const card = e.target.closest(".tool"); if (!card || card.contains(e.relatedTarget)) return;
-    card.style.transform = ""; const m = card.querySelector(".t-media");
-    ["--p", "--mx", "--my"].forEach((v) => m.style.setProperty(v, 0));
-  });
+  }));
 }
 
 /* ===================== VISITOR STATS (Mixpanel, as on the main page) =====================
@@ -1189,7 +1398,8 @@ if (location.hash === "#en") initial = "en";
 setLang(initial);
 booted = true;
 initStats();
-initTimeline();
+initGalimDemo();
+initUnpDemo();
 initInteractions();
 </script>
 </body>

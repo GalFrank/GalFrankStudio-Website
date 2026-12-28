@@ -44,7 +44,7 @@ Last updated 2026-12-28. Keep this file current: tick items off and add new find
   - The contact form posts to `/api/contact` (`worker/index.js`), which emails the owner. Email sending was switched on 2026-10-06, after the owner verified the Gmail address in Email Routing (see 3A). After sending, the form says "נשלח!" / "Done!" and offers to send the same details on WhatsApp too; if sending fails, it says "כמעט שם" and WhatsApp is the way to send them.
   - New Hebrew hero subtitle.
   - Visitor stats in Mixpanel (2026-10-07), see 3I.
-  - Free-tools page `/tools/` (preview 2026-12-28, placeholder content), see 3J.
+  - Free-tools page `/tools/` (preview 2026-12-28; second version with the real GALIM and UnPrecompose texts, downloads not connected yet), see 3J.
   - Backup of the site before the tools page: commit `f0b05d8` on `main` (live 2026-12-22 to 2026-12-28). A zip of its files and full-page screenshots were sent to the owner. Roll back fast in Cloudflare (Workers & Pages → galfrankstudio-website → Deployments → Rollback), or restore the files from `f0b05d8` in a PR. This session couldn't create a GitHub tag or release (refused by the proxy).
 
 ## 1. Domain move (done 2026-10-06)
@@ -163,40 +163,40 @@ Baseline (Lighthouse on a local server): performance 73 mobile / 90 desktop, acc
 - `?notrack` on any page stops counting that browser (for the owner's own visits); `?track` undoes it.
 - Possible later: proxy `/api/mp` through the Worker so ad blockers don't drop events.
 
-### J. Free-tools page `/tools/` (preview 2026-12-28)
-- `tools/index.html`, served at https://galfrank.com/tools/. It's a page of its own, so people who come for the portfolio never see it. The only links to it are in the main page's footer ("כלים חינמיים לעורכים" / "Free tools for editors") and in `sitemap.xml`. The owner shares the link with editors directly.
+### J. Free-tools page `/tools/` (preview 2026-12-28, second version)
+- `tools/index.html`, served at https://galfrank.com/tools/. It's a page of its own, so people who come for the portfolio never see it. The only links to it are in the main page's footer ("כלים חינמיים לעורכים" / "Free tools for editors") and in `sitemap.xml`. The owner shares the link with editors directly. Each tool also has its own address: `/tools/#galim` and `/tools/#unprecompose`.
 - Same look and motion as the main page; the shared CSS and JS (colours, header, buttons, cursor, viewer frame, Mixpanel) are copied from `index.html`, so change both together. The language choice is shared (`localStorage gf-lang`).
-- Sections:
-  - Hero with a looping After Effects timeline: three layers get picked and pre-composed. It's pure CSS + one rAF loop that pauses off-screen; reduced motion gets a still frame.
-  - The tool cards. Content is in `CONFIG.tools` (name, kind, apps, version, date, files with `url` + `size`) and `T.he/en.tool[id]` (description, install steps).
-  - "Who made these?": portrait, showreel button, four projects that link to `/#work`.
-  - Feedback (WhatsApp, email) and the terms line.
+- The two tools are separate, for two different Adobe apps, and don't depend on each other:
+  - **GALIM** (גלים), Premiere Pro only: a panel that transcribes Hebrew speech and makes captions (regular captions on a caption track, or word-by-word pop-up captions as a transparent clip on a video track). v1.5. Windows ZIP 149 MB, Mac ZIP 215 MB.
+  - **UnPrecompose**, After Effects only: a ScriptUI panel (one `.jsx`) that pulls caption text layers out of precomps into the main comp and removes the empty precomps. The owner uses it in AE 2027 on Windows; don't claim other versions or Mac unless they confirm.
+  - All the wording comes from the owner's own description (2026-12-28). Don't add features, numbers, reviews or user counts.
+  - The owner asked to check the description against `UnPrecompose.jsx`. Their computer was offline, so it hasn't been read yet.
+- Layout (the owner found the first version, which opened with a big animation, confusing): a short intro with two links (one per tool, with its app), then one block per tool. Each block has:
+  - an animated mock-up of what the tool does: Hebrew pop-up captions and caption lines appearing on a Premiere-style timeline for GALIM; caption precomps being picked and opened into text layers for UnPrecompose. Pure CSS + one rAF loop each, paused off-screen; reduced motion gets a still frame. These are illustrations, not screen recordings.
+  - the app label ("For Adobe Premiere Pro only"), name, tagline, description, three key facts, download buttons and version/system labels;
+  - tabs (the main page's filter chips) for the details: GALIM: what it does / requirements / install (+ unsigned-installer warning) / licence; UnPrecompose: how to use / limits / install.
+  - Below the tools: the "not affiliated with or endorsed by Adobe" note, then "Who made these?" (portrait, showreel, four projects linking to `/#work`), then feedback (WhatsApp, email).
+- Content: `CONFIG.tools` (name, version, files with `os`, `url`, `size`) and `T.he/en` keys `galim.*` / `unp.*`.
 - Downloads:
-  - Files are about 200 MB, too big for Workers static assets (25 MiB per file) and GitHub (100 MB). The plan is Google Drive links ("Anyone with the link") in `files[].url`.
-  - The button opens the link in a new tab. 0.65 s later a panel opens: what happens next (Google's "can't scan for viruses → Download anyway" page for big files), a "didn't open?" link, and the showreel playing muted with a sound button.
+  - GALIM's ZIPs are too big for Workers static assets (25 MiB per file) and GitHub (100 MB). The plan is Google Drive links ("Anyone with the link") in `files[].url`. Host the ZIPs exactly as they are: unzipping and re-zipping can break the Mac installer.
+  - UnPrecompose is one small file, so it can live on the site (e.g. `/downloads/UnPrecompose.jsx` with `url: "/downloads/UnPrecompose.jsx"`): a link on the site gets a direct `download` button and the panel says "download started".
+  - A Drive link opens in a new tab. 0.65 s later a panel opens: what happens next (Google's "can't scan for viruses → Download anyway" page for big files), a "didn't open?" link, and the showreel playing muted with a sound button.
   - With `url: ""` the button shows the panel with a "preview" note and downloads nothing.
-  - The visitor's computer is detected: its button comes first, highlighted, with a "we detected Mac/Windows" line. Phones get a "send yourself the link" note (share sheet or copy).
+  - The visitor's computer is detected: their GALIM button comes first, highlighted, with a "we detected Mac/Windows" line. Phones get a "send yourself the link" note (share sheet or copy).
   - Later option: Cloudflare R2 behind galfrank.com (`/downloads/…`) instead of Drive. Only the URLs change.
-- **Waiting for the owner:**
-  - The files, or the Drive links.
-  - A sentence per tool.
-  - Which apps and versions each tool works in. Galim is shown as Premiere + After Effects; that's a guess.
-  - The script's real name ("Precompose" is a placeholder).
-  - The exact install steps for Galim, and whether the Mac version needs the Gatekeeper step.
-  - The terms wording.
-  - Optional: 5–10 s screen recordings for the cards' "demo loop" area.
+- **Waiting for the owner:** the two GALIM Drive links and the `.jsx` file; whether the mock-up animations are fine or should be replaced with real screen recordings.
 - Mixpanel events (all with `page: "tools"`):
   - `$mp_web_page_view`
   - `Section Viewed`
   - `Tool Download` {tool, os, detected_os, version, linked}
-  - `Install Steps Opened` {tool}
+  - `Tool Tab` {tool, tab}
   - `Showreel Opened` {from}
   - `Showreel Sound On`
   - `Tools Link Shared` {how}
   - `Contact Click`
   - `Portfolio Link` {from}
   - `Language Switch`
-- Fonts: "≈" isn't in the web fonts (it fell back to a system font); sizes use "~".
+- Fonts: "≈" isn't in the web fonts (it fell back to a system font); sizes use "~". Hebrew words in the mono label rows use the Hebrew font.
 
 ## How Claude should test changes
 
